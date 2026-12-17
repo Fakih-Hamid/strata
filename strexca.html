@@ -1516,6 +1516,32 @@ select.labsel option{background:var(--strexca); color:var(--ink)}
   .mapmain{grid-template-columns:1fr; grid-template-rows:minmax(300px,1fr) auto}
   .mappanel{border-left:0; border-top:1px solid var(--rule)}
 }
+/* live map: the board inside the stage */
+.livemap{position:absolute; inset:0; z-index:6; display:grid; grid-template-rows:auto minmax(0,1fr);
+  background:radial-gradient(900px 620px at 50% 40%, var(--signal-wash), transparent 70%), var(--void)}
+.livemap[hidden]{display:none}
+.stage.is-live > :not(.livemap){visibility:hidden}
+.livehead{display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; padding:12px 18px;
+  border-bottom:1px solid var(--rule); background:color-mix(in srgb, var(--strexca) 80%, transparent)}
+.livehead .callout{color:var(--signal)}
+.liveq{flex:1 1 320px; display:flex; align-items:center; gap:8px; font-family:var(--mono); font-size:11px; color:var(--dim)}
+.liveq input{flex:1; min-width:0; font-family:var(--mono); font-size:13px; color:var(--taint);
+  background:var(--raise); border:1px solid var(--taint-edge); border-radius:7px; padding:7px 10px}
+.liveq input:focus{outline:2px solid var(--taint); outline-offset:1px}
+.livestatus{flex:1 1 100%; order:3; font-size:12.5px; color:var(--ice)}
+.livestatus.warm{color:var(--taint)} .livestatus.breach{color:var(--breach); font-weight:700} .livestatus.cold{color:var(--signal)}
+.liveboard{min-height:0; overflow:auto; display:grid; place-items:center; padding:10px 18px}
+.mapsvg.live .lnk.quiet{stroke:var(--dim); stroke-dasharray:3 5; opacity:.45; animation:none}
+.mapsvg.live .lnk.lit{stroke-width:2.8}
+.mapsvg .pkt{fill:var(--taint); filter:drop-shadow(0 0 4px var(--taint))}
+.mapsvg .lv-taint .box{stroke:var(--taint); stroke-width:2.2; fill:color-mix(in srgb, var(--taint-wash) 85%, var(--raise))}
+.mapsvg .lv-sink .box, .mapsvg .lv-cross .box{stroke:var(--breach); stroke-width:2.6; fill:color-mix(in srgb, var(--breach-wash) 90%, var(--raise))}
+.mapsvg .lv-sink .lbl, .mapsvg .lv-cross .lbl{fill:var(--breach)}
+.mapsvg .lv-blocked .box{stroke:var(--signal); stroke-width:2.6; stroke-dasharray:6 4}
+.mapsvg .lv-absent{opacity:.4}
+.mapsvg .tag.stopped{fill:var(--signal); text-anchor:middle}
+.mapsvg .tag.breached{fill:var(--breach); font-size:12.5px}
+@media (prefers-reduced-motion: reduce){ .mapsvg .pkt{display:none} }
 </style>
 
 <section class="home" id="home"></section>
@@ -1537,7 +1563,7 @@ select.labsel option{background:var(--strexca); color:var(--ink)}
     </div>
     <div class="push">
       <span class="solve" id="solvePill"><span class="dot"></span><span id="solveTxt">Not solved</span></span>
-      <button class="pill" id="mapBtn" hidden title="The recon map: draw the target before attacking it (M)"><span class="dot"></span><span>Recon map</span></button>
+      <button class="pill" id="mapBtn" hidden aria-pressed="false" title="Live map: watch your input cross the target, from domain to data (M)"><span class="dot"></span><span>Map</span></button>
       <button class="pill" id="ixBtn" aria-pressed="false" title="Intercept the lab's virtual request before it fires — edit raw bytes, then send"><span class="dot"></span><span id="ixTxt">Intercept</span></button>
       <button class="pill" id="modeBtn" aria-pressed="false"><span class="dot"></span><span id="modeTxt">Cross-section</span></button>
       <button class="pill" id="themeBtn">Theme</button>
@@ -1560,6 +1586,15 @@ select.labsel option{background:var(--strexca); color:var(--ink)}
     <div class="scene" id="scene">
       <div class="membrane" id="membrane"><span>Trust boundary</span></div>
       <div class="packet" id="packet"></div>
+    </div>
+    <div class="livemap" id="liveMap" hidden>
+      <div class="livehead">
+        <span class="callout">Live map</span>
+        <label class="liveq">Your input <input id="liveQ" spellcheck="false" autocomplete="off" aria-label="Payload"></label>
+        <button type="button" class="pill" id="liveWalk">Walkthrough · real case</button>
+        <span class="livestatus" id="liveStatus"></span>
+      </div>
+      <div class="liveboard" id="liveBoard"></div>
     </div>
   </main>
 
@@ -5842,6 +5877,7 @@ function buildLab(id, mode){
   LAB = LABS.find(l => l.id === id) || LABS[0];
   el("mapBtn").hidden = !LAB.map;
   if (!el("mapwrap").hidden) el("mapwrap").hidden = true;
+  if (!LAB.map && state.live) setLive(false);
   state.mode = mode || "attack";   // async registerLab/shelf entries carry no mode — never inherit
   if (state.mode === "defend" && !LAB.defense) state.mode = "attack";   // the picker can land anywhere
   state.deployedPatch = null; state.patched = null;
@@ -5873,7 +5909,7 @@ function buildLab(id, mode){
     const b = document.createElement("button");
     b.className = "tier"; b.type = "button";
     b.innerHTML = `<span class="lc">${esc(L.code)}</span><span class="lt">${esc(L.title)}</span><span class="lm">${esc(L.meta)}</span>`;
-    b.addEventListener("click", () => go(i));
+    b.addEventListener("click", () => { if (state.live) setLive(false); go(i); });   // picking a layer means looking at the stack
     li.appendChild(b); el("stackup").appendChild(li);
 
     if (i === LAB.boundary){
@@ -6007,6 +6043,7 @@ function layout(){
   el("modeBtn").setAttribute("aria-pressed", String(cross));
   el("modeTxt").textContent = cross ? "Cross-section" : "Focus";
   if (PERF){ perfN.layout = performance.now() - t0; perfShow(); }
+  if (state.live) drawLive();
 }
 
 /* ── LAZY PLANE RENDERING ─────────────────────────────────────────────
@@ -6590,11 +6627,11 @@ addEventListener("keydown", e => {
   if (el("labview").hidden) return;   // inert on the catalog
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "");
   if (e.key === "Escape"){ if (!typing && !e.isComposing) goHome(); return; }
-  if ((e.key === "m" || e.key === "M") && !typing && !e.altKey && !e.metaKey && !e.ctrlKey && LAB.map){ e.preventDefault(); openMap(); return; }
+  if ((e.key === "m" || e.key === "M") && !typing && !e.altKey && !e.metaKey && !e.ctrlKey && LAB.map){ e.preventDefault(); setLive(!state.live); return; }
   if (e.altKey && e.code === "Space"){ e.preventDefault(); state.cross = !state.cross; layout(); return; }
-  if (e.altKey && /^Digit[0-9]$/.test(e.code)){ e.preventDefault(); go(+e.code.slice(5)); return; }
+  if (e.altKey && /^Digit[0-9]$/.test(e.code)){ e.preventDefault(); if (state.live) setLive(false); go(+e.code.slice(5)); return; }
   const up = e.key === "ArrowUp" || e.key === "k", down = e.key === "ArrowDown" || e.key === "j";
-  if ((up || down) && (e.altKey || !typing)){ e.preventDefault(); go(state.active + (down ? 1 : -1)); }
+  if ((up || down) && (e.altKey || !typing)){ e.preventDefault(); if (state.live) setLive(false); go(state.active + (down ? 1 : -1)); }
 });
 
 /* Wheel: content under the cursor scrolls FIRST. Layer navigation only
@@ -6614,6 +6651,7 @@ function scrollableWithin(t){
   return null;
 }
 stageEl.addEventListener("wheel", e => {
+  if (state.live) return;   // the live map scrolls like a page
   const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;   // Firefox classic mice report lines
   if (Math.abs(dy) < 12) return;
   const sc = scrollableWithin(e.target);
@@ -6630,7 +6668,7 @@ stageEl.addEventListener("wheel", e => {
   stageEl._t = now; go(next);
 }, { passive:false });
 
-el("modeBtn").addEventListener("click", () => { state.cross = !state.cross; layout(); });
+el("modeBtn").addEventListener("click", () => { if (state.live) setLive(false); state.cross = !state.cross; layout(); });
 function toggleTheme(){
   const root = document.documentElement;
   const cur = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
@@ -6751,7 +6789,7 @@ function buildHome(){
                <span class="stat"><b>wrong</b> fixes fail honestly</span>`
             : `<span class="stat"><b>${LABS.length}</b> labs</span>
                <span class="stat"><b>7</b> layers each</span>
-               <span class="stat" title="press M inside a lab"><b>${LABS.filter(l => l.map).length}</b> recon maps</span>
+               <span class="stat" title="press M inside a lab"><b>${LABS.filter(l => l.map).length}</b> live maps</span>
                <span class="stat"><b>0</b> dependencies</span>
                <span class="stat" title="the opt-in community shelf is the only exception">0 network calls</span>`}
           ${totalSolved ? `<span class="stat taint"><b>${totalSolved}</b> solved by you</span>` : ""}
@@ -7230,11 +7268,22 @@ function mapLayout(M){
 /* shrink a line of text until it fits its box (mono ≈ .61em per char) */
 const fitPx = (text, room, base, per) => Math.max(8, Math.min(base, room / (Math.max(1, text.length) * per)));
 function drawMap(){
-  const M = LAB.map, Lay = mapLayout(M), { W, H, w, h, pos } = Lay;
-  const steps = mapUI.tab === "case" && M.case ? M.case.steps : M.steps;
-  const focus = new Set((steps[mapUI.step] || {}).focus || []);
-  const dimmed = id => focus.size && !focus.has(id);
-  let s = `<svg viewBox="0 0 ${W} ${H}" class="mapsvg" role="img" aria-label="Recon map of ${esc(M.target)}">
+  const M = LAB.map, steps = mapUI.tab === "case" && M.case ? M.case.steps : M.steps;
+  el("mapBoard").innerHTML = boardSVG(M, { focus:new Set((steps[mapUI.step] || {}).focus || []), sel:mapUI.sel });
+}
+
+/* LIVE: each box tied to a layer takes that layer's taint state, recomputed
+   on every keystroke. Amber where your bytes travel, red where they become
+   code, cold where a patch stops them. */
+const LIVE_CLS = { present:"taint", promoted:"taint", sink:"sink", boundary:"cross", blocked:"blocked", absent:"absent", clean:"clean" };
+const liveHot = c => c === "taint" || c === "sink" || c === "cross";
+
+function boardSVG(M, opts = {}){
+  const Lay = mapLayout(M), { W, H, w, h, pos } = Lay;
+  const focus = opts.focus || new Set(), live = opts.live || null;
+  const dimmed = id => !live && focus.size && !focus.has(id);
+  const lv = id => (live ? live.st[id] : undefined);
+  let s = `<svg viewBox="0 0 ${W} ${H}" class="mapsvg${live ? " live" : ""}" role="img" aria-label="${live ? "Live map" : "Recon map"} of ${esc(M.target)}">
   <defs>
     <filter id="mapRough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
     <marker id="mapArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" class="arr"/></marker>
@@ -7259,7 +7308,7 @@ function drawMap(){
   // tied to their asset by a pencil line drawn beneath the boxes
   {
     const nw = 168, nh = 62, placed = [];
-    (M.notes || []).forEach((nt, i) => {
+    (live ? [] : M.notes || []).forEach((nt, i) => {
       const p = pos[nt.near]; if (!p) return;
       let x = Math.max(6, Math.min(W - nw - 6, p.x - nw / 2 + (nt.dx || 0)));
       while (placed.some(q => Math.abs(q - x) < nw + 8)) x += nw + 10;
@@ -7290,20 +7339,29 @@ function drawMap(){
       d = `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`;
     }
     const off = dimmed(k.from) || dimmed(k.to);
+    const fs = lv(k.from), ts = lv(k.to);
+    const lit = live && k.attack && (liveHot(fs) || liveHot(ts)) && (fs === undefined || liveHot(fs)) && (ts === undefined || liveHot(ts) || ts === "blocked");
     // a link inside one column has no room for a caption: it becomes a tooltip
     const side = a.col === b.col;
-    s += `<path d="${d}" class="lnk${k.attack ? " hot" : ""}${off ? " off" : ""}" marker-end="url(#${k.attack ? "mapArrHot" : "mapArr"})" filter="url(#mapRough)">${k.label && side ? `<title>${esc(k.label)}</title>` : ""}</path>`;
+    const quiet = live && k.attack && !lit;
+    s += `<path d="${d}" class="lnk${k.attack ? " hot" : ""}${off ? " off" : ""}${quiet ? " quiet" : ""}${lit ? " lit" : ""}" marker-end="url(#${k.attack && !quiet ? "mapArrHot" : "mapArr"})" filter="url(#mapRough)">${k.label && side ? `<title>${esc(k.label)}</title>` : ""}</path>`;
+    if (lit) s += `<circle r="4.5" class="pkt"><animateMotion dur="1.5s" repeatCount="indefinite" path="${d}"/></circle>
+      <circle r="4.5" class="pkt"><animateMotion dur="1.5s" begin="-0.75s" repeatCount="indefinite" path="${d}"/></circle>`;
     if (k.label && !side)
       s += `<text x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2 - 6}" class="lnkt${k.attack ? " hot" : ""}${off ? " off" : ""}">${esc(k.label)}</text>`;
   }
   // nodes
   for (const n of M.nodes){
     const p = pos[n.id], x = p.x - w / 2, y = p.y - h / 2;
-    const cls = ["mnode", "k-" + n.kind, n.mark ? "m-" + n.mark : "", dimmed(n.id) ? "off" : "", focus.has(n.id) ? "on" : "", mapUI.sel === n.id ? "sel" : ""].join(" ");
+    const cls = ["mnode", "k-" + n.kind, n.mark ? "m-" + n.mark : "", dimmed(n.id) ? "off" : "", focus.has(n.id) ? "on" : "",
+                 opts.sel === n.id ? "sel" : "", lv(n.id) ? "lv-" + lv(n.id) : ""].join(" ");
     s += `<g class="${cls}" data-node="${esc(n.id)}" tabindex="0" role="button" aria-label="${esc(MAP_KIND[n.kind].label + ": " + n.label)}">`;
     if (n.mark === "weak") s += `<ellipse cx="${p.x}" cy="${p.y}" rx="${w / 2 + 9}" ry="${h / 2 + 8}" class="ring" filter="url(#mapRough)"/>
       <text x="${x - 2}" y="${y - 12}" class="tag weak" text-anchor="start">✗ the bug</text>`;
-    if (n.mark === "goal") s += `<text x="${p.x}" y="${y - 8}" class="tag goal">★ the prize</text>`;
+    if (n.mark === "goal") s += live && live.solved
+      ? `<text x="${p.x}" y="${y - 8}" class="tag goal breached">✹ breached</text>`
+      : `<text x="${p.x}" y="${y - 8}" class="tag goal">★ the prize</text>`;
+    if (lv(n.id) === "blocked") s += `<text x="${p.x}" y="${y + h + 16}" class="tag stopped">✕ stopped here</text>`;
     s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" class="box" filter="url(#mapRough)"/>
       <rect x="${x + 2.5}" y="${y + 2}" width="${w - 3}" height="${h - 3}" rx="7" class="box2" filter="url(#mapRough)"/>
       <text x="${p.x}" y="${y + 15}" class="kind">${esc(MAP_KIND[n.kind].label.toUpperCase())}</text>
@@ -7312,7 +7370,7 @@ function drawMap(){
     s += `</g>`;
   }
   s += `</svg>`;
-  el("mapBoard").innerHTML = s;
+  return s;
 }
 
 function drawMapPanel(){
@@ -7358,23 +7416,23 @@ function drawMapAsset(){
   </div>`;
 }
 
-function openMap(){
+function openMap(sel){
   if (!LAB || !LAB.map) return;
-  mapUI.tab = "hunt"; mapUI.step = 0; mapUI.sel = null; mapUI.term = null;
+  mapUI.tab = "hunt"; mapUI.step = 0; mapUI.sel = typeof sel === "string" ? sel : null; mapUI.term = null;
   el("mapTitle").textContent = LAB.map.target;
   el("mapIntro").innerHTML = mapText(LAB.map.intro);
   el("mapwrap").hidden = false;
   drawMap(); drawMapPanel();
   el("mapClose").focus();
 }
-function closeMap(){ el("mapwrap").hidden = true; el("mapBtn").focus(); }
+function closeMap(){ el("mapwrap").hidden = true; el(state.live ? "liveQ" : "mapBtn").focus(); }
 function mapGo(d){
   const M = LAB.map, steps = mapUI.tab === "case" && M.case ? M.case.steps : M.steps;
   const k = Math.max(0, Math.min(steps.length - 1, mapUI.step + d));
   if (k === mapUI.step) return;
   mapUI.step = k; drawMap(); drawMapPanel();
 }
-el("mapBtn").addEventListener("click", openMap);
+el("mapBtn").addEventListener("click", () => setLive(!state.live));
 el("mapClose").addEventListener("click", closeMap);
 el("mapwrap").addEventListener("click", e => { if (e.target === el("mapwrap")) closeMap(); });
 el("mapTabHunt").addEventListener("click", () => { mapUI.tab = "hunt"; mapUI.step = 0; drawMap(); drawMapPanel(); });
@@ -7404,6 +7462,60 @@ function mapKey(e){
   if (e.key === "ArrowRight"){ e.preventDefault(); mapGo(1); }
   if (e.key === "ArrowLeft"){ e.preventDefault(); mapGo(-1); }
 }
+
+/* ── LIVE MAP: the board as a view of the lab ─────────────── */
+let liveSig = "";
+function liveStates(){
+  const a = state.analysis, st = {};
+  if (!a) return st;
+  for (const n of LAB.map.nodes)
+    if (Number.isInteger(n.layer)) st[n.id] = LIVE_CLS[effLayerState(n.layer, a)] || "clean";
+  return st;
+}
+function liveSummary(st, solved){
+  const goal = LAB.map.nodes.find(n => n.mark === "goal");
+  if (solved) return { cls:"breach", txt:`Breached: your input reached ${goal ? goal.label : "the data"}.` };
+  const lay = LAB.layers, a = state.analysis;
+  let deep = -1, block = -1;
+  for (let i = 0; i < lay.length; i++){
+    const c = LIVE_CLS[effLayerState(i, a)];
+    if (liveHot(c)) deep = i;
+    if (c === "blocked" && block < 0) block = i;
+  }
+  if (block >= 0) return { cls:"cold", txt:`Stopped at ${lay[block].code} ${lay[block].title}.` };
+  if (deep >= 0) return { cls:"warm", txt:`Your input travels down to ${lay[deep].code} ${lay[deep].title}.` };
+  return { cls:"", txt:"Type a payload: the board lights up where it travels." };
+}
+function drawLive(force){
+  if (!state.live || !LAB.map || !state.analysis) return;
+  const st = liveStates();
+  let solved = false;
+  try { solved = !LAB.tour && typeof LAB.solved === "function" && !!LAB.solved(state.analysis) && !state.patched; } catch (_){}
+  const sig = JSON.stringify([LAB.id, st, solved, state.deployedPatch]);
+  const q = el("liveQ");
+  if (document.activeElement !== q && q.value !== state.q) q.value = state.q;
+  if (!force && sig === liveSig) return;
+  liveSig = sig;
+  el("liveBoard").innerHTML = boardSVG(LAB.map, { live:{ st, solved } });
+  const sum = liveSummary(st, solved), ls = el("liveStatus");
+  ls.textContent = sum.txt; ls.className = "livestatus " + sum.cls;
+}
+function setLive(on){
+  state.live = !!(on && LAB.map);
+  stageEl.classList.toggle("is-live", state.live);
+  el("liveMap").hidden = !state.live;
+  el("mapBtn").setAttribute("aria-pressed", String(state.live));
+  if (state.live){ liveSig = ""; drawLive(true); }
+}
+el("liveQ").addEventListener("input", e => { state.q = e.target.value; scheduleLive(); });
+el("liveQ").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing){ e.preventDefault(); fire(state.q, "typed"); } });
+el("liveWalk").addEventListener("click", () => openMap());
+el("liveBoard").addEventListener("click", e => {
+  const g = e.target.closest("[data-node]"); if (!g) return;
+  const n = LAB.map.nodes.find(x => x.id === g.dataset.node); if (!n) return;
+  if (Number.isInteger(n.layer)){ setLive(false); state.cross = false; go(n.layer); }
+  else openMap(n.id);
+});
 
 el("homeBtn").addEventListener("click", goHome);
 

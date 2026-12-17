@@ -283,9 +283,12 @@ replay).
 
 A recon map is the target drawn the way a bug hunter sketches it before
 sending anything: the company, its domains and subdomains, the addresses,
-the open ports, the endpoints, and what sits behind them. It opens from
-the **Recon map** button in the lab's top bar, or with <kbd>M</kbd>. Every
-built-in lab has one; for your own labs it is optional.
+the open ports, the endpoints, and what sits behind them. The **Map**
+button in the lab's top bar, or <kbd>M</kbd>, swaps the stack for this
+board, and it is live: every node with a `layer` takes that layer's taint
+state on each keystroke. The **Walkthrough · real case** button opens the
+same board as a guided lesson. Every built-in lab has one; for your own
+labs it is optional.
 
 The block is pure data, so it also works for labs loaded by hand.
 
@@ -317,8 +320,9 @@ map: {
   `endpoint`, then `data` and `internal` (behind it). `col` overrides it.
 - **Marks:** one node is `weak`, where the bug lives. A `goal` node is what
   the attacker wants. A guided tour may skip the weak mark.
-- **`layer`** ties a box to a plane of the stack: the panel offers a
-  button that closes the map and jumps there.
+- **`layer`** ties a box to a plane of the stack. On the live map the box
+  turns amber, red or cold with that layer's state, and clicking it jumps
+  to the layer. Give a `layer` to every box your input actually crosses.
 - **Text** is escaped. Three bits of markup work: `**bold**`, `` `code` ``,
   and `[[term]]`, which links a word to the beginner glossary. The test
   suite fails if a `[[term]]` has no glossary entry.

@@ -14,7 +14,7 @@ One HTML file. No server, no install, nothing leaves your browser.
 ![single file](https://img.shields.io/badge/app-one%20HTML%20file-f5b301)
 ![dependencies](https://img.shields.io/badge/dependencies-0-2ea44f)
 ![labs](https://img.shields.io/badge/labs-17%20built--in%20%2B%205%20community-6f42c1)
-![maps](https://img.shields.io/badge/recon%20maps-17-1f6feb)
+![maps](https://img.shields.io/badge/live%20maps-17-1f6feb)
 ![offline](https://img.shields.io/badge/runs-in%20the%20browser-1f6feb)
 ![owasp](https://img.shields.io/badge/covers-OWASP%20Top%2010-e5484d)
 ![license](https://img.shields.io/badge/license-MIT-lightgrey)
@@ -55,7 +55,7 @@ Most trainers show you a payload that works. STREXCA shows you the machine it wo
 - **Real engines, simulated effects.** A real SQL lexer. An XSS scanner that knows which handlers fire on their own. A real MD5 against a wordlist. An IP canonicaliser that turns `2852039166` into `169.254.169.254`. Nothing executes. The `alert()` on screen is a drawing the engine has proven would fire.
 - **You type the payload.** An objective completes only when the engine agrees. Type it, or intercept the request and edit the raw bytes. A solve taken from the last hint is labelled as such.
 - **Every lab flips to Defender.** Deploy a patch and it is applied for real: benign traffic keeps flowing, attacks die at a layer you can see, and the tempting wrong fixes fail with the reason.
-- **Every lab starts with a recon map.** Before the payload, you see the target the way a bug hunter draws it: company, domains, subdomains, addresses, open ports, endpoints, and the data behind them.
+- **Every lab has a live map.** The target drawn the way a bug hunter sees it: company, domains, subdomains, addresses, open ports, endpoints, and the data behind them. Type a payload and watch it travel across the map, box by box.
 - **A lab is one data file.** Hand a report or a prompt to an AI and get a new playable lab back. Same instrument, new bug.
 
 ## Who it is for
@@ -92,9 +92,15 @@ The **Defender** tab lists every lab that ships defence data. The same vulnerabl
 
 <div align="center"><br><img src="docs/img/04-defender.png" alt="Defender mode: a parameterised-query patch deployed against the SQL injection lab. The surface shows 'Nothing fired', and the panel confirms every attack vector dies at layer 4." width="880"><br><sub>Defender mode: the real fix deployed. Every vector dies at L4 and benign search still works.</sub><br></div>
 
-## Recon maps
+## Live maps
 
-Press **Recon map** in a lab, or <kbd>M</kbd>. You get the target drawn on a whiteboard, the way a hunter sketches it before sending anything: the company, its domains and subdomains, the IP addresses, the open ports, the endpoints, and what sits behind them. The weak spot is circled, the prize is starred, and the attack path is drawn in amber.
+Press **Map** in a lab, or <kbd>M</kbd>. The stack is replaced by the target drawn on a whiteboard: the company, its domains and subdomains, the IP addresses, the open ports, the endpoints, and what sits behind them. The weak spot is circled and the prize is starred.
+
+The map is live. Type a payload in the field at the top and every box takes the state of its layer, on each keystroke: amber where your bytes travel, red where they turn into code, a dashed outline and "stopped here" where a Defender patch stops them. When the lab is solved, the prize reads **breached**. Click a box to jump to its layer in the stack.
+
+<div align="center"><br><img src="docs/img/08-live-map.png" alt="The live map of the SQL injection lab with a UNION payload typed in: the subdomain, address and port glow amber, the hidden API is red and circled as the bug, the database is marked breached, and the status line says the input reached shop.db." width="880"><br><sub>A UNION payload typed into the live map. The bytes cross the shop, the API turns them into SQL, and the database reads breached.</sub><br><br></div>
+
+The **Walkthrough · real case** button opens the same board as a guided lesson:
 
 - **How a hunter maps it.** A step-by-step walk through the board: how the subdomain was found, which request gave the API away, which error proved the bug. Each step lights up the boxes it talks about.
 - **Seen in the wild.** Most labs end with a public incident caused by the same bug, mapped onto the same board, with links to the sources: TalkTalk's SQL injection, First American's 885 million documents, Capital One's SSRF, the Samy worm, Equifax and others.
@@ -102,7 +108,7 @@ Press **Recon map** in a lab, or <kbd>M</kbd>. You get the target drawn on a whi
 
 Every address on a board is fiction: `.lab` names and the IP ranges reserved for documentation, so nothing points at a real machine.
 
-<div align="center"><br><img src="docs/img/07-recon-map.png" alt="The recon map of the SQL injection lab: the company, two domains, the shop subdomain, its IP address and port, the search page and the hidden API circled as the bug, the database starred as the prize, two sticky notes, and a side panel explaining the step and the selected endpoint." width="880"><br><sub>The SQL injection lab's board. Step 3 lights up the hidden API, and the panel explains what an endpoint is.</sub><br><br></div>
+<div align="center"><br><img src="docs/img/07-recon-map.png" alt="The walkthrough of the SQL injection lab: the company, two domains, the shop subdomain, its IP address and port, the search page and the hidden API circled as the bug, the database starred as the prize, two sticky notes, and a side panel explaining the step and the selected endpoint." width="880"><br><sub>The SQL injection lab's board. Step 3 lights up the hidden API, and the panel explains what an endpoint is.</sub><br><br></div>
 
 ## The seven layers
 
@@ -193,7 +199,7 @@ The community shelf is the only network request STREXCA ever makes, and only whe
 | <kbd>⌥</kbd><kbd>0</kbd>…<kbd>9</kbd> | jump to a layer |
 | <kbd>⌥</kbd><kbd>Space</kbd> | cross-section view, every layer at once |
 | <kbd>Enter</kbd> | fire the payload |
-| <kbd>M</kbd> | open the recon map; <kbd>←</kbd> <kbd>→</kbd> move through its steps |
+| <kbd>M</kbd> | switch between the stack and the live map |
 | <kbd>Esc</kbd> | close popup, then intercept, then back to the catalogue |
 
 Scrolling inside a layer scrolls its content. The wheel only changes layers when there is nothing left to scroll. Add `?perf` to the URL for a timing HUD.
