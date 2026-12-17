@@ -279,6 +279,54 @@ parameter exactly as an origin would). Use `type:"fragment"` for DOM labs
 lesson) and `type:"offline"` for labs with no request (cracking, log
 replay).
 
+### Recon map (optional `map` block)
+
+A recon map is the target drawn the way a bug hunter sketches it before
+sending anything: the company, its domains and subdomains, the addresses,
+the open ports, the endpoints, and what sits behind them. It opens from
+the **Recon map** button in the lab's top bar, or with <kbd>M</kbd>. Every
+built-in lab has one; for your own labs it is optional.
+
+The block is pure data, so it also works for labs loaded by hand.
+
+```js
+map: {
+  target: "Aperture · shop search",            // the board's title
+  intro:  "One or two sentences on what this board shows.",
+  nodes: [
+    { id:"org",  kind:"org",       label:"Aperture" },
+    { id:"shop", kind:"subdomain", label:"shop.strexca.lab", layer:0 },
+    { id:"api",  kind:"endpoint",  label:"GET /api/search?q=", sub:"called by search.js",
+      layer:4, mark:"weak", note:"Why this box matters, for a beginner." },
+    { id:"db",   kind:"data",      label:"shop.db", sub:"products · users", layer:6, mark:"goal" }
+  ],
+  links: [ { from:"org", to:"shop" }, { from:"api", to:"db", label:"f-string SQL", attack:true } ],
+  boundary: 5,                                   // the dashed line is drawn after this column
+  steps: [ { title:"…", text:"…", focus:["shop", "api"] }, … ],      // 2 to 8
+  notes: [ { text:"' → 500. It's in the query!", near:"api" } ],     // up to 4 sticky notes
+  case: {                                        // optional: the same bug in a public incident
+    name:"TalkTalk", year:"2015", text:"…",
+    steps:[ { title:"…", text:"…", focus:["api"] }, … ],
+    sources:[ { label:"ICO investigation", url:"https://…" } ]
+  }
+}
+```
+
+- **Kinds** decide the column: `you`, `tool` and `org` (company),
+  `domain`, `subdomain`, `ip` (addresses), `port` (open doors),
+  `endpoint`, then `data` and `internal` (behind it). `col` overrides it.
+- **Marks:** one node is `weak`, where the bug lives. A `goal` node is what
+  the attacker wants. A guided tour may skip the weak mark.
+- **`layer`** ties a box to a plane of the stack: the panel offers a
+  button that closes the map and jumps there.
+- **Text** is escaped. Three bits of markup work: `**bold**`, `` `code` ``,
+  and `[[term]]`, which links a word to the beginner glossary. The test
+  suite fails if a `[[term]]` has no glossary entry.
+- **Fiction only.** Use `.lab` names and the documentation address
+  ranges 192.0.2.x, 198.51.100.x and 203.0.113.x, or private ones such as
+  10.x. A real case names the company and links its public sources; its
+  facts must come from those sources.
+
 ## 3. Validation & the dev loop
 
 1. Copy `templates/lab-template.js`, fill it in.

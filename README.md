@@ -54,6 +54,7 @@ Most trainers show you a payload that works. STREXCA shows you the machine it wo
 - **Real engines, simulated effects.** A real SQL lexer. An XSS scanner that knows which handlers fire on their own. A real MD5 against a wordlist. An IP canonicaliser that turns `2852039166` into `169.254.169.254`. Nothing executes. The `alert()` on screen is a drawing the engine has proven would fire.
 - **You type the payload.** An objective completes only when the engine agrees. Type it, or intercept the request and edit the raw bytes. A solve taken from the last hint is labelled as such.
 - **Every lab flips to Defender.** Deploy a patch and it is applied for real: benign traffic keeps flowing, attacks die at a layer you can see, and the tempting wrong fixes fail with the reason.
+- **Every lab starts with a recon map.** Before the payload, you see the target the way a bug hunter draws it: company, domains, subdomains, addresses, open ports, endpoints, and the data behind them.
 - **A lab is one data file.** Hand a report or a prompt to an AI and get a new playable lab back. Same instrument, new bug.
 
 ## Who it is for
@@ -89,6 +90,18 @@ The **Defender** tab lists every lab that ships defence data. The same vulnerabl
 - **Wrong fixes fail on screen.** Hide the errors, `LIMIT 1`, quote wrapping, a string blocklist for SSRF (watch `2852039166` sail past), `HttpOnly` for XSS, algorithm pinning for an unsigned JWT. Each one is shown failing, with the reason. A patch counts only when every vector dies.
 
 <div align="center"><br><img src="docs/img/04-defender.png" alt="Defender mode: a parameterised-query patch deployed against the SQL injection lab. The surface shows 'Nothing fired', and the panel confirms every attack vector dies at layer 4." width="880"><br><sub>Defender mode: the real fix deployed. Every vector dies at L4 and benign search still works.</sub><br></div>
+
+## Recon maps
+
+Press **Recon map** in a lab, or <kbd>M</kbd>. You get the target drawn on a whiteboard, the way a hunter sketches it before sending anything: the company, its domains and subdomains, the IP addresses, the open ports, the endpoints, and what sits behind them. The weak spot is circled, the prize is starred, and the attack path is drawn in amber.
+
+- **How a hunter maps it.** A step-by-step walk through the board: how the subdomain was found, which request gave the API away, which error proved the bug. Each step lights up the boxes it talks about.
+- **Seen in the wild.** Most labs end with a public incident caused by the same bug, mapped onto the same board, with links to the sources: TalkTalk's SQL injection, First American's 885 million documents, Capital One's SSRF, the Samy worm, Equifax and others.
+- **Made for beginners.** Click any box to learn what a subdomain, a port or an endpoint is. Underlined words open a one-line definition. A button jumps from a box to its layer in the stack.
+
+Every address on a board is fiction: `.lab` names and the IP ranges reserved for documentation, so nothing points at a real machine.
+
+<div align="center"><br><img src="docs/img/07-recon-map.png" alt="The recon map of the SQL injection lab: the company, two domains, the shop subdomain, its IP address and port, the search page and the hidden API circled as the bug, the database starred as the prize, two sticky notes, and a side panel explaining the step and the selected endpoint." width="880"><br><sub>The SQL injection lab's board. Step 3 lights up the hidden API, and the panel explains what an endpoint is.</sub><br><br></div>
 
 ## The seven layers
 
@@ -145,7 +158,7 @@ Five community labs live in [`labs/`](labs/): `open-redirect` (the annotated ref
 
 ## Write your own lab
 
-A lab is data: layers, presets, a pure `analyze(q)`, per-layer renderers, a taint signature, objectives with hint ladders and an optional Defender edition. It is validated and smoke-run on load against a battery of hostile probes. If `STREXCA.registerLab()` accepts your object, your lab appears in the catalogue, runs in the seven-plane instrument and works with Intercept and Defender.
+A lab is data: layers, presets, a pure `analyze(q)`, per-layer renderers, a taint signature, objectives with hint ladders, an optional Defender edition and an optional recon map. It is validated and smoke-run on load against a battery of hostile probes. If `STREXCA.registerLab()` accepts your object, your lab appears in the catalogue, runs in the seven-plane instrument and works with Intercept and Defender.
 
 - [`docs/AI-LAB-BRIEF.md`](docs/AI-LAB-BRIEF.md): written to hand to an AI. The request shapes, every file to deliver, the full contract and a verify-before-handover loop.
 - [`docs/AUTHORING.md`](docs/AUTHORING.md): the same contract for a human. Helper library, style guide, pre-submit checklist.
@@ -179,6 +192,7 @@ The community shelf is the only network request STREXCA ever makes, and only whe
 | <kbd>⌥</kbd><kbd>0</kbd>…<kbd>9</kbd> | jump to a layer |
 | <kbd>⌥</kbd><kbd>Space</kbd> | cross-section view, every layer at once |
 | <kbd>Enter</kbd> | fire the payload |
+| <kbd>M</kbd> | open the recon map; <kbd>←</kbd> <kbd>→</kbd> move through its steps |
 | <kbd>Esc</kbd> | close popup, then intercept, then back to the catalogue |
 
 Scrolling inside a layer scrolls its content. The wheel only changes layers when there is nothing left to scroll. Add `?perf` to the URL for a timing HUD.

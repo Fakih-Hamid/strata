@@ -1414,6 +1414,108 @@ select.labsel option{background:var(--strexca); color:var(--ink)}
 @media (prefers-reduced-motion:reduce){
   .scene,.plane,.membrane{transition-duration:.01ms !important}
 }
+/* ── RECON MAP ─────────────────────────────────────────────── */
+.mapwrap{position:fixed; inset:0; z-index:66; display:grid; place-items:center;
+  background:color-mix(in srgb, var(--void) 72%, transparent); backdrop-filter:blur(3px)}
+.mapwrap[hidden]{display:none}
+.mapbox{width:min(1400px,97vw); height:min(860px,95svh); display:grid; grid-template-rows:auto minmax(0,1fr);
+  border-radius:14px; overflow:hidden; border:1px solid var(--signal-deep); background:var(--strexca);
+  box-shadow:0 34px 90px rgba(0,0,0,.55)}
+.maphead{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 14px; align-items:start;
+  padding:14px 18px 12px; border-bottom:1px solid var(--rule); background:color-mix(in srgb,var(--void) 40%,transparent)}
+.maphead .callout{color:var(--signal)}
+.mapttl{font-family:var(--mono); font-size:14px; font-weight:700; color:var(--ink); margin-left:10px}
+.mapintro{grid-column:1; margin:2px 0 0; color:var(--ice); font-size:13.5px; max-width:900px}
+.maphead .exx{grid-column:2; grid-row:1 / span 2; font-size:16px}
+.mapmain{display:grid; grid-template-columns:minmax(0,1fr) 360px; min-height:0}
+.board{min-height:0; overflow:auto; padding:14px 18px; display:grid; place-items:center}
+.mapsvg{width:100%; height:100%; max-height:100%; display:block}
+.mapsvg .paper{stroke:none}
+.mapsvg .gridln{fill:none; stroke:var(--rule); stroke-width:.5; opacity:.55}
+.mapsvg .colh{font-family:var(--mono); font-size:10.5px; font-weight:700; letter-spacing:.18em; fill:var(--dim); text-anchor:middle}
+.mapsvg .colrule{stroke:var(--rule-2); stroke-width:1}
+.mapsvg .mapbound{stroke:var(--breach); stroke-width:1.6; stroke-dasharray:7 6; opacity:.75}
+.mapsvg .mapboundt{font-family:var(--mono); font-size:9px; font-weight:700; letter-spacing:.18em; fill:var(--breach); opacity:.85; text-anchor:middle}
+.mapsvg .lnk{fill:none; stroke:var(--ice); stroke-width:1.4; opacity:.7; transition:opacity .2s}
+.mapsvg .lnk.hot{stroke:var(--taint); stroke-width:2.2; stroke-dasharray:8 5; opacity:.95; animation:mapflow 1.2s linear infinite}
+.mapsvg .arr{fill:none; stroke:var(--ice); stroke-width:1.6}
+.mapsvg .arr.hot{stroke:var(--taint)}
+.mapsvg .lnkt{font-family:var(--mono); font-size:10px; fill:var(--ice);
+  paint-order:stroke; stroke:var(--strexca); stroke-width:4px; stroke-linejoin:round}
+.mapsvg .lnkt.hot{fill:var(--taint)}
+.mapsvg .lnkt:not([text-anchor]){text-anchor:middle}
+.mapsvg .off{opacity:.26 !important; animation:none}
+@keyframes mapflow{to{stroke-dashoffset:-26}}
+@media (prefers-reduced-motion: reduce){ .mapsvg .lnk.hot{animation:none} }
+.mapsvg .mnode{cursor:pointer; transition:opacity .2s}
+.mapsvg .mnode:focus{outline:none}
+.mapsvg .mnode:focus-visible .box, .mapsvg .mnode.sel .box{stroke:var(--signal); stroke-width:2.4}
+.mapsvg .box{fill:var(--raise); stroke:var(--rule-2); stroke-width:1.4}
+.mapsvg .box2{fill:none; stroke:var(--rule-2); stroke-width:.8; opacity:.6}
+.mapsvg .mnode.on .box{stroke:var(--signal); stroke-width:2}
+.mapsvg .mnode:hover .box{stroke:var(--signal)}
+.mapsvg .kind{font-family:var(--mono); font-size:8.5px; font-weight:700; letter-spacing:.16em; fill:var(--dim); text-anchor:middle}
+.mapsvg .lbl{font-family:var(--mono); font-size:12.5px; font-weight:700; fill:var(--ink); text-anchor:middle}
+.mapsvg .sub{font-family:var(--sans); font-size:10.5px; fill:var(--ice); text-anchor:middle}
+.mapsvg .k-you .box, .mapsvg .k-tool .box{stroke-dasharray:5 4}
+.mapsvg .k-internal .box{fill:color-mix(in srgb, var(--void) 55%, var(--raise))}
+.mapsvg .m-weak .box{stroke:var(--taint); stroke-width:2.2; fill:color-mix(in srgb, var(--taint-wash) 70%, var(--raise))}
+.mapsvg .m-weak .lbl{fill:var(--taint)}
+.mapsvg .ring{fill:none; stroke:var(--taint); stroke-width:2.2; stroke-dasharray:2 0}
+.mapsvg .m-goal .box{stroke:var(--breach); stroke-width:2; fill:color-mix(in srgb, var(--breach-wash) 80%, var(--raise))}
+.mapsvg .tag{font-family:var(--mono); font-size:11px; font-weight:700; font-style:italic}
+.mapsvg .tag.weak{fill:var(--taint)}
+.mapsvg .tag:not([text-anchor]){text-anchor:middle}
+.mapsvg .tag.goal{fill:var(--breach)}
+.mapsvg .sticky{transition:opacity .2s}
+.mapsvg .stk{fill:color-mix(in srgb, var(--signal-wash) 60%, var(--raise)); stroke:var(--signal-deep); stroke-width:1}
+.mapsvg .leader{fill:none; stroke:var(--dim); stroke-width:1; stroke-dasharray:3 4; opacity:.8}
+.mapsvg .tape{fill:var(--rule-2); opacity:.45}
+.stktxt{font-family:"Segoe Print","Bradley Hand","Comic Sans MS",var(--sans); font-size:11px; line-height:1.3; color:var(--ink)}
+.mappanel{border-left:1px solid var(--rule); display:flex; flex-direction:column; min-height:0; overflow-y:auto;
+  background:color-mix(in srgb,var(--void) 22%,var(--strexca))}
+.maptabs{display:flex; gap:6px; padding:12px 14px 0}
+.maptabs button{flex:1; font-family:var(--mono); font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+  padding:8px 6px; border-radius:8px; border:1px solid var(--rule); background:transparent; color:var(--dim); cursor:pointer}
+.maptabs button.on{border-color:var(--signal); color:var(--ink); background:var(--signal-wash)}
+.maptabs button[hidden]{display:none}
+.mapstep{padding:12px 14px 4px}
+.casehead h3{margin:4px 0 6px; font-size:16px; color:var(--ink)}
+.casehead p{margin:0 0 12px; font-size:13px; line-height:1.6; color:var(--ice)}
+.casehead .callout{color:var(--breach)}
+.stepcard{border:1px solid var(--rule); border-radius:10px; padding:12px 13px; background:var(--raise)}
+.stephead{display:flex; justify-content:space-between; align-items:center; gap:8px}
+.stephead .callout{color:var(--signal)}
+.sdots{display:flex; gap:5px}
+.sdot{width:9px; height:9px; border-radius:50%; border:1px solid var(--rule-2); background:transparent; padding:0; cursor:pointer}
+.sdot.on{background:var(--signal); border-color:var(--signal)}
+.stepcard h4{margin:8px 0 4px; font-size:15px; color:var(--ink)}
+.stepcard p{margin:0; font-size:13.5px; line-height:1.62; color:var(--ice)}
+.stepcard b, .assetcard b{color:var(--ink)}
+.stepcard code, .assetcard code, .casehead code{font-family:var(--mono); font-size:12px; background:var(--void);
+  border:1px solid var(--rule); border-radius:3px; padding:0 4px; color:var(--taint)}
+.stepnav{display:flex; justify-content:space-between; margin-top:12px}
+.stepnav .pill[disabled]{opacity:.35; cursor:default}
+.term{all:unset; cursor:pointer; color:inherit; border-bottom:1.5px dotted var(--signal); }
+.term:hover, .term:focus-visible{color:var(--signal)}
+.sources{display:flex; flex-direction:column; gap:5px; margin:12px 0 2px}
+.sources .callout{color:var(--dim)}
+.sources a{color:var(--signal); font-size:12.5px; text-decoration:none}
+.sources a:hover{text-decoration:underline}
+.mapasset{padding:10px 14px 16px}
+.assethint{margin:4px 0 0; font-size:12.5px; color:var(--dim)}
+.assetcard{border:1px dashed var(--rule-2); border-radius:10px; padding:12px 13px}
+.assetcard .callout{color:var(--taint)}
+.assetcard h4{margin:6px 0 2px; font-family:var(--mono); font-size:14px; color:var(--ink); word-break:break-all}
+.assetsub{font-size:12px; color:var(--dim); margin-bottom:6px}
+.assetcard p{margin:6px 0; font-size:13px; line-height:1.6; color:var(--ice)}
+.assetcard .kindwhat{font-size:12.5px; color:var(--dim)}
+.golayer{margin-top:6px}
+.linkbtn{all:unset; cursor:pointer; color:var(--signal); font-size:12.5px}
+@media (max-width: 900px){
+  .mapmain{grid-template-columns:1fr; grid-template-rows:minmax(300px,1fr) auto}
+  .mappanel{border-left:0; border-top:1px solid var(--rule)}
+}
 </style>
 
 <section class="home" id="home"></section>
@@ -1435,6 +1537,7 @@ select.labsel option{background:var(--strexca); color:var(--ink)}
     </div>
     <div class="push">
       <span class="solve" id="solvePill"><span class="dot"></span><span id="solveTxt">Not solved</span></span>
+      <button class="pill" id="mapBtn" hidden title="The recon map: draw the target before attacking it (M)"><span class="dot"></span><span>Recon map</span></button>
       <button class="pill" id="ixBtn" aria-pressed="false" title="Intercept the lab's virtual request before it fires — edit raw bytes, then send"><span class="dot"></span><span id="ixTxt">Intercept</span></button>
       <button class="pill" id="modeBtn" aria-pressed="false"><span class="dot"></span><span id="modeTxt">Cross-section</span></button>
       <button class="pill" id="themeBtn">Theme</button>
@@ -1488,6 +1591,26 @@ select.labsel option{background:var(--strexca); color:var(--ink)}
       <button class="exx" id="exClose" title="Close">✕</button>
     </div>
     <div class="exbody" id="exBody"></div>
+  </div>
+</div>
+<div class="mapwrap" id="mapwrap" hidden>
+  <div class="mapbox" role="dialog" aria-modal="true" aria-labelledby="mapTitle">
+    <header class="maphead">
+      <div><span class="callout">Recon map</span><span class="mapttl" id="mapTitle"></span></div>
+      <button class="exx" id="mapClose" title="Close (Esc)">✕</button>
+      <p class="mapintro" id="mapIntro"></p>
+    </header>
+    <div class="mapmain">
+      <div class="board" id="mapBoard"></div>
+      <aside class="mappanel">
+        <div class="maptabs" role="tablist">
+          <button type="button" id="mapTabHunt" class="on">How a hunter maps it</button>
+          <button type="button" id="mapTabCase">Seen in the wild</button>
+        </div>
+        <div class="mapstep" id="mapStep"></div>
+        <div class="mapasset" id="mapAsset"></div>
+      </aside>
+    </div>
   </div>
 </div>
 </div>
@@ -4622,6 +4745,708 @@ const LABS = [LAB_FOUNDATIONS,
 /* the frozen ids of the shipped labs — external files may replace their own
    kind (iterate on a reload), never the built-ins */
 const BUILTIN_IDS = new Set(LABS.map(l => l.id));
+/* ────────────────────────────────────────────────────────────
+   RECON MAPS
+   Before a bug hunter sends a payload, they draw the target: the company,
+   its domains, the subdomains, the addresses, the open ports, the pages
+   and API calls, and what sits behind them. Each built-in lab carries one
+   of these boards, plus a public case where the same bug hit a real
+   company. Assets are fiction: .lab names and documentation IP ranges
+   (RFC 5737), so nothing on a board points at a real machine.
+   ──────────────────────────────────────────────────────────── */
+const MAP_COLS = ["Company", "Domains", "Subdomains", "Addresses", "Open doors", "Endpoints", "Behind it"];
+const MAP_KIND = {
+  you:      { col:0, label:"You",        what:"The person doing the recon. On a real program you only touch what the scope allows." },
+  tool:     { col:0, label:"Attacker's tool", what:"Something the attacker brings or controls: a wordlist, a script, a page on their own site." },
+  org:      { col:0, label:"Company",    what:"The target. Recon starts from a name: what the company owns, what it bought, which brands it runs." },
+  domain:   { col:1, label:"Domain",     what:"A name the company registered, like aperture.lab. One company often owns several, and each one is a separate starting point." },
+  subdomain:{ col:2, label:"Subdomain",  what:"A name under a domain, like shop.aperture.lab. Every subdomain is usually a different app, often built by a different team. Forgotten ones are where bugs hide." },
+  ip:       { col:3, label:"Address",    what:"The IP address the name points to: the actual machine (or load balancer) answering. DNS turns the name into this number." },
+  port:     { col:4, label:"Open door",  what:"A port is a numbered door on the machine. 443 is HTTPS, 22 is SSH, 5432 is PostgreSQL. Each open door is a program listening, and each program can have bugs." },
+  endpoint: { col:5, label:"Endpoint",   what:"One URL the app answers: a page or an API call, with its parameters. This is where your input enters the app." },
+  data:     { col:6, label:"Data",       what:"What the attacker actually wants: a table, a file, a balance, a session. Every map ends here." },
+  internal: { col:6, label:"Inside",     what:"A machine or service you cannot reach from the internet. The bug lets your request travel there anyway." }
+};
+
+/* Beginner glossary. [[term]] in any map text becomes a clickable word. */
+const GLOSSARY = {
+  "recon":"Short for reconnaissance: listing everything a target exposes before testing any of it. Most of a bug hunter's time goes here.",
+  "attack surface":"Everything an outsider can reach: every name, address, open port, page and parameter. A bigger surface means more places for a bug.",
+  "scope":"The list of assets a bug bounty program allows you to test. Out-of-scope assets are off limits, even if they look vulnerable.",
+  "domain":"A registered name such as aperture.lab. It is the root of a tree of subdomains.",
+  "subdomain":"A name under a domain, such as shop.aperture.lab or ops.aperture.lab. Each one usually runs its own app.",
+  "dns":"The internet's phone book. It turns a name like shop.aperture.lab into an IP address.",
+  "certificate transparency":"Public logs of every HTTPS certificate issued. Searching them for a domain lists subdomains the company never linked anywhere.",
+  "ip address":"The number that identifies a machine on a network, like 203.0.113.10. Addresses starting with 10. or 192.168. are private, reachable only from inside.",
+  "port":"A numbered door on a machine. A program listens behind each open port: 443 for HTTPS, 22 for SSH, 5432 for PostgreSQL.",
+  "https":"HTTP inside an encrypted tunnel. The encryption hides the traffic from eavesdroppers. It does nothing against a bug in the app itself.",
+  "endpoint":"One URL an app answers, such as GET /api/search. Each endpoint takes input, and input is where bugs start.",
+  "parameter":"A named value sent with a request, like q=lens in /search?q=lens. Parameters are the most common entry point for your input.",
+  "api":"The part of an app that other programs talk to, usually in JSON. The browser's own JavaScript calls it, so devtools show you every API call.",
+  "devtools":"The browser's built-in inspector (F12). The Network tab lists every request a page makes, including API calls the page never shows.",
+  "server":"The program, on a machine you do not control, that receives the request and decides what to answer.",
+  "database":"Where the app keeps its records: products, users, orders. The app talks to it in SQL.",
+  "sql":"The language apps use to ask a database for rows: SELECT name FROM products WHERE ...",
+  "trust boundary":"The line where data from outside meets code that makes decisions. Every bug in this app is a byte that crossed it and was trusted.",
+  "session":"How the app remembers you between requests, usually through a cookie or a token sent with every request.",
+  "cookie":"A small value the browser stores per site and sends back automatically with every request to that site.",
+  "token":"A string that proves who you are or what you may do. Whoever holds it is treated as you.",
+  "jwt":"JSON Web Token: a token made of a header, a payload (who you are, your role) and a signature that proves the server wrote it.",
+  "signature":"A cryptographic seal. If the server checks it, any change to the token breaks it. If it does not check it, anyone can write their own token.",
+  "hash":"A one-way fingerprint of a value. Sites store the hash of your password, and compare hashes at login.",
+  "salt":"A random value added to each password before hashing, so two identical passwords get different hashes and precomputed tables stop working.",
+  "rainbow table":"A huge precomputed list of password to hash pairs. Without a salt, cracking a hash becomes a lookup.",
+  "credential stuffing":"Trying leaked email and password pairs on other sites, because people reuse passwords.",
+  "proxy":"A machine that sits in front of the app and forwards requests. It may cache, log or filter them.",
+  "waf":"Web Application Firewall: a filter in front of the app that blocks requests matching known attack patterns. It guesses from the outside; the bug is still inside.",
+  "cdn":"Content Delivery Network: servers around the world that cache and serve a site's files close to the visitor.",
+  "rate limit":"A cap on how many requests one client may send in a period of time. Without it, guessing is only a matter of speed.",
+  "enumeration":"Finding valid values one by one: usernames, ids, files. The app helps when its answers differ between valid and invalid.",
+  "metadata service":"A special address inside cloud servers (169.254.169.254) that tells the machine about itself, including temporary keys. Only the machine should ever ask it.",
+  "cloud":"Servers rented from a provider such as AWS. Apps there get permissions through roles, and the keys for those roles live on the machine.",
+  "bucket":"A cloud storage folder, such as an Amazon S3 bucket. A bucket set to public can be listed and downloaded by anyone.",
+  "internal network":"The private network behind the company's edge. Databases and admin tools live there because nothing outside should reach them.",
+  "shell":"The program that runs commands on a server, like /bin/sh. If your text reaches it, your text becomes commands.",
+  "path traversal":"Using ../ in a file name to climb out of the folder the app meant to serve.",
+  "idor":"Insecure Direct Object Reference: the app fetches a record by an id you send and never checks the record is yours.",
+  "xss":"Cross-Site Scripting: your text lands in a page as code, and runs in the browser of whoever views it.",
+  "dom":"The live tree of elements the browser builds from a page. JavaScript reads and writes it.",
+  "sink":"The place in code where data turns into something dangerous: innerHTML, eval, a SQL string, a shell command.",
+  "fragment":"The part of a URL after #. The browser keeps it to itself and never sends it to the server.",
+  "csrf":"Cross-Site Request Forgery: another site makes your browser send a request to an app you are logged into, and your cookie rides along.",
+  "ssrf":"Server-Side Request Forgery: you make the server fetch a URL of your choice, from inside its own network.",
+  "sql injection":"Your text ends up inside a SQL query as code, so you can change what the query does.",
+  "command injection":"Your text ends up inside a shell command, so you can run your own commands on the server.",
+  "business logic":"The rules of the app: who pays what, who may see what, what happens in which order. A logic bug breaks a rule without any strange characters.",
+  "dependency":"Code the app uses but did not write, such as a library. Its bugs ship with the app.",
+  "cve":"A public id for a known vulnerability, like CVE-2017-5638. Once a CVE is out, attackers scan for every machine still running the old version.",
+  "patch":"The fixed version of the code. A patch only protects the machines it is installed on.",
+  "log":"The record a system keeps of what happened. If the request was never logged, nobody can see the attack later.",
+  "monitoring":"People and tools watching logs and alerts. Logs nobody reads detect nothing.",
+  "bug bounty":"A program where a company pays outside researchers for reporting vulnerabilities in its scope.",
+  "writeup":"A researcher's public account of a bug: how they found it, what it allowed, how it was fixed. Reading writeups is how most hunters learn.",
+  "payload":"The input crafted to trigger the bug.",
+  "origin":"The scheme, host and port of a page, like https://bank.aperture.lab. Browsers keep different origins apart, with a few exceptions that CSRF abuses.",
+  "same-site cookie":"A cookie setting that stops the browser sending the cookie on requests started by other sites. It is the modern default defence against CSRF."
+};
+const MAPS = {
+
+foundations:{
+  target:"Aperture · a camera shop",
+  intro:"Before any attack, a hunter draws the target. This first board has no bug to find: it only shows how a name you type turns into a page, and where your search ends up.",
+  nodes:[
+    { id:"you", kind:"you", label:"You", sub:"a browser and curiosity", note:"Everything starts from the outside, with nothing more than what any visitor has." },
+    { id:"org", kind:"org", label:"Aperture", sub:"sells cameras online", note:"The company. Recon starts from its name: its website, its brands, its job ads, its code on GitHub." },
+    { id:"dom", kind:"domain", label:"strexca.lab", sub:"the shop's brand domain", note:"The domain behind the storefront. Companies often run shops under a brand name that differs from the company name." },
+    { id:"shop", kind:"subdomain", label:"shop.strexca.lab", sub:"the storefront", layer:0, note:"The name you type in the browser. [[dns]] turns it into an address." },
+    { id:"ip", kind:"ip", label:"203.0.113.10", sub:"web server", note:"The machine answering for shop.strexca.lab. 203.0.113.x is a range reserved for documentation, so it points nowhere real." },
+    { id:"p443", kind:"port", label:"443 · HTTPS", sub:"nginx in front of app.py", layer:3, note:"The open door. Port 443 speaks [[https]]: the request travels encrypted, then gets decrypted on the server." },
+    { id:"search", kind:"endpoint", label:"GET /search?q=lens", sub:"your search box", layer:2, note:"Your words leave the browser here, in the q [[parameter]]. In this tour the server handles them safely. In every other lab, this is the spot where things go wrong." },
+    { id:"app", kind:"internal", label:"app.py · 10.0.1.5", sub:"the program deciding", layer:4, note:"The application code. It sits on the [[internal network]], reachable only through the front door." },
+    { id:"db", kind:"data", label:"shop.db · products", sub:"what the page shows", layer:6, mark:"goal", note:"The [[database]]. The app asks it for products in [[sql]] and turns the rows into the page you see." }
+  ],
+  links:[
+    { from:"you", to:"org", label:"picks a target" }, { from:"org", to:"dom", label:"owns" },
+    { from:"dom", to:"shop", label:"names" }, { from:"shop", to:"ip", label:"DNS points to" },
+    { from:"ip", to:"p443", label:"listens on" }, { from:"p443", to:"search", label:"serves" },
+    { from:"search", to:"app", label:"handled by", attack:true }, { from:"app", to:"db", label:"asks in SQL", attack:true }
+  ],
+  boundary:5,
+  steps:[
+    { title:"Start from a name", text:"A hunter starts with the company: **Aperture**. What domains does it own? The shop lives on **strexca.lab**, a brand name. Finding every [[domain]] a company owns is the first job of [[recon]].", focus:["you", "org", "dom"] },
+    { title:"From a name to a machine", text:"**shop.strexca.lab** is a [[subdomain]]. Your browser asks [[dns]] for its address and gets **203.0.113.10**. That number is the machine you are really talking to.", focus:["dom", "shop", "ip"] },
+    { title:"Find the open door", text:"The machine listens on [[port]] 443, the door for [[https]]. A scan of a real target lists every open port, and each one is a program that could have a bug.", focus:["ip", "p443"] },
+    { title:"Find where your input goes", text:"Type a search and watch the Network tab of [[devtools]]: the page calls **/search?q=lens**. That [[parameter]] carries your words into the app. Hunters collect every [[endpoint]] like this one.", focus:["p443", "search"] },
+    { title:"Behind the counter", text:"Past the [[trust boundary]], app.py builds a [[sql]] query and the [[database]] answers. You never see these boxes directly. The other labs are about making your input reach them in a way the developer did not plan.", focus:["search", "app", "db"] }
+  ],
+  notes:[ { text:"Every lab is this same drawing with one box broken.", near:"app", dy:-70 } ]
+},
+
+sqli:{
+  target:"Aperture · shop search",
+  intro:"The shop's search box sends your words to an API, and the API pastes them into a SQL query. The board shows how a hunter finds that API and why the users table is the prize.",
+  nodes:[
+    { id:"org", kind:"org", label:"Aperture", sub:"camera shop" },
+    { id:"d1", kind:"domain", label:"aperture.lab", sub:"corporate site" },
+    { id:"d2", kind:"domain", label:"strexca.lab", sub:"shop brand", note:"Found in the shop's footer and in its HTTPS certificate. Same company, second domain, second attack surface." },
+    { id:"shop", kind:"subdomain", label:"shop.strexca.lab", sub:"storefront", layer:0 },
+    { id:"ip", kind:"ip", label:"203.0.113.10", sub:"nginx + app.py" },
+    { id:"p443", kind:"port", label:"443 · HTTPS", layer:3 },
+    { id:"page", kind:"endpoint", label:"GET /search", sub:"the page you see", layer:1 },
+    { id:"api", kind:"endpoint", label:"GET /api/search?q=", sub:"called by search.js", layer:4, mark:"weak", note:"The page never shows this URL. search.js calls it in the background, and the Network tab of [[devtools]] reveals it. A single quote here returns a SQL error: the value is pasted into the query." },
+    { id:"db", kind:"data", label:"shop.db", sub:"products · users", layer:6, mark:"goal", note:"The search reads the products table. The users table, with emails and passwords, lives in the same database. [[sql injection]] lets the search read it too." }
+  ],
+  links:[
+    { from:"org", to:"d1", label:"owns" }, { from:"org", to:"d2", label:"owns" },
+    { from:"d2", to:"shop" }, { from:"shop", to:"ip", label:"DNS" }, { from:"ip", to:"p443" },
+    { from:"p443", to:"page" }, { from:"page", to:"api", label:"fetch() in search.js", attack:true },
+    { from:"api", to:"db", label:"f-string SQL", attack:true }
+  ],
+  boundary:5,
+  steps:[
+    { title:"Two domains, one company", text:"The corporate site is **aperture.lab**, but the shop runs on **strexca.lab**. A hunter reads the footer, the privacy page and the [[certificate transparency]] logs to find every [[domain]] in [[scope]].", focus:["org", "d1", "d2"] },
+    { title:"The storefront", text:"**shop.strexca.lab** resolves to one machine with one open door, 443. Small surface, so the interesting part will be inside the app.", focus:["shop", "ip", "p443"] },
+    { title:"The hidden API", text:"The search page looks static. [[devtools]] shows the truth: every keystroke calls **/api/search?q=**. Hunters test the [[api]] directly, because the page often hides what the API accepts.", focus:["page", "api"] },
+    { title:"One quote, one error", text:"Send a single `'`. The API answers 500 with **sqlite3.OperationalError**. Your quote closed the developer's string early: the value is part of the query. That is [[sql injection]].", focus:["api"] },
+    { title:"Pick the prize", text:"Error messages name the [[database]]: SQLite, file shop.db. Products are public, so they are worth nothing. The **users** table is the goal, and UNION SELECT can append its rows to the search results.", focus:["api", "db"] }
+  ],
+  notes:[ { text:"Search shows my word in the title. My text reaches the server.", near:"page", dy:62 },
+          { text:"' → 500 · sqlite3 error. It's in the query!", near:"api", dy:62 } ],
+  case:{
+    name:"TalkTalk", year:"2015",
+    text:"In October 2015 attackers used [[sql injection]] against web pages TalkTalk had inherited when it bought Tiscali. They took data on 156,959 customers, including bank details for 15,656. The UK regulator fined TalkTalk £400,000, then a record, and noted the technique had been well understood for over ten years.",
+    steps:[
+      { title:"Old pages nobody watched", text:"The vulnerable pages came with an acquisition. Forgotten assets like these are exactly what [[recon]] digs up: they still answer, and nobody maintains them.", focus:["d1", "shop", "page"] },
+      { title:"Same bug as this lab", text:"A parameter on those pages was pasted into a database query. The attackers used it to read customer tables.", focus:["api"] },
+      { title:"Warnings missed", text:"The regulator found two earlier SQL injection attacks on the same pages, in July and September 2015. Nobody acted on them because the pages were not monitored.", focus:["api", "db"] }
+    ],
+    sources:[
+      { label:"ICO: how the TalkTalk investigation unfolded", url:"https://ico.org.uk/about-the-ico/media-centre/talktalk-cyber-attack-how-the-ico-investigation-unfolded/" },
+      { label:"Wikipedia: 2015 TalkTalk data breach", url:"https://en.wikipedia.org/wiki/2015_TalkTalk_data_breach" }
+    ]
+  }
+},
+
+"xss-reflected":{
+  target:"Aperture · shop search page",
+  intro:"Here the search echoes your words back into the HTML. The victim is a person: anyone who opens a link you crafted runs your code on the shop's origin.",
+  nodes:[
+    { id:"you", kind:"you", label:"You", sub:"crafting a link" },
+    { id:"org", kind:"org", label:"Aperture", sub:"camera shop" },
+    { id:"dom", kind:"domain", label:"strexca.lab" },
+    { id:"shop", kind:"subdomain", label:"shop.strexca.lab", sub:"storefront" },
+    { id:"ip", kind:"ip", label:"203.0.113.10" },
+    { id:"p443", kind:"port", label:"443 · HTTPS", layer:3 },
+    { id:"search", kind:"endpoint", label:"GET /search?q=", sub:"echoes q into the HTML", layer:4, mark:"weak", note:"The server writes your search into the page without escaping it: 1 result for \"<your text>\". If your text is HTML, the browser builds it as HTML." },
+    { id:"victim", kind:"internal", label:"A shopper's browser", sub:"logged in to the shop", layer:6, note:"The code runs here, in someone else's browser, with their session on shop.strexca.lab." },
+    { id:"session", kind:"data", label:"Their session", sub:"cookies · account · cart", mark:"goal", note:"Script on the shop's [[origin]] can read the page, act as the user, and send data out." }
+  ],
+  links:[
+    { from:"org", to:"dom", label:"owns" }, { from:"dom", to:"shop" }, { from:"shop", to:"ip" }, { from:"ip", to:"p443" },
+    { from:"p443", to:"search" }, { from:"you", to:"victim", label:"sends a link", attack:true },
+    { from:"search", to:"victim", label:"reflects the payload", attack:true }, { from:"victim", to:"session", label:"runs as them", attack:true }
+  ],
+  boundary:5,
+  steps:[
+    { title:"Find what the page repeats", text:"Hunters type a unique word, like **zx9q**, into every field and look for it in the page source. Wherever it comes back, the app is writing your input into HTML.", focus:["shop", "search"] },
+    { title:"Check how it is written", text:"Search for `<b>zx9q</b>`. If the result turns bold, the page did not escape `<` and `>`. Your text is being parsed as markup: that is [[xss]].", focus:["search"] },
+    { title:"Aim at a person", text:"Reflected XSS needs a victim. The attack is a link to /search?q=... sent by chat or email. When a logged-in shopper opens it, the shop itself sends them your code.", focus:["you", "victim", "search"] },
+    { title:"What the script can do", text:"The script runs on the shop's [[origin]]. It acts as the shopper: it reads the page, uses their [[session]], and can send what it finds to the attacker.", focus:["victim", "session"] }
+  ],
+  notes:[ { text:"<b>zx9q</b> came back bold → not escaped", near:"search", dy:62 } ],
+  case:{
+    name:"The Samy worm, MySpace", year:"2005",
+    text:"Samy Kamkar hid script in his MySpace profile. Every visitor ran it: it added Samy as a friend, wrote \"but most of all, samy is my hero\" on their profile, and copied itself there. Over a million users ran it within about 20 hours, and MySpace went offline to clean it up. It was [[xss]] of the stored kind: the payload sat in a profile, where every visitor met it.",
+    steps:[
+      { title:"Input that becomes page", text:"MySpace let users put HTML in their profile and filtered out script. The filter missed a way through, so profile text became running code.", focus:["search"] },
+      { title:"Every visitor is a victim", text:"Viewing an infected profile ran the code in the viewer's browser, logged in to MySpace.", focus:["victim"] },
+      { title:"Acting as the user", text:"With the victim's session the code sent a friend request and copied itself into the victim's own profile. That is how it spread from one profile to over a million.", focus:["victim", "session"] }
+    ],
+    sources:[ { label:"Wikipedia: Samy (computer worm)", url:"https://en.wikipedia.org/wiki/Samy_(computer_worm)" } ]
+  }
+},
+
+"xss-dom":{
+  target:"Aperture · client-side search",
+  intro:"This bug never touches the server. The page's own JavaScript reads the part of the URL after # and writes it into the page with innerHTML.",
+  nodes:[
+    { id:"you", kind:"you", label:"You", sub:"crafting a link" },
+    { id:"org", kind:"org", label:"Aperture" },
+    { id:"shop", kind:"subdomain", label:"shop.strexca.lab" },
+    { id:"ip", kind:"ip", label:"203.0.113.10", note:"The server only ever sees /search. It has no idea what follows the #." },
+    { id:"page", kind:"endpoint", label:"/search#<fragment>", sub:"the URL you send", layer:0, note:"The [[fragment]] stays in the browser. Server logs, proxies and WAFs never see it." },
+    { id:"js", kind:"endpoint", label:"search.js", sub:"el.innerHTML = hash", layer:1, mark:"weak", note:"The [[sink]]. innerHTML builds whatever HTML it is given. The developer meant to show a word and wrote a parser call instead." },
+    { id:"victim", kind:"internal", label:"A shopper's browser", layer:6 },
+    { id:"session", kind:"data", label:"Their session", mark:"goal" }
+  ],
+  links:[
+    { from:"org", to:"shop" }, { from:"shop", to:"ip" }, { from:"ip", to:"page", label:"serves the page" },
+    { from:"you", to:"page", label:"crafts #payload", attack:true }, { from:"page", to:"js", label:"location.hash", attack:true },
+    { from:"js", to:"victim", label:"innerHTML", attack:true }, { from:"victim", to:"session", attack:true }
+  ],
+  boundary:4,
+  steps:[
+    { title:"Read the JavaScript", text:"For DOM bugs a hunter reads the site's own scripts. Open search.js in [[devtools]] and search for **location**, **innerHTML**, **document.write**. Those are the usual sources and sinks.", focus:["shop", "js"] },
+    { title:"Follow the fragment", text:"search.js takes `location.hash` and writes it into the page. The [[fragment]] after # is never sent to the server, so no server-side filter can catch it.", focus:["page", "js"] },
+    { title:"Mind the sink", text:"innerHTML does not run `<script>` tags. It does run event handlers, so `<img src=x onerror=...>` fires. Knowing each [[sink]]'s rules is half of DOM XSS.", focus:["js"] },
+    { title:"Same prize as before", text:"The code runs on the shop's [[origin]], in the victim's browser, with their session.", focus:["victim", "session"] }
+  ],
+  notes:[ { text:"Server logs show /search and nothing else.", near:"ip", dy:62 } ]
+},
+
+"xss-waf":{
+  target:"Aperture · search behind a WAF",
+  intro:"Same reflected bug, now with a web application firewall in front of the shop. The WAF blocks requests that look like attacks. The bug behind it is unchanged.",
+  nodes:[
+    { id:"you", kind:"you", label:"You" },
+    { id:"org", kind:"org", label:"Aperture" },
+    { id:"shop", kind:"subdomain", label:"shop.strexca.lab" },
+    { id:"edge", kind:"ip", label:"198.51.100.20", sub:"CDN + WAF edge", layer:3, note:"The name now points at the [[cdn]], whose [[waf]] inspects every request before forwarding it. Response headers like Server or Via often reveal which product it is." },
+    { id:"rules", kind:"port", label:"443 · WAF rules", sub:"blocks <script, onerror…", layer:3, mark:"weak", note:"A blocklist: it rejects requests containing known bad strings. HTML has far more ways to run code than any list can name." },
+    { id:"origin", kind:"internal", label:"203.0.113.10", sub:"the real origin server", note:"The shop's own server, behind the edge. Sometimes it is reachable directly, which skips the WAF entirely." },
+    { id:"search", kind:"endpoint", label:"GET /search?q=", sub:"still echoes q", layer:4 },
+    { id:"session", kind:"data", label:"Victim's session", mark:"goal" }
+  ],
+  links:[
+    { from:"org", to:"shop" }, { from:"shop", to:"edge", label:"DNS → CDN" }, { from:"edge", to:"rules" },
+    { from:"rules", to:"search", label:"forwards what passes", attack:true }, { from:"rules", to:"origin", label:"proxies to" },
+    { from:"search", to:"session", attack:true }, { from:"you", to:"rules", label:"probes the filter", attack:true }
+  ],
+  boundary:4,
+  steps:[
+    { title:"Spot the edge", text:"Look up shop.strexca.lab: it resolves to a [[cdn]] range, and a blocked request returns a WAF error page. A [[waf]] is in the way.", focus:["shop", "edge"] },
+    { title:"Map the filter", text:"Send pieces one at a time: `<b>`, `<script>`, `onerror=`, `<svg>`. Note which get blocked. You are drawing the blocklist from the outside.", focus:["you", "rules"] },
+    { title:"Find what the list forgot", text:"The list names some tags and handlers. HTML has dozens more. A tag or event the list never heard of passes straight through to the same reflection.", focus:["rules", "search"] },
+    { title:"The bug never moved", text:"The fix belongs in the app: escape the output. The WAF only guesses what an attack looks like.", focus:["search", "session"] }
+  ],
+  notes:[ { text:"<script → 403. <b> → 200. It's a list.", near:"rules", dy:66 } ]
+},
+
+idor:{
+  target:"Aperture · account API",
+  intro:"You are a normal customer, account 1001. The account page loads your data from an API that takes the account number in the URL, and never checks the number is yours.",
+  nodes:[
+    { id:"you", kind:"you", label:"You · account 1001", sub:"a real, logged-in user" },
+    { id:"org", kind:"org", label:"Aperture" },
+    { id:"dom", kind:"domain", label:"aperture.lab" },
+    { id:"shop", kind:"subdomain", label:"shop.aperture.lab", layer:0 },
+    { id:"ip", kind:"ip", label:"203.0.113.10" },
+    { id:"p443", kind:"port", label:"443 · HTTPS", layer:3 },
+    { id:"mine", kind:"endpoint", label:"GET /api/account?id=1001", sub:"your own data", layer:2 },
+    { id:"other", kind:"endpoint", label:"GET /api/account?id=1002", sub:"same request, next number", layer:5, mark:"weak", note:"The server checks that you are logged in. It never checks that account 1002 belongs to you. That missing check is the whole bug: [[idor]]." },
+    { id:"accounts", kind:"data", label:"accounts table", sub:"1000 is the admin", layer:6, mark:"goal" }
+  ],
+  links:[
+    { from:"org", to:"dom" }, { from:"dom", to:"shop" }, { from:"shop", to:"ip" }, { from:"ip", to:"p443" },
+    { from:"p443", to:"mine" }, { from:"you", to:"mine", label:"your page loads" },
+    { from:"mine", to:"other", label:"change one digit", attack:true }, { from:"other", to:"accounts", label:"no owner check", attack:true }
+  ],
+  boundary:5,
+  steps:[
+    { title:"Use the app like a customer", text:"Hunters make an account and click everything. Logic bugs only show up when you use the real features as a real user.", focus:["you", "shop"] },
+    { title:"Watch the requests", text:"The account page calls **/api/account?id=1001**. Your account number is in the URL. Any id you can see, you can change.", focus:["mine"] },
+    { title:"Change one thing", text:"Send id=1002. You get someone else's name and address. The server confirmed who you are and forgot to ask whether this record is yours.", focus:["mine", "other"] },
+    { title:"Find the best record", text:"Ids are sequential, so 1000 probably came first: the admin. Small sequential numbers make [[enumeration]] trivial.", focus:["other", "accounts"] }
+  ],
+  notes:[ { text:"id=1001 → me. id=1002 → a stranger. id=1000 → ?", near:"other", dy:62 } ],
+  case:{
+    name:"First American Financial", year:"2019",
+    text:"A US title insurance company served customer documents at links containing a document number. Changing the number in a valid link opened other people's files, with no login. About 885 million documents going back to 2003 were exposed, including bank account numbers, Social Security numbers and driver's licence images. Researcher Ben Shoval found it and Brian Krebs reported it in May 2019.",
+    steps:[
+      { title:"A link with a number", text:"A customer received a link to their own document. The link carried a sequential document number.", focus:["mine"] },
+      { title:"The next number", text:"Changing the number returned someone else's document. No check tied the document to the person asking: the same missing check as this lab.", focus:["other"] },
+      { title:"Years of records", text:"Because the numbers were sequential, every document since 2003 was one increment away.", focus:["accounts"] }
+    ],
+    sources:[ { label:"KrebsOnSecurity, 24 May 2019", url:"https://krebsonsecurity.com/2019/05/first-american-financial-corp-leaked-hundreds-of-millions-of-title-insurance-records/" } ]
+  }
+},
+
+lfi:{
+  target:"Aperture · documentation site",
+  intro:"A docs subdomain serves help pages by file name. The server glues your file name onto a folder path, so ../ climbs out of the folder.",
+  nodes:[
+    { id:"org", kind:"org", label:"Aperture" },
+    { id:"dom", kind:"domain", label:"aperture.lab" },
+    { id:"docs", kind:"subdomain", label:"docs.aperture.lab", sub:"help pages", layer:0, note:"Found by [[subdomain]] enumeration. Docs, help and status sites are often small side projects with less review than the main shop." },
+    { id:"ip", kind:"ip", label:"203.0.113.14" },
+    { id:"p443", kind:"port", label:"443 · HTTPS", layer:3 },
+    { id:"ep", kind:"endpoint", label:"GET /docs?f=guide.md", sub:"a file name in the URL", layer:5, mark:"weak", note:"A parameter that holds a file name is a classic [[path traversal]] candidate. The server joins it onto /srv/docs and opens whatever path results." },
+    { id:"folder", kind:"internal", label:"/srv/docs/", sub:"where it meant to read", layer:6 },
+    { id:"secrets", kind:"data", label:"/etc/passwd · app .env", sub:"files outside the folder", layer:6, mark:"goal", note:"/etc/passwd proves the bug. The app's own config file is the real prize: database passwords and API keys." }
+  ],
+  links:[
+    { from:"org", to:"dom" }, { from:"dom", to:"docs" }, { from:"docs", to:"ip" }, { from:"ip", to:"p443" },
+    { from:"p443", to:"ep" }, { from:"ep", to:"folder", label:"join(root, f)" },
+    { from:"ep", to:"secrets", label:"f=../../etc/passwd", attack:true }
+  ],
+  boundary:5,
+  steps:[
+    { title:"List the side sites", text:"Search [[certificate transparency]] logs for aperture.lab and you find **docs.aperture.lab**. Side sites get less attention than the main shop.", focus:["dom", "docs"] },
+    { title:"Spot the file name", text:"Pages load as **/docs?f=guide.md**. A [[parameter]] holding a file name tells you the server opens files based on your input.", focus:["ep"] },
+    { title:"Climb out", text:"Each `../` goes one folder up. `f=../../../etc/passwd` asks for a file outside /srv/docs. If it comes back, the server never checked where the path ended up.", focus:["ep", "folder", "secrets"] },
+    { title:"Go for the config", text:"/etc/passwd only proves the bug. Hunters then try the app's own files, like .env or config.py, which hold credentials for everything else.", focus:["secrets"] }
+  ],
+  notes:[ { text:"f= takes a file name… what about ../ ?", near:"ep", dy:62 } ],
+  case:{
+    name:"Fortinet VPN, CVE-2018-13379", year:"2019 to 2021",
+    text:"FortiOS, the system on Fortinet firewalls, had a [[path traversal]] bug in its SSL VPN web portal. Without logging in, anyone could download a system file that held VPN session data, including usernames and plain passwords. Researchers Orange Tsai and Meh Chang detailed it in August 2019. In November 2020 someone posted credentials taken from about 50,000 unpatched devices, and national security agencies warned that attackers kept exploiting it.",
+    steps:[
+      { title:"A login page on the internet", text:"VPN portals sit on the public internet by design, so scanners find every one of them.", focus:["docs", "ip"] },
+      { title:"A crafted file path", text:"A request with ../ sequences reached outside the web folder, before any login. Same bug as this lab.", focus:["ep"] },
+      { title:"The file with the passwords", text:"The file it read held session data with plain usernames and passwords, which unlocked the network behind the VPN.", focus:["secrets"] }
+    ],
+    sources:[
+      { label:"Rapid7 analysis of CVE-2018-13379", url:"https://www.rapid7.com/blog/post/ra-cve-2018-13379-path-traversal-in-fortinet-fortios-analysis/" },
+      { label:"CERT NZ advisory", url:"https://www.cert.govt.nz/it-specialists/advisories/vulnerability-in-fortinet-firewalls-being-exploited/" }
+    ]
+  }
+},
+
+csrf:{
+  target:"Aperture Bank · transfers",
+  intro:"The bank only checks the session cookie on a transfer. Your page, on another site, makes the victim's browser send the transfer, and the browser attaches their cookie by itself.",
+  nodes:[
+    { id:"you", kind:"you", label:"You", sub:"own an unrelated website" },
+    { id:"evil", kind:"tool", label:"cheap-lenses.example", sub:"your page", layer:0, note:"A page you control. It holds a hidden form that posts to the bank and submits itself." },
+    { id:"org", kind:"org", label:"Aperture Bank" },
+    { id:"bank", kind:"subdomain", label:"bank.aperture.lab", layer:0 },
+    { id:"ip", kind:"ip", label:"198.51.100.7" },
+    { id:"victim", kind:"internal", label:"Victim's browser", sub:"still logged in to the bank", layer:1, col:3, note:"The deputy. It holds the bank [[cookie]] and attaches it to every request to the bank, whoever started that request." },
+    { id:"transfer", kind:"endpoint", label:"POST /api/transfer", sub:"to=…&amount=…", layer:5, mark:"weak", note:"It accepts any request carrying the cookie. There is no secret token in the form and the cookie has no [[same-site cookie]] protection." },
+    { id:"ledger", kind:"data", label:"The ledger", sub:"money moves", layer:6, mark:"goal" }
+  ],
+  links:[
+    { from:"org", to:"bank" }, { from:"bank", to:"ip" }, { from:"ip", to:"transfer" },
+    { from:"you", to:"evil", label:"hosts" }, { from:"evil", to:"victim", label:"victim visits", attack:true },
+    { from:"victim", to:"transfer", label:"auto-POST + cookie", attack:true }, { from:"transfer", to:"ledger", attack:true }
+  ],
+  boundary:4,
+  steps:[
+    { title:"Find an action that matters", text:"Hunters list every request that changes something: transfers, email changes, password changes. Each is a [[csrf]] candidate.", focus:["bank", "transfer"] },
+    { title:"Look at what proves intent", text:"Capture the transfer request. It carries only the session [[cookie]] and the form fields. No hidden token, no password confirmation.", focus:["transfer"] },
+    { title:"Build the trap page", text:"On a site you own, write a form with the same fields that submits itself. The victim only has to open your page while logged in to the bank.", focus:["you", "evil", "victim"] },
+    { title:"The browser does the rest", text:"The browser sends the POST to the bank and attaches the bank cookie. The bank sees a valid session and moves the money.", focus:["victim", "transfer", "ledger"] }
+  ],
+  notes:[ { text:"Only a cookie proves it's them. Cookies travel by themselves.", near:"transfer", dy:62 } ],
+  case:{
+    name:"ING Direct, found by Princeton", year:"2008",
+    text:"William Zeller and Edward Felten of Princeton reported [[csrf]] bugs on four major sites. At ING Direct, a page on another site could open new accounts for a logged-in customer and transfer money out of their account. They believed it was the first CSRF bug known to move money at a financial institution. ING fixed it after a private report. YouTube, MetaFilter and The New York Times had CSRF bugs too.",
+    steps:[
+      { title:"An action protected by a cookie only", text:"ING's transfer requests were accepted with nothing more than the customer's session.", focus:["transfer"] },
+      { title:"A page elsewhere", text:"A page on another site could send those requests from the customer's own browser.", focus:["evil", "victim"] },
+      { title:"Money moved", text:"The bank saw a valid session and executed the transfer.", focus:["ledger"] }
+    ],
+    sources:[ { label:"Princeton CITP, 29 September 2008", url:"https://blog.citp.princeton.edu/2008/09/29/popular-websites-vulnerable-cross-site-request-forgery-attacks/" } ]
+  }
+},
+
+crypto:{
+  target:"Aperture · leaked user table",
+  intro:"Assume the users table already leaked. Whether the passwords survive depends on one decision made years ago: how they were hashed.",
+  nodes:[
+    { id:"org", kind:"org", label:"Aperture" },
+    { id:"shop", kind:"subdomain", label:"shop.aperture.lab", layer:0 },
+    { id:"db", kind:"internal", label:"users table", sub:"leaked in a dump", col:3, layer:6 },
+    { id:"hash", kind:"internal", label:"md5(password)", sub:"no salt", col:4, layer:5, mark:"weak", note:"MD5 is fast, and without a [[salt]] the same password always gives the same [[hash]]. Fast plus unsalted means one precomputed table cracks every common password." },
+    { id:"table", kind:"tool", label:"Rainbow table", sub:"precomputed hash → password", col:5, note:"A [[rainbow table]] turns cracking into a lookup. 5f4dcc3b5aa765d61d8327deb882cf99 is \"password\", everywhere, forever." },
+    { id:"plain", kind:"data", label:"Plain passwords", sub:"admin: password", mark:"goal" },
+    { id:"other", kind:"data", label:"Other sites", sub:"same email, same password", note:"People reuse passwords, so cracked hashes become logins elsewhere: [[credential stuffing]]." }
+  ],
+  links:[
+    { from:"org", to:"shop" }, { from:"shop", to:"db", label:"stores users in" }, { from:"db", to:"hash", label:"password column" },
+    { from:"hash", to:"table", label:"look up", attack:true }, { from:"table", to:"plain", attack:true }, { from:"plain", to:"other", label:"reuse", attack:true }
+  ],
+  boundary:4,
+  steps:[
+    { title:"Start from a leak", text:"Breaches happen. A hunter judging password storage assumes the table is already out and asks how long the passwords last.", focus:["db"] },
+    { title:"Read the column", text:"Every value is 32 hex characters: MD5. Two users have the same value, so there is no [[salt]].", focus:["hash"] },
+    { title:"Look it up", text:"Paste a [[hash]] into a [[rainbow table]] or a wordlist cracker. Common passwords come back instantly.", focus:["hash", "table", "plain"] },
+    { title:"The damage spreads", text:"Each cracked password is tried on email, banking and social sites. The leak of one shop becomes many account takeovers.", focus:["plain", "other"] }
+  ],
+  notes:[ { text:"Two users, same hash → same password, no salt", near:"hash", dy:62 } ],
+  case:{
+    name:"LinkedIn", year:"2012",
+    text:"About 6.5 million LinkedIn password hashes were posted on a forum in 2012. They were SHA-1 without a [[salt]], so huge numbers were cracked within days. In 2016 a much larger set from the same breach, about 117 million emails with hashes, was offered for sale, and LinkedIn reset passwords again.",
+    steps:[
+      { title:"The table leaked", text:"Attackers got the password column out of LinkedIn's database.", focus:["db"] },
+      { title:"Fast, unsalted hashes", text:"Unsalted SHA-1 has the same weakness as this lab's MD5: identical passwords share a hash, and the hash is fast to compute.", focus:["hash"] },
+      { title:"Cracked at scale", text:"Precomputed tables and wordlists recovered a large share of the passwords quickly, and reused passwords exposed other accounts.", focus:["plain", "other"] }
+    ],
+    sources:[
+      { label:"KrebsOnSecurity, 18 May 2016", url:"https://krebsonsecurity.com/2016/05/as-scope-of-2012-breach-expands-linkedin-to-again-reset-passwords-for-some-users/" },
+      { label:"Have I Been Pwned: LinkedIn", url:"https://haveibeenpwned.com/breach/LinkedIn" }
+    ]
+  }
+},
+
+cmdi:{
+  target:"Aperture · ops console",
+  intro:"Subdomain enumeration turns up ops.aperture.lab, an internal tool left on the internet. Its ping page pastes your host name into a shell command.",
+  nodes:[
+    { id:"org", kind:"org", label:"Aperture" },
+    { id:"dom", kind:"domain", label:"aperture.lab" },
+    { id:"ops", kind:"subdomain", label:"ops.aperture.lab", sub:"an admin tool", layer:0, note:"Names like ops, admin, staging, jenkins or vpn point at internal tools. Hunters look for them first, because they were rarely built to face the internet." },
+    { id:"ip", kind:"ip", label:"203.0.113.30" },
+    { id:"p443", kind:"port", label:"443 · HTTPS", layer:3 },
+    { id:"ping", kind:"endpoint", label:"GET /ops/ping?host=", sub:"runs ping on the server", layer:4, mark:"weak", note:"A feature that runs a system tool with your input is a [[command injection]] candidate. The code builds the string \"ping -c 1 \" + host and gives it to [[shell]]." },
+    { id:"sh", kind:"internal", label:"/bin/sh", sub:"reads ; | ` as syntax", layer:5 },
+    { id:"os", kind:"data", label:"The server itself", sub:"files · processes · keys", layer:6, mark:"goal" }
+  ],
+  links:[
+    { from:"org", to:"dom" }, { from:"dom", to:"ops", label:"found by enumeration" }, { from:"ops", to:"ip" }, { from:"ip", to:"p443" },
+    { from:"p443", to:"ping" }, { from:"ping", to:"sh", label:"\"ping \" + host", attack:true }, { from:"sh", to:"os", label:"; id", attack:true }
+  ],
+  boundary:5,
+  steps:[
+    { title:"Enumerate subdomains", text:"Wordlists and [[certificate transparency]] logs reveal **ops.aperture.lab**. An ops console on the public internet is a gift.", focus:["dom", "ops"] },
+    { title:"Find the system call", text:"A ping page asks for a host and prints raw ping output. That output format means the server is running the real ping program.", focus:["ping"] },
+    { title:"Add a second command", text:"In a [[shell]], `;` ends one command and starts another. `127.0.0.1; id` runs ping, then id, which prints the user the server runs as.", focus:["ping", "sh"] },
+    { title:"You are on the server", text:"Now any command runs: read config files, list processes, reach the [[internal network]]. This is usually the most severe class of bug.", focus:["sh", "os"] }
+  ],
+  notes:[ { text:"Output looks like real ping → it calls the OS", near:"ping", dy:62 } ],
+  case:{
+    name:"Shellshock, CVE-2014-6271", year:"2014",
+    text:"A bug in Bash, disclosed in September 2014, let text in an environment variable run as commands. Web servers using CGI scripts copy request headers into environment variables before starting Bash. So a header such as User-Agent: () { :;}; followed by a command ran that command on the server. Mass scanning started within days of disclosure.",
+    steps:[
+      { title:"Input reaches a shell", text:"The web server handed request headers to Bash through environment variables.", focus:["ping"] },
+      { title:"Text became commands", text:"Bash parsed the crafted header as a function plus extra commands, and ran them: [[command injection]] through a header.", focus:["sh"] },
+      { title:"Full control", text:"Attackers ran whatever they wanted with the web server's permissions.", focus:["os"] }
+    ],
+    sources:[ { label:"Wikipedia: Shellshock (software bug)", url:"https://en.wikipedia.org/wiki/Shellshock_(software_bug)" } ]
+  }
+},
+
+design:{
+  target:"Aperture · checkout",
+  intro:"No strange characters here. The checkout sends the price from the browser, and the server believes it. This is a [[business logic]] bug: the rule \"the shop sets the price\" was never written into the code.",
+  nodes:[
+    { id:"you", kind:"you", label:"You", sub:"a customer with a cart" },
+    { id:"org", kind:"org", label:"Aperture" },
+    { id:"shop", kind:"subdomain", label:"shop.aperture.lab", layer:0 },
+    { id:"ip", kind:"ip", label:"203.0.113.10" },
+    { id:"form", kind:"endpoint", label:"checkout form", sub:"hidden field: price", layer:1, note:"The price travels inside the form. Anything in the browser is under the customer's control, hidden or not." },
+    { id:"co", kind:"endpoint", label:"POST /checkout", sub:"{ item, price }", layer:5, mark:"weak", note:"The server charges whatever price arrives. It should look the price up itself from the item id." },
+    { id:"orders", kind:"data", label:"orders table", sub:"a $1,140 sensor for $1", layer:6, mark:"goal" }
+  ],
+  links:[
+    { from:"org", to:"shop" }, { from:"shop", to:"ip" }, { from:"ip", to:"form" },
+    { from:"you", to:"form", label:"edits the request", attack:true }, { from:"form", to:"co", label:"price: 1.00", attack:true },
+    { from:"co", to:"orders", label:"charged as sent", attack:true }
+  ],
+  boundary:4,
+  steps:[
+    { title:"Understand the business", text:"Before testing, a hunter writes down the rules: who sets the price, when is payment taken, what can a customer change. Bugs are rules the code forgot.", focus:["org", "shop"] },
+    { title:"Follow the money", text:"Intercept the checkout request. It carries **price** next to the item. Any number the browser sends is a number the customer can change.", focus:["form", "co"] },
+    { title:"Change the rule", text:"Set price to 1.00 and send. The order goes through at your price. No payload, no special characters, just a value the server should never have trusted.", focus:["co", "orders"] }
+  ],
+  notes:[ { text:"Who decides the price? The request says: me.", near:"co", dy:62 } ]
+},
+
+misconfig:{
+  target:"Aperture · files left on the web server",
+  intro:"The shop's web server serves everything in its folder, including files that were never meant to be public: an environment file, a backup, a git folder.",
+  nodes:[
+    { id:"org", kind:"org", label:"Aperture" },
+    { id:"shop", kind:"subdomain", label:"shop.aperture.lab", layer:0 },
+    { id:"ip", kind:"ip", label:"203.0.113.10" },
+    { id:"web", kind:"port", label:"443 · nginx", sub:"serves the whole folder", layer:3, mark:"weak", note:"A configuration problem: the server serves any file in the web root. No code is broken. One missing deny rule exposes everything." },
+    { id:"env", kind:"endpoint", label:"GET /.env", sub:"database password", layer:2 },
+    { id:"bak", kind:"endpoint", label:"GET /backup.zip", sub:"old copy of the site", layer:2 },
+    { id:"git", kind:"endpoint", label:"GET /.git/config", sub:"points to the source repo", layer:2 },
+    { id:"db", kind:"data", label:"db.internal:5432", sub:"reachable with the leaked password", layer:6, mark:"goal" }
+  ],
+  links:[
+    { from:"org", to:"shop" }, { from:"shop", to:"ip" }, { from:"ip", to:"web" },
+    { from:"web", to:"env", attack:true }, { from:"web", to:"bak", attack:true }, { from:"web", to:"git", attack:true },
+    { from:"env", to:"db", label:"credentials", attack:true }
+  ],
+  boundary:5,
+  steps:[
+    { title:"Guess the usual names", text:"Hunters request a short list of file names that should never be public: **/.env**, **/.git/config**, **/backup.zip**, **/config.php.bak**. Tools do this in seconds.", focus:["web", "env", "bak", "git"] },
+    { title:"Read what comes back", text:"A 200 on /.env means the file is served. It holds the database host and password in plain text.", focus:["env"] },
+    { title:"Use it", text:"Credentials from a config file open the systems behind the shop. Here the database itself.", focus:["env", "db"] }
+  ],
+  notes:[ { text:"/.env → 200 ?! should be 404", near:"env", dy:58 } ],
+  case:{
+    name:"Accenture cloud storage", year:"2017",
+    text:"In September 2017 researchers at UpGuard found four Amazon S3 [[bucket]]s belonging to Accenture that anyone could download. They held internal keys and credentials, including a master key for Accenture's AWS key management service. Accenture secured the buckets a day after the private report. Nothing was hacked: the storage was simply set to public.",
+    steps:[
+      { title:"Storage set to public", text:"A storage setting left files readable by anyone who knew or guessed the bucket names.", focus:["web"] },
+      { title:"Files full of secrets", text:"Like this lab's .env, the files held credentials and keys for other systems.", focus:["env", "bak"] },
+      { title:"Keys to more doors", text:"Leaked keys open the systems they belong to, far beyond the original storage.", focus:["db"] }
+    ],
+    sources:[ { label:"UpGuard: cloud leak at Accenture", url:"https://www.upguard.com/breaches/cloud-leak-accenture" } ]
+  }
+},
+
+components:{
+  target:"Aperture · profile bios",
+  intro:"The shop renders profile bios with an old Markdown library that lets raw HTML through. The app's own code is fine. The bug shipped inside a [[dependency]].",
+  nodes:[
+    { id:"org", kind:"org", label:"Aperture" },
+    { id:"shop", kind:"subdomain", label:"shop.aperture.lab", layer:0 },
+    { id:"ip", kind:"ip", label:"203.0.113.10" },
+    { id:"bio", kind:"endpoint", label:"POST /profile", sub:"bio=…", layer:2 },
+    { id:"lib", kind:"internal", label:"marked 0.3.x", sub:"a 9-year-old library", col:5, layer:5, mark:"weak", note:"Version strings leak in many places: JavaScript file names, comments, error pages, package files. Each version maps to a list of known [[cve]] ids." },
+    { id:"adv", kind:"tool", label:"Public advisory", sub:"the known bug and its fix", col:4, layer:6, note:"Once a bug is public, attackers do not need to find it. They only need to find who did not [[patch]]." },
+    { id:"viewers", kind:"data", label:"Everyone who views the bio", sub:"runs the stored script", mark:"goal" }
+  ],
+  links:[
+    { from:"org", to:"shop" }, { from:"shop", to:"ip" }, { from:"ip", to:"bio" },
+    { from:"bio", to:"lib", label:"renders with", attack:true }, { from:"adv", to:"lib", label:"describes" },
+    { from:"lib", to:"viewers", label:"raw HTML passes", attack:true }
+  ],
+  boundary:5,
+  steps:[
+    { title:"Fingerprint the software", text:"Hunters note every library and version they can see. Here the bundled script still carries its version header: marked 0.3.x.", focus:["shop", "lib"] },
+    { title:"Check the advisories", text:"Search the version in advisory databases. Old marked versions let HTML inside Markdown straight through to the page.", focus:["lib", "adv"] },
+    { title:"Use the known bug", text:"Put an HTML payload in your bio. Every visitor of your profile runs it. You wrote no exploit: the library's public bug did the work.", focus:["bio", "lib", "viewers"] }
+  ],
+  notes:[ { text:"marked.min.js → v0.3 → look up advisories", near:"lib", dy:62 } ],
+  case:{
+    name:"Equifax", year:"2017",
+    text:"Equifax ran Apache Struts, a Java web framework, on an online dispute portal. A critical Struts bug, CVE-2017-5638, was published with a fix in March 2017, and Equifax was alerted. The portal was never patched. Attackers used the published bug to get in and ran about 9,000 queries against Equifax databases, exposing data on well over 140 million people.",
+    steps:[
+      { title:"A framework inside the app", text:"The portal's own code was not the problem. Struts, a [[dependency]], was.", focus:["lib"] },
+      { title:"A public bug with a public fix", text:"The [[cve]] and its [[patch]] were public in March 2017. Attackers scanned for servers still running the old version.", focus:["adv", "lib"] },
+      { title:"Months of access", text:"The intrusion went unnoticed for 76 days. The STREXCA logging lab tells that part of the story.", focus:["viewers"] }
+    ],
+    sources:[
+      { label:"US House Oversight Committee report (PDF)", url:"https://oversight.house.gov/wp-content/uploads/2018/12/Equifax-Report.pdf" },
+      { label:"Security Affairs: the GAO report on Equifax", url:"https://securityaffairs.com/76067/reports/equifax-hack-gao-report.html" }
+    ]
+  }
+},
+
+auth:{
+  target:"Aperture · login",
+  intro:"The login page answers differently for unknown emails and wrong passwords, and it never slows anyone down. Together that turns guessing into a list.",
+  nodes:[
+    { id:"you", kind:"you", label:"You", sub:"a list of emails" },
+    { id:"org", kind:"org", label:"Aperture" },
+    { id:"shop", kind:"subdomain", label:"shop.aperture.lab", layer:0 },
+    { id:"edge", kind:"port", label:"443 · no throttle", sub:"no rate limit", layer:3, note:"No [[rate limit]] means thousands of attempts per minute from one machine." },
+    { id:"login", kind:"endpoint", label:"POST /login", sub:"\"no such user\" vs \"wrong password\"", layer:5, mark:"weak", note:"Two different error messages tell you which emails exist. That is user [[enumeration]]." },
+    { id:"users", kind:"data", label:"Real accounts", sub:"admin@aperture.lab: password", layer:6, mark:"goal" }
+  ],
+  links:[
+    { from:"org", to:"shop" }, { from:"shop", to:"edge" }, { from:"edge", to:"login" },
+    { from:"you", to:"edge", label:"many guesses", attack:true }, { from:"login", to:"users", label:"which emails exist", attack:true }
+  ],
+  boundary:4,
+  steps:[
+    { title:"Compare the answers", text:"Try a made-up email, then a real one with a wrong password. If the messages, status codes or response times differ, the login tells you who has an account.", focus:["login"] },
+    { title:"Build the list", text:"Run a list of likely emails through the form. The ones that say \"wrong password\" are real users.", focus:["you", "login", "users"] },
+    { title:"Guess without limits", text:"Nothing blocks you after 5 or 50 failures. Common passwords against known users will land, given enough tries.", focus:["edge", "login", "users"] }
+  ],
+  notes:[ { text:"\"no such user\" ≠ \"wrong password\"", near:"login", dy:62 } ],
+  case:{
+    name:"Instagram password reset", year:"2019",
+    text:"Researcher Laxman Muthiyah showed that Instagram's mobile password reset used a six-digit code. Instagram limited guesses per IP address, but sending guesses in parallel from many addresses got past the limit, so all one million codes could be tried within the code's lifetime. Facebook fixed it and paid a $30,000 bounty.",
+    steps:[
+      { title:"A guessable secret", text:"A six-digit code has one million values. That is small if guessing is cheap.", focus:["login"] },
+      { title:"A limit with a gap", text:"The [[rate limit]] counted per address. Many addresses and parallel requests went around it.", focus:["edge"] },
+      { title:"Any account", text:"Guessing the code meant resetting the password of any account.", focus:["users"] }
+    ],
+    sources:[ { label:"WeLiveSecurity, 16 July 2019", url:"https://www.welivesecurity.com/2019/07/16/instagram-account-could-have-been-hijacked/" } ]
+  }
+},
+
+jwt:{
+  target:"Aperture · account session",
+  intro:"Your session is a JWT: a readable token that says who you are and your role. The server reads it and never checks the signature, so you can write your own.",
+  nodes:[
+    { id:"you", kind:"you", label:"You", sub:"role: customer" },
+    { id:"org", kind:"org", label:"Aperture" },
+    { id:"shop", kind:"subdomain", label:"shop.aperture.lab", layer:0 },
+    { id:"ip", kind:"ip", label:"203.0.113.10" },
+    { id:"tok", kind:"endpoint", label:"Authorization: Bearer eyJ…", sub:"header.payload.signature", layer:1, note:"A [[jwt]] is three base64 parts. The first two are plain JSON anyone can read and edit. Only the [[signature]] stops edits, if someone checks it." },
+    { id:"acct", kind:"endpoint", label:"GET /account", sub:"decodes, never verifies", layer:4, mark:"weak", note:"The server accepts \"alg\": \"none\", a token with no signature at all, and trusts the role inside." },
+    { id:"admin", kind:"data", label:"role: admin", sub:"the admin panel", layer:6, mark:"goal" }
+  ],
+  links:[
+    { from:"org", to:"shop" }, { from:"shop", to:"ip" }, { from:"ip", to:"acct" },
+    { from:"you", to:"tok", label:"edits role", attack:true }, { from:"tok", to:"acct", attack:true }, { from:"acct", to:"admin", label:"trusted as sent", attack:true }
+  ],
+  boundary:4,
+  steps:[
+    { title:"Find the token", text:"Every request carries **Authorization: Bearer eyJ…**. Strings starting with eyJ are base64 JSON: a [[jwt]].", focus:["tok"] },
+    { title:"Read it", text:"Decode the middle part: {\"sub\": \"you@aperture.lab\", \"role\": \"customer\"}. The role is in your hands.", focus:["you", "tok"] },
+    { title:"Write your own", text:"Change role to admin and set the header's alg to none. If the server answers as admin, it never checked the [[signature]].", focus:["tok", "acct", "admin"] }
+  ],
+  notes:[ { text:"eyJ… = base64 JSON. role: customer → admin?", near:"tok", dy:62 } ],
+  case:{
+    name:"JWT libraries and alg: none", year:"2015",
+    text:"In March 2015 Tim McLean reported that several popular JWT libraries would accept tokens whose header said \"alg\": \"none\", meaning no signature, and treat them as valid. Apps using those libraries believed any token anyone wrote. The libraries were patched, for example the Node.js package jsonwebtoken in version 4.2.2.",
+    steps:[
+      { title:"The token describes its own check", text:"The header names the algorithm. The libraries believed it, even when it said none.", focus:["tok"] },
+      { title:"No signature, still valid", text:"A token with no [[signature]] passed verification, the exact failure of this lab.", focus:["acct"] },
+      { title:"Any identity", text:"Whoever wrote a token chose the user and the role.", focus:["admin"] }
+    ],
+    sources:[ { label:"Auth0: critical vulnerabilities in JSON Web Token libraries", url:"https://auth0.com/blog/critical-vulnerabilities-in-json-web-token-libraries/" } ]
+  }
+},
+
+logging:{
+  target:"Aperture · what the defenders see",
+  intro:"This board is drawn from the defender's chair. An account takeover is happening, and every box shows where the evidence should have been kept, and was not.",
+  nodes:[
+    { id:"att", kind:"you", label:"Attacker", sub:"2,100 login attempts" },
+    { id:"shop", kind:"subdomain", label:"shop.aperture.lab", layer:0 },
+    { id:"proxy", kind:"port", label:"proxy logs", sub:"kept 24 hours", layer:3 },
+    { id:"cfg", kind:"endpoint", label:"log config", sub:"failures not recorded", layer:4, mark:"weak", note:"The app logs successful logins only. 2,099 failures leave no trace in the place anyone looks." },
+    { id:"siem", kind:"internal", label:"SOC dashboard", sub:"no alert rule", layer:5, note:"[[monitoring]] only sees what reaches it, and only alerts on rules someone wrote." },
+    { id:"acct", kind:"data", label:"A taken-over account", sub:"looks like a normal login", layer:6, mark:"goal" }
+  ],
+  links:[
+    { from:"att", to:"shop", label:"guesses", attack:true }, { from:"shop", to:"proxy" }, { from:"proxy", to:"cfg" },
+    { from:"cfg", to:"siem", label:"what gets forwarded" }, { from:"shop", to:"acct", label:"one success", attack:true }
+  ],
+  boundary:4,
+  steps:[
+    { title:"Every attack leaves noise", text:"2,100 attempts from one address in minutes is loud. The question is whether anything wrote it down.", focus:["att", "shop"] },
+    { title:"Follow the evidence", text:"The proxy saw it but keeps [[log]]s for a day. The app never records failed logins. The dashboard has no rule for many failures from one source.", focus:["proxy", "cfg", "siem"] },
+    { title:"What the defenders see", text:"One successful login, which looks normal. The takeover is invisible until the customer complains.", focus:["siem", "acct"] }
+  ],
+  notes:[ { text:"2,099 failures → 0 log lines", near:"cfg", dy:62 } ],
+  case:{
+    name:"Equifax, the detection gap", year:"2017",
+    text:"Attackers inside Equifax ran about 9,000 database queries before anyone noticed. A device meant to inspect encrypted traffic had an expired certificate, so it could not see that traffic. When the certificate was renewed on 29 July 2017, staff spotted the suspicious traffic right away. The US GAO found the breach went undetected for 76 days.",
+    steps:[
+      { title:"A loud intrusion", text:"Thousands of queries over weeks is a lot of noise.", focus:["att", "shop"] },
+      { title:"A blind sensor", text:"The inspection device was not seeing the traffic because of an expired certificate. Evidence never reached the people watching.", focus:["proxy", "siem"] },
+      { title:"76 days", text:"Detection came only when the sensor worked again.", focus:["acct"] }
+    ],
+    sources:[
+      { label:"Security Affairs: the GAO report on Equifax", url:"https://securityaffairs.com/76067/reports/equifax-hack-gao-report.html" },
+      { label:"US House Oversight Committee report (PDF)", url:"https://oversight.house.gov/wp-content/uploads/2018/12/Equifax-Report.pdf" }
+    ]
+  }
+},
+
+ssrf:{
+  target:"Aperture · import by URL",
+  intro:"A product page lets staff import an image from a URL. The server fetches it, from inside the company's cloud network, where it can reach machines you cannot.",
+  nodes:[
+    { id:"you", kind:"you", label:"You" },
+    { id:"org", kind:"org", label:"Aperture" },
+    { id:"shop", kind:"subdomain", label:"shop.aperture.lab", layer:0 },
+    { id:"ip", kind:"ip", label:"203.0.113.10", sub:"a cloud server" },
+    { id:"imp", kind:"endpoint", label:"POST /products/import", sub:"{ \"url\": … }", layer:4, mark:"weak", note:"Any feature where the server fetches a URL you give is an [[ssrf]] candidate: image import, link previews, webhooks, PDF generators." },
+    { id:"meta", kind:"internal", label:"169.254.169.254", sub:"cloud metadata service", layer:5, note:"The [[metadata service]] answers only requests from the machine itself. Through SSRF, the machine is the one asking." },
+    { id:"dbi", kind:"internal", label:"db.internal", sub:"private network", layer:5 },
+    { id:"keys", kind:"data", label:"Temporary cloud keys", sub:"→ storage buckets", layer:6, mark:"goal", note:"The metadata service hands out the server's role keys. With them, an attacker calls the [[cloud]] provider's API as the server." }
+  ],
+  links:[
+    { from:"org", to:"shop" }, { from:"shop", to:"ip" }, { from:"ip", to:"imp" },
+    { from:"you", to:"imp", label:"url=http://169.254…", attack:true },
+    { from:"imp", to:"meta", label:"server fetches", attack:true }, { from:"imp", to:"dbi" },
+    { from:"meta", to:"keys", attack:true }
+  ],
+  boundary:4,
+  steps:[
+    { title:"Find a fetcher", text:"Look for any feature that takes a URL: image import, avatar from URL, link preview, webhook. The server makes that request itself.", focus:["imp"] },
+    { title:"Point it inward", text:"Give it an address only the server can reach: **169.254.169.254**, the cloud [[metadata service]], or a name on the [[internal network]].", focus:["imp", "meta", "dbi"] },
+    { title:"Collect the keys", text:"The metadata service answers with the server's temporary keys. With those keys an attacker can list and download the company's storage [[bucket]]s.", focus:["meta", "keys"] },
+    { title:"Blocklists leak", text:"Filters that block the string 169.254.169.254 miss the same address written as 2852039166 or in hex. The Defender tab shows which fixes hold.", focus:["imp"] }
+  ],
+  notes:[ { text:"The server fetches it. From inside!", near:"imp", dy:62 } ],
+  case:{
+    name:"Capital One", year:"2019",
+    text:"An attacker abused a misconfigured web application firewall running on Capital One's AWS servers, widely described as an [[ssrf]] flaw. Requests reached the [[metadata service]], which returned temporary keys for the server's role. That role could list over 700 storage buckets, and data on about 100 million people in the US and 6 million in Canada was downloaded. AWS later made a version of the metadata service that requires a token, which blocks this simple path.",
+    steps:[
+      { title:"A server that makes requests", text:"A misconfigured server could be made to send requests of the attacker's choosing.", focus:["imp"] },
+      { title:"The metadata address", text:"Those requests reached 169.254.169.254 and came back with the role's temporary keys.", focus:["meta"] },
+      { title:"Too many permissions", text:"The role could read storage buckets full of customer data, so the keys were enough to download it.", focus:["keys"] }
+    ],
+    sources:[
+      { label:"KrebsOnSecurity: what we can learn from the Capital One hack", url:"https://krebsonsecurity.com/2019/08/what-we-can-learn-from-the-capital-one-hack/" },
+      { label:"Cloud Security Alliance: technical analysis", url:"https://cloudsecurityalliance.org/blog/2019/08/09/a-technical-analysis-of-the-capital-one-cloud-misconfiguration-breach" }
+    ]
+  }
+}
+};
+for (const L of LABS) if (MAPS[L.id]) L.map = MAPS[L.id];
 
 /* Real-world severity for each bug class — typical CVSS 3.1 base scores
    these findings carry in actual bug-triage. Teaching tool: the number a
@@ -4773,6 +5598,66 @@ function validateLab(L, opts = {}){
   if (L.card){
     need(!Array.isArray(L.card.sig) || (L.card.sig.length === N && L.card.sig.every(c => "axds".includes(c))),
       `card.sig: exactly ${N} marks, each one of a | x | d | s`);
+  }
+  /* RECON MAP: optional. Pure data, no functions: the target drawn the way a
+     hunter sketches it before sending a single payload. Company, domains,
+     subdomains, addresses, ports, endpoints, and what sits behind them.
+     Text is escaped on render; [[term]], **bold** and `code` are the only
+     markup. Literal sets only: this function is inlined into the sandbox. */
+  if (L.map !== undefined){
+    const M = L.map;
+    const KINDS = ["you", "tool", "org", "domain", "subdomain", "ip", "port", "endpoint", "data", "internal"];
+    const str = (v, max) => typeof v === "string" && v.length > 0 && v.length <= max;
+    need(M && typeof M === "object" && !Array.isArray(M), "map: an object (optional)");
+    if (M && typeof M === "object" && !Array.isArray(M)){
+      need(str(M.target, 60), "map.target: short string naming the target (60 chars max)");
+      need(str(M.intro, 400), "map.intro: one or two sentences (400 chars max)");
+      const ids = new Set();
+      need(Array.isArray(M.nodes) && M.nodes.length >= 3 && M.nodes.length <= 24, "map.nodes: 3 to 24 assets");
+      (Array.isArray(M.nodes) ? M.nodes : []).forEach((n, i) => {
+        const at = `map.nodes[${i}]`;
+        if (!n || typeof n !== "object"){ errs.push(`${at}: an object`); return; }
+        need(str(n.id, 24) && /^[a-z0-9-]+$/.test(n.id) && !ids.has(n.id), `${at}.id: unique lowercase slug`);
+        if (typeof n.id === "string") ids.add(n.id);
+        need(KINDS.includes(n.kind), `${at}.kind: one of ${KINDS.join(" | ")}`);
+        need(str(n.label, 40), `${at}.label: 1 to 40 chars`);
+        if (n.sub !== undefined) need(str(n.sub, 40), `${at}.sub: 1 to 40 chars`);
+        if (n.note !== undefined) need(str(n.note, 600), `${at}.note: up to 600 chars`);
+        if (n.layer !== undefined) need(Number.isInteger(n.layer) && n.layer >= 0 && n.layer < N, `${at}.layer: a layer index 0..${N - 1}`);
+        if (n.col !== undefined) need(Number.isInteger(n.col) && n.col >= 0 && n.col <= 6, `${at}.col: 0..6`);
+        if (n.mark !== undefined) need(["weak", "goal"].includes(n.mark), `${at}.mark: "weak" | "goal"`);
+      });
+      if (!L.tour) need((Array.isArray(M.nodes) ? M.nodes : []).some(n => n && n.mark === "weak"), 'map.nodes: mark one asset "weak", where the bug lives (a guided tour may have none)');
+      need(Array.isArray(M.links), "map.links: array of {from, to, label?, attack?}");
+      (Array.isArray(M.links) ? M.links : []).forEach((k, i) =>
+        need(k && ids.has(k.from) && ids.has(k.to) && k.from !== k.to && (k.label === undefined || str(k.label, 30)),
+          `map.links[${i}]: from and to name two different nodes; label up to 30 chars`));
+      if (M.boundary !== undefined)
+        need(Number.isInteger(M.boundary) && M.boundary >= 0 && M.boundary <= 5, "map.boundary: column 0..5, the line is drawn after it");
+      const steps = (arr, where) => {
+        need(Array.isArray(arr) && arr.length >= 2 && arr.length <= 8, `${where}: 2 to 8 steps`);
+        (Array.isArray(arr) ? arr : []).forEach((s, i) => {
+          need(s && str(s.title, 60) && str(s.text, 700), `${where}[${i}]: {title up to 60, text up to 700}`);
+          need(s && Array.isArray(s.focus) && s.focus.every(f => ids.has(f)), `${where}[${i}].focus: an array of node ids`);
+        });
+      };
+      steps(M.steps, "map.steps");
+      if (M.notes !== undefined){
+        need(Array.isArray(M.notes) && M.notes.length <= 4, "map.notes: up to 4 sticky notes");
+        (Array.isArray(M.notes) ? M.notes : []).forEach((s, i) =>
+          need(s && str(s.text, 160) && ids.has(s.near) &&
+            (s.dx === undefined || Number.isFinite(s.dx)) && (s.dy === undefined || Number.isFinite(s.dy)),
+            `map.notes[${i}]: {text up to 160, near: a node id, dx?, dy?}`));
+      }
+      if (M.case !== undefined){
+        const C = M.case;
+        need(C && str(C.name, 60) && str(C.year, 12) && str(C.text, 700), "map.case: {name, year, text}");
+        steps(C && C.steps, "map.case.steps");
+        need(C && Array.isArray(C.sources) && C.sources.length >= 1 &&
+          C.sources.every(s => s && str(s.label, 80) && /^https:\/\/[^\s"'<>]+$/.test(s.url || "")),
+          "map.case.sources: at least one {label, url} with an https url");
+      }
+    }
   }
   /* DEFENDER EDITION — optional. vectors are attacks that currently work;
      options are candidate patches. apply(q) answers honestly: did this patch
@@ -4955,6 +5840,8 @@ buildPicker();
 
 function buildLab(id, mode){
   LAB = LABS.find(l => l.id === id) || LABS[0];
+  el("mapBtn").hidden = !LAB.map;
+  if (!el("mapwrap").hidden) el("mapwrap").hidden = true;
   state.mode = mode || "attack";   // async registerLab/shelf entries carry no mode — never inherit
   if (state.mode === "defend" && !LAB.defense) state.mode = "attack";   // the picker can land anywhere
   state.deployedPatch = null; state.patched = null;
@@ -5697,11 +6584,13 @@ el("exwrap").addEventListener("click", e => { if (e.target === el("exwrap")) el(
 
 /* ── INPUT ── */
 addEventListener("keydown", e => {
+  if (!el("mapwrap").hidden){ mapKey(e); return; }
   if (!el("exwrap").hidden){ if (e.key === "Escape") el("exwrap").hidden = true; return; }
   if (!ixWrap.hidden){ if (e.key === "Escape") ixWrap.hidden = true; return; }
   if (el("labview").hidden) return;   // inert on the catalog
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "");
   if (e.key === "Escape"){ if (!typing && !e.isComposing) goHome(); return; }
+  if ((e.key === "m" || e.key === "M") && !typing && !e.altKey && !e.metaKey && !e.ctrlKey && LAB.map){ e.preventDefault(); openMap(); return; }
   if (e.altKey && e.code === "Space"){ e.preventDefault(); state.cross = !state.cross; layout(); return; }
   if (e.altKey && /^Digit[0-9]$/.test(e.code)){ e.preventDefault(); go(+e.code.slice(5)); return; }
   const up = e.key === "ArrowUp" || e.key === "k", down = e.key === "ArrowDown" || e.key === "j";
@@ -5862,6 +6751,7 @@ function buildHome(){
                <span class="stat"><b>wrong</b> fixes fail honestly</span>`
             : `<span class="stat"><b>${LABS.length}</b> labs</span>
                <span class="stat"><b>7</b> layers each</span>
+               <span class="stat" title="press M inside a lab"><b>${LABS.filter(l => l.map).length}</b> recon maps</span>
                <span class="stat"><b>0</b> dependencies</span>
                <span class="stat" title="the opt-in community shelf is the only exception">0 network calls</span>`}
           ${totalSolved ? `<span class="stat taint"><b>${totalSolved}</b> solved by you</span>` : ""}
@@ -6298,6 +7188,223 @@ function goHome(){
   ixWrap.hidden = true;
   window.scrollTo(0, 0);
 }
+
+/* ── RECON MAP: the hunter's whiteboard ──────────────────────
+   Draws LAB.map as a left-to-right recon tree: company, domains,
+   subdomains, addresses, open doors, endpoints, and what sits behind
+   them. All text is escaped; [[term]] opens the beginner glossary. */
+const mapUI = { tab:"hunt", step:0, sel:null, term:null };
+const SVGNS = "http://www.w3.org/2000/svg";
+
+function mapText(s){
+  return esc(s)
+    .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m, t, shown) => {
+      const key = t.trim().toLowerCase();
+      const label = shown || t;
+      return GLOSSARY[key] ? `<button type="button" class="term" data-term="${esc(key)}">${label}</button>` : label;
+    });
+}
+
+function mapLayout(M){
+  const padX = 16, top = 74, rowH = 118;
+  const colOf = n => (Number.isInteger(n.col) ? n.col : MAP_KIND[n.kind].col);
+  const used = [...new Set(M.nodes.map(colOf))].sort((a, b) => a - b);
+  const W = Math.max(780, used.length * 150);
+  const colW = (W - padX * 2) / used.length;
+  const cx = c => padX + (used.indexOf(c) + .5) * colW;
+  const w = Math.min(178, colW - 18), h = 62;
+  const maxN = Math.max(...used.map(c => M.nodes.filter(n => colOf(n) === c).length));
+  const nodesH = maxN * rowH, notesY = top + nodesH + 22;
+  const H = notesY + ((M.notes || []).length ? 86 : 10);
+  const pos = {};
+  for (const c of used){
+    const list = M.nodes.filter(n => colOf(n) === c);
+    const y0 = top + (nodesH - rowH * list.length) / 2;
+    list.forEach((n, i) => { pos[n.id] = { x:cx(c), y:y0 + (i + .5) * rowH, col:c }; });
+  }
+  return { W, H, w, h, used, colW, cx, pos, colOf, notesY };
+}
+
+/* shrink a line of text until it fits its box (mono ≈ .61em per char) */
+const fitPx = (text, room, base, per) => Math.max(8, Math.min(base, room / (Math.max(1, text.length) * per)));
+function drawMap(){
+  const M = LAB.map, Lay = mapLayout(M), { W, H, w, h, pos } = Lay;
+  const steps = mapUI.tab === "case" && M.case ? M.case.steps : M.steps;
+  const focus = new Set((steps[mapUI.step] || {}).focus || []);
+  const dimmed = id => focus.size && !focus.has(id);
+  let s = `<svg viewBox="0 0 ${W} ${H}" class="mapsvg" role="img" aria-label="Recon map of ${esc(M.target)}">
+  <defs>
+    <filter id="mapRough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+    <marker id="mapArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" class="arr"/></marker>
+    <marker id="mapArrHot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" class="arr hot"/></marker>
+    <pattern id="mapGrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" class="gridln"/></pattern>
+  </defs>
+  <rect width="${W}" height="${H}" fill="url(#mapGrid)" class="paper"/>`;
+  // column headings
+  for (const c of Lay.used.filter(c => M.nodes.some(n => Lay.colOf(n) === c && MAP_KIND[n.kind].col === c)))
+    s += `<text x="${Lay.cx(c)}" y="34" class="colh">${esc(MAP_COLS[c].toUpperCase())}</text>
+      <line x1="${Lay.cx(c) - 34}" y1="44" x2="${Lay.cx(c) + 34}" y2="44" class="colrule"/>`;
+  // trust boundary: between the last used column at or before it and the next one
+  if (Number.isInteger(M.boundary)){
+    const a = Lay.used.filter(c => c <= M.boundary).pop(), b = Lay.used.find(c => c > M.boundary);
+    if (a !== undefined && b !== undefined){
+      const x = (Lay.cx(a) + Lay.cx(b)) / 2;
+      s += `<line x1="${x}" y1="68" x2="${x}" y2="${Lay.notesY - 8}" class="mapbound" filter="url(#mapRough)"/>
+        <text x="${x}" y="62" class="mapboundt">TRUST BOUNDARY</text>`;
+    }
+  }
+  // sticky notes: the hunter's handwriting, in a strip under the board,
+  // tied to their asset by a pencil line drawn beneath the boxes
+  {
+    const nw = 168, nh = 62, placed = [];
+    (M.notes || []).forEach((nt, i) => {
+      const p = pos[nt.near]; if (!p) return;
+      let x = Math.max(6, Math.min(W - nw - 6, p.x - nw / 2 + (nt.dx || 0)));
+      while (placed.some(q => Math.abs(q - x) < nw + 8)) x += nw + 10;
+      if (x > W - nw - 6) x = Math.max(6, Math.min(...placed) - nw - 10);
+      placed.push(x);
+      const y = Lay.notesY, off = focus.size && !focus.has(nt.near) ? " off" : "";
+      const rot = i % 2 ? 1.8 : -2;
+      s += `<path d="M${p.x},${p.y + h / 2} C${p.x},${y - 20} ${x + nw / 2},${p.y + h / 2 + 30} ${x + nw / 2},${y}" class="leader${off}" filter="url(#mapRough)"/>
+      <g class="sticky${off}" transform="rotate(${rot} ${x + nw / 2} ${y + nh / 2})">
+        <rect x="${x}" y="${y}" width="${nw}" height="${nh}" class="stk" filter="url(#mapRough)"/>
+        <rect x="${x + nw / 2 - 18}" y="${y - 6}" width="36" height="11" class="tape"/>
+        <foreignObject x="${x + 8}" y="${y + 7}" width="${nw - 16}" height="${nh - 12}"><div xmlns="http://www.w3.org/1999/xhtml" class="stktxt">${esc(nt.text)}</div></foreignObject>
+      </g>`;
+    });
+  }
+  // links
+  for (const k of M.links){
+    const a = pos[k.from], b = pos[k.to];
+    let x1, y1, x2, y2, d;
+    if (a.col === b.col){
+      const dn = b.y > a.y ? 1 : -1;
+      x1 = a.x; y1 = a.y + dn * h / 2; x2 = b.x; y2 = b.y - dn * h / 2;
+      d = `M${x1},${y1} C${x1 + 34},${(y1 + y2) / 2} ${x2 + 34},${(y1 + y2) / 2} ${x2},${y2}`;
+    } else {
+      const dir = b.x > a.x ? 1 : -1;
+      x1 = a.x + dir * w / 2; y1 = a.y; x2 = b.x - dir * w / 2; y2 = b.y;
+      const mx = (x1 + x2) / 2;
+      d = `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`;
+    }
+    const off = dimmed(k.from) || dimmed(k.to);
+    // a link inside one column has no room for a caption: it becomes a tooltip
+    const side = a.col === b.col;
+    s += `<path d="${d}" class="lnk${k.attack ? " hot" : ""}${off ? " off" : ""}" marker-end="url(#${k.attack ? "mapArrHot" : "mapArr"})" filter="url(#mapRough)">${k.label && side ? `<title>${esc(k.label)}</title>` : ""}</path>`;
+    if (k.label && !side)
+      s += `<text x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2 - 6}" class="lnkt${k.attack ? " hot" : ""}${off ? " off" : ""}">${esc(k.label)}</text>`;
+  }
+  // nodes
+  for (const n of M.nodes){
+    const p = pos[n.id], x = p.x - w / 2, y = p.y - h / 2;
+    const cls = ["mnode", "k-" + n.kind, n.mark ? "m-" + n.mark : "", dimmed(n.id) ? "off" : "", focus.has(n.id) ? "on" : "", mapUI.sel === n.id ? "sel" : ""].join(" ");
+    s += `<g class="${cls}" data-node="${esc(n.id)}" tabindex="0" role="button" aria-label="${esc(MAP_KIND[n.kind].label + ": " + n.label)}">`;
+    if (n.mark === "weak") s += `<ellipse cx="${p.x}" cy="${p.y}" rx="${w / 2 + 9}" ry="${h / 2 + 8}" class="ring" filter="url(#mapRough)"/>
+      <text x="${x - 2}" y="${y - 12}" class="tag weak" text-anchor="start">✗ the bug</text>`;
+    if (n.mark === "goal") s += `<text x="${p.x}" y="${y - 8}" class="tag goal">★ the prize</text>`;
+    s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" class="box" filter="url(#mapRough)"/>
+      <rect x="${x + 2.5}" y="${y + 2}" width="${w - 3}" height="${h - 3}" rx="7" class="box2" filter="url(#mapRough)"/>
+      <text x="${p.x}" y="${y + 15}" class="kind">${esc(MAP_KIND[n.kind].label.toUpperCase())}</text>
+      <text x="${p.x}" y="${y + (n.sub ? 34 : 39)}" class="lbl" style="font-size:${fitPx(n.label, w - 14, 12.5, .61).toFixed(1)}px">${esc(n.label)}</text>`;
+    if (n.sub) s += `<text x="${p.x}" y="${y + 51}" class="sub" style="font-size:${fitPx(n.sub, w - 14, 10.5, .5).toFixed(1)}px">${esc(n.sub)}</text>`;
+    s += `</g>`;
+  }
+  s += `</svg>`;
+  el("mapBoard").innerHTML = s;
+}
+
+function drawMapPanel(){
+  const M = LAB.map, isCase = mapUI.tab === "case" && M.case;
+  const steps = isCase ? M.case.steps : M.steps;
+  const i = Math.min(mapUI.step, steps.length - 1), st = steps[i];
+  el("mapTabHunt").classList.toggle("on", !isCase);
+  el("mapTabCase").classList.toggle("on", !!isCase);
+  el("mapTabCase").hidden = !M.case;
+  let top = "";
+  if (isCase) top = `<div class="casehead"><span class="callout">Real case · ${esc(M.case.year)}</span><h3>${esc(M.case.name)}</h3><p>${mapText(M.case.text)}</p></div>`;
+  const dots = steps.map((_, k) => `<button type="button" class="sdot${k === i ? " on" : ""}" data-step="${k}" aria-label="Step ${k + 1}"></button>`).join("");
+  el("mapStep").innerHTML = `${top}
+    <div class="stepcard">
+      <div class="stephead"><span class="callout">Step ${i + 1} of ${steps.length}</span><span class="sdots">${dots}</span></div>
+      <h4>${esc(st.title)}</h4>
+      <p>${mapText(st.text)}</p>
+      <div class="stepnav">
+        <button type="button" class="pill" data-nav="-1" ${i === 0 ? "disabled" : ""}>‹ Back</button>
+        <button type="button" class="pill" data-nav="1" ${i === steps.length - 1 ? "disabled" : ""}>Next ›</button>
+      </div>
+    </div>
+    ${isCase ? `<div class="sources"><span class="callout">Sources</span>${M.case.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a>`).join("")}</div>` : ""}`;
+  drawMapAsset();
+}
+
+function drawMapAsset(){
+  const M = LAB.map, box = el("mapAsset");
+  if (mapUI.term){
+    box.innerHTML = `<div class="assetcard"><span class="callout">Word</span><h4>${esc(mapUI.term)}</h4><p>${esc(GLOSSARY[mapUI.term])}</p>
+      <button type="button" class="linkbtn" data-back="1">‹ Back</button></div>`;
+    return;
+  }
+  const n = M.nodes.find(x => x.id === mapUI.sel);
+  if (!n){ box.innerHTML = `<p class="assethint">Click any box on the board to see what it is. Underlined words open a short definition.</p>`; return; }
+  const K = MAP_KIND[n.kind], ly = Number.isInteger(n.layer) ? LAB.layers[n.layer] : null;
+  box.innerHTML = `<div class="assetcard">
+    <span class="callout">${esc(K.label)}${n.mark === "weak" ? " · where the bug lives" : n.mark === "goal" ? " · what the attacker wants" : ""}</span>
+    <h4>${esc(n.label)}</h4>${n.sub ? `<div class="assetsub">${esc(n.sub)}</div>` : ""}
+    ${n.note ? `<p>${mapText(n.note)}</p>` : ""}
+    <p class="kindwhat"><b>What is ${/^[aeiou]/i.test(K.label) ? "an" : "a"} ${esc(K.label.toLowerCase())}?</b> ${esc(K.what)}</p>
+    ${ly ? `<button type="button" class="pill golayer" data-layer="${n.layer}">See it in the stack · ${esc(ly.code)} ${esc(ly.title)}</button>` : ""}
+  </div>`;
+}
+
+function openMap(){
+  if (!LAB || !LAB.map) return;
+  mapUI.tab = "hunt"; mapUI.step = 0; mapUI.sel = null; mapUI.term = null;
+  el("mapTitle").textContent = LAB.map.target;
+  el("mapIntro").innerHTML = mapText(LAB.map.intro);
+  el("mapwrap").hidden = false;
+  drawMap(); drawMapPanel();
+  el("mapClose").focus();
+}
+function closeMap(){ el("mapwrap").hidden = true; el("mapBtn").focus(); }
+function mapGo(d){
+  const M = LAB.map, steps = mapUI.tab === "case" && M.case ? M.case.steps : M.steps;
+  const k = Math.max(0, Math.min(steps.length - 1, mapUI.step + d));
+  if (k === mapUI.step) return;
+  mapUI.step = k; drawMap(); drawMapPanel();
+}
+el("mapBtn").addEventListener("click", openMap);
+el("mapClose").addEventListener("click", closeMap);
+el("mapwrap").addEventListener("click", e => { if (e.target === el("mapwrap")) closeMap(); });
+el("mapTabHunt").addEventListener("click", () => { mapUI.tab = "hunt"; mapUI.step = 0; drawMap(); drawMapPanel(); });
+el("mapTabCase").addEventListener("click", () => { mapUI.tab = "case"; mapUI.step = 0; drawMap(); drawMapPanel(); });
+el("mapBoard").addEventListener("click", e => {
+  const g = e.target.closest("[data-node]"); if (!g) return;
+  mapUI.sel = mapUI.sel === g.dataset.node ? null : g.dataset.node; mapUI.term = null;
+  drawMap(); drawMapAsset();
+});
+el("mapBoard").addEventListener("keydown", e => {
+  const g = e.target.closest("[data-node]");
+  if (!g || (e.key !== "Enter" && e.key !== " ")) return;
+  e.preventDefault(); mapUI.sel = g.dataset.node; mapUI.term = null; drawMap(); drawMapAsset();
+  el("mapBoard").querySelector(`[data-node="${CSS.escape(mapUI.sel)}"]`)?.focus();
+});
+el("mapwrap").addEventListener("click", e => {
+  const t = e.target.closest(".term, [data-nav], [data-step], [data-back], [data-layer]"); if (!t) return;
+  if (t.classList.contains("term")){ mapUI.term = t.dataset.term; drawMapAsset(); return; }
+  if (t.dataset.nav) return mapGo(+t.dataset.nav);
+  if (t.dataset.step){ mapUI.step = +t.dataset.step; drawMap(); drawMapPanel(); return; }
+  if (t.dataset.back){ mapUI.term = null; drawMapAsset(); return; }
+  if (t.dataset.layer){ const ly = +t.dataset.layer; closeMap(); state.cross = false; go(ly); }
+});
+function mapKey(e){
+  if (e.key === "Escape"){ e.preventDefault(); closeMap(); return; }
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "")) return;
+  if (e.key === "ArrowRight"){ e.preventDefault(); mapGo(1); }
+  if (e.key === "ArrowLeft"){ e.preventDefault(); mapGo(-1); }
+}
+
 el("homeBtn").addEventListener("click", goHome);
 
 /* ── BOOT ── */

@@ -296,6 +296,16 @@ Reuse an existing `cat` whenever the bug fits one — it groups the catalog:
 `code` is the badge on the card: the OWASP id (`A01`…`A10`) when the class
 maps to one, otherwise a short label of your own.
 
+### 3.2 The recon map (optional)
+
+Give the lab a `map` block when you can: a whiteboard of the target, from
+company to endpoint to the data behind it, plus a step-by-step of how a
+hunter finds the bug, and optionally a real public case with https
+sources. The full shape is in `docs/AUTHORING.md`, section "Recon map".
+Use only `.lab` names and documentation addresses (192.0.2.x,
+198.51.100.x, 203.0.113.x). For a real case, write only what the sources
+say, and link them.
+
 ---
 
 ## 4. The engine — `analyze(q)`

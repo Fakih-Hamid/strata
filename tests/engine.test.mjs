@@ -5,7 +5,7 @@ const shellAt = script.lastIndexOf("/*", script.indexOf("SHELL — lab-agnostic"
 if (shellAt === -1) throw new Error("shell marker not found");
 const head = script.slice(0, shellAt);
 globalThis.window = globalThis;
-const expose = `\n;globalThis.__T = { LABS, validateLab, md5, RAINBOW, b64url, b64urlDec, jwtToken };`;
+const expose = `\n;globalThis.__T = { LABS, validateLab, md5, RAINBOW, b64url, b64urlDec, jwtToken, GLOSSARY, MAP_KIND, MAP_COLS };`;
 new Function(head + expose)();
 
 
@@ -103,6 +103,37 @@ ok(!a.fires, "dom: javascript: anchor needs click (no auto-fire)");
 const waf = by("xss-waf");
 a = waf.analyze("<ScRiPt>alert(1)</ScRiPt>");
 ok(a.waf.blocked, "waf: case trick still blocked (blocklist is case-insensitive)");
+
+/* RECON MAPS: every built-in lab draws its target, every [[term]] has a
+   definition, every real case cites an https source, and the validator
+   refuses broken boards. */
+{
+  const termsIn = t => [...String(t || "").matchAll(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g)].map(m => m[1].trim().toLowerCase());
+  for (const L of T.LABS){
+    const M = L.map;
+    ok(M, `${L.id}: has a recon map`);
+    if (!M) continue;
+    const texts = [M.intro, ...M.nodes.map(n => n.note), ...M.steps.map(s => s.text),
+                   ...(M.case ? [M.case.text, ...M.case.steps.map(s => s.text)] : [])];
+    for (const t of texts) for (const term of termsIn(t))
+      ok(T.GLOSSARY[term], `${L.id}: [[${term}]] has no glossary entry`);
+    if (!L.tour) ok(M.nodes.some(n => n.mark === "goal"), `${L.id}: map marks what the attacker wants`);
+    for (const n of M.nodes) ok(T.MAP_KIND[n.kind], `${L.id}/${n.id}: kind ${n.kind} is known`);
+    const ips = M.nodes.map(n => n.label).join(" ").match(/\b\d{1,3}(\.\d{1,3}){3}\b/g) || [];
+    for (const ip of ips)
+      ok(/^(192\.0\.2|198\.51\.100|203\.0\.113)\.|^(10|127)\.|^169\.254\./.test(ip), `${L.id}: ${ip} is a documentation, private or link-local address`);
+  }
+  for (const v of Object.values(T.MAP_KIND)) ok(v.col >= 0 && v.col < T.MAP_COLS.length && v.what, "map kinds: column and explanation");
+  const base = T.LABS.find(l => l.id === "sqli");
+  const bad = patch => { const L = { ...base, map:{ ...base.map, ...patch } }; return T.validateLab(L, { allowReplace:true }); };
+  ok(bad({}).ok, "map: the shipped sqli board validates");
+  ok(!bad({ nodes:[...base.map.nodes, { id:"x", kind:"planet", label:"Mars" }] }).ok, "map: unknown kind refused");
+  ok(!bad({ links:[{ from:"org", to:"nowhere" }] }).ok, "map: link to a missing node refused");
+  ok(!bad({ steps:[{ title:"a", text:"b", focus:["ghost"] }, { title:"c", text:"d", focus:[] }] }).ok, "map: step focusing a missing node refused");
+  ok(!bad({ nodes:base.map.nodes.map(n => ({ ...n, mark:undefined })) }).ok, "map: a board with no weak spot refused");
+  ok(!bad({ case:{ ...base.map.case, sources:[{ label:"x", url:"http://example.com" }] } }).ok, "map: http source refused");
+  ok(!bad({ case:{ ...base.map.case, sources:[{ label:"x", url:"javascript:alert(1)" }] } }).ok, "map: javascript: source refused");
+}
 
 console.log(fails ? `\n${fails} FAILURES` : "\nALL ENGINE TESTS PASS");
 process.exit(fails ? 1 : 0);
