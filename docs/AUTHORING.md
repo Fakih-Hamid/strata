@@ -326,6 +326,16 @@ map: {
 - **Text** is escaped. Three bits of markup work: `**bold**`, `` `code` ``,
   and `[[term]]`, which links a word to the beginner glossary. The test
   suite fails if a `[[term]]` has no glossary entry.
+- **Network detail**, all optional: `tags` on a node (up to 3 short lines
+  under the box: an address, an AS, a software version), `icon` to
+  override the kind's icon (`cloud`, `shield`, `browser`, `db`, `file`,
+  `key`, `mail`, `shell`, `log`, `lock`, `server`…), `mark:"dead"` for a
+  dead end found during recon, `net: { edge, inside }` to label the two
+  zones with their subnets, and `logic: [{ text, near }]` for up to three
+  business-logic notes.
+- **`h1`** adds a disclosed HackerOne report of the same bug class:
+  `{ program, id, year, title, reporter?, bounty?, text, focus, sources }`.
+  Only cite a report whose details you found in its sources.
 - **Fiction only.** Use `.lab` names and the documentation address
   ranges 192.0.2.x, 198.51.100.x and 203.0.113.x, or private ones such as
   10.x. A real case names the company and links its public sources; its

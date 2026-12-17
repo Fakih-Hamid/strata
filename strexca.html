@@ -1542,6 +1542,35 @@ select.labsel option{background:var(--strexca); color:var(--ink)}
 .mapsvg .tag.stopped{fill:var(--signal); text-anchor:middle}
 .mapsvg .tag.breached{fill:var(--breach); font-size:12.5px}
 @media (prefers-reduced-motion: reduce){ .mapsvg .pkt{display:none} }
+/* network board detail */
+.mapsvg .zone{stroke-width:1.2; stroke-dasharray:10 7}
+.mapsvg .zone.pub{fill:color-mix(in srgb, var(--signal-wash) 55%, transparent); stroke:var(--signal-deep)}
+.mapsvg .zone.in{fill:color-mix(in srgb, var(--void) 45%, transparent); stroke:var(--breach); stroke-opacity:.45}
+.mapsvg .zonet{font-family:var(--mono); font-size:9.5px; font-weight:700; letter-spacing:.16em; fill:var(--signal)}
+.mapsvg .zonet.in{fill:var(--breach); opacity:.85}
+.mapsvg .icon{fill:none; stroke:var(--signal); stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round}
+.mapsvg .m-weak .icon{stroke:var(--taint)}
+.mapsvg .m-goal .icon{stroke:var(--breach)}
+.mapsvg .chip{font-family:var(--mono); fill:var(--ice); text-anchor:middle; opacity:.95; text-transform:none; letter-spacing:0}
+.mapsvg .m-dead{opacity:.55}
+.mapsvg .m-dead .box{stroke-dasharray:4 4; fill:transparent}
+.mapsvg .m-dead .lbl{text-decoration:line-through; fill:var(--dim)}
+.mapsvg .tag.dead{fill:var(--dim); font-size:9.5px}
+.mapsvg .sticky.logic .stk{fill:var(--raise); stroke:var(--taint-edge); stroke-width:1.3; stroke-dasharray:none}
+.mapsvg .logich{font-family:var(--mono); font-size:8.5px; font-weight:700; letter-spacing:.18em; fill:var(--taint)}
+.stktxt.logic{font-family:var(--sans); font-size:11px; color:var(--ink)}
+.h1card{border:1px solid var(--rule-2); border-radius:10px; padding:12px 13px; margin-bottom:12px; background:var(--raise)}
+.h1card.on{border-color:var(--signal)}
+.h1top{display:flex; align-items:center; gap:8px}
+.h1top .callout{color:var(--ice)}
+.h1logo{font-family:var(--mono); font-weight:800; font-size:12px; color:var(--void); background:var(--ink); border-radius:4px; padding:1px 5px}
+.h1card h3{margin:8px 0 4px; font-size:15px; line-height:1.35; color:var(--ink)}
+.h1meta{font-size:12px; color:var(--dim)}
+.h1meta b{color:var(--ink)}
+.h1card p{margin:8px 0; font-size:13px; line-height:1.6; color:var(--ice)}
+.h1foot{display:flex; flex-direction:column; gap:6px; align-items:flex-start}
+.h1foot a{color:var(--signal); font-size:12.5px; text-decoration:none}
+.h1foot a:hover{text-decoration:underline}
 </style>
 
 <section class="home" id="home"></section>
@@ -4803,6 +4832,27 @@ const MAP_KIND = {
   internal: { col:6, label:"Inside",     what:"A machine or service you cannot reach from the internet. The bug lets your request travel there anyway." }
 };
 
+/* 16-unit line icons, drawn in currentColor */
+const MAP_ICON = {
+  user:'<circle cx="8" cy="5" r="3"/><path d="M2.5 15c.6-3.4 2.8-5 5.5-5s4.9 1.6 5.5 5"/>',
+  tool:'<path d="M10.5 2.5a3.5 3.5 0 0 0-3.2 4.8L2.5 12l1.5 1.5 4.7-4.8a3.5 3.5 0 0 0 4.8-3.2l-2 2-2.2-.5-.5-2.2z"/>',
+  org:'<rect x="3" y="2" width="10" height="13"/><path d="M6 5h1M9 5h1M6 8h1M9 8h1M6 11h1M9 11h1M7 15v-2h2v2"/>',
+  globe:'<circle cx="8" cy="8" r="6"/><ellipse cx="8" cy="8" rx="2.6" ry="6"/><path d="M2 8h12M3 4.8h10M3 11.2h10"/>',
+  server:'<rect x="2.5" y="2" width="11" height="5" rx="1"/><rect x="2.5" y="9" width="11" height="5" rx="1"/><path d="M5 4.5h.01M5 11.5h.01M8 4.5h3M8 11.5h3"/>',
+  port:'<rect x="3" y="5" width="10" height="9" rx="1"/><path d="M6 5V2M10 5V2M6 9h4"/>',
+  endpoint:'<path d="M6 4 2.5 8 6 12M10 4l3.5 4-3.5 4"/>',
+  db:'<ellipse cx="8" cy="3.5" rx="5" ry="2"/><path d="M3 3.5v9c0 1.1 2.2 2 5 2s5-.9 5-2v-9M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>',
+  lock:'<rect x="3" y="7" width="10" height="7.5" rx="1"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/>',
+  cloud:'<path d="M4.5 13h7.5a3 3 0 0 0 .3-6A4.2 4.2 0 0 0 4.3 7 3 3 0 0 0 4.5 13z"/>',
+  shield:'<path d="M8 1.8 2.8 3.8v4c0 3.3 2.2 5.6 5.2 6.6 3-1 5.2-3.3 5.2-6.6v-4z"/>',
+  browser:'<rect x="1.8" y="2.5" width="12.4" height="11" rx="1.2"/><path d="M1.8 5.5h12.4M4 4h.01M6 4h.01"/>',
+  file:'<path d="M4 1.8h5.5L12.5 5v9.2H4zM9.5 1.8V5h3M6 8h4.5M6 10.5h4.5"/>',
+  key:'<circle cx="5" cy="10.5" r="3"/><path d="M7.2 8.3 13.5 2M11 4.5l1.8 1.8M9.7 5.8l1.3 1.3"/>',
+  mail:'<rect x="2" y="3.5" width="12" height="9" rx="1"/><path d="m2.5 4 5.5 4.5L13.5 4"/>',
+  shell:'<rect x="1.8" y="2.5" width="12.4" height="11" rx="1.2"/><path d="m4.5 6.5 2 1.8-2 1.8M8 11h3.5"/>',
+  log:'<path d="M3 3.5h10M3 6.5h10M3 9.5h7M3 12.5h8"/>'
+};
+const KIND_ICON = { you:"user", tool:"tool", org:"org", domain:"globe", subdomain:"globe", ip:"server", port:"port", endpoint:"endpoint", data:"db", internal:"lock" };
 /* Beginner glossary. [[term]] in any map text becomes a clickable word. */
 const GLOSSARY = {
   "recon":"Short for reconnaissance: listing everything a target exposes before testing any of it. Most of a bug hunter's time goes here.",
@@ -5482,6 +5532,178 @@ ssrf:{
 }
 };
 for (const L of LABS) if (MAPS[L.id]) L.map = MAPS[L.id];
+/* Network detail layered onto each board: the subnets, the tags a hunter
+   writes next to each asset (address, AS, software, versions), the dead
+   ends every real recon is full of, notes on the business rules, and a
+   public HackerOne report of the same bug where one is disclosed.
+   ASNs come from the documentation range (RFC 5398). */
+const SHOP_TAGS = {
+  ip:["AS64501 · edge-1", "rDNS web-01.aperture.lab"],
+  p443:["TLS 1.3 · nginx 1.24.0", "80 → 301 to 443", "22 filtered"]
+};
+const DEAD_MAIL = { id:"mail", kind:"subdomain", label:"mail.aperture.lab", sub:"MX · webmail login", mark:"dead", icon:"mail",
+  note:"Found in the certificate logs and the MX record. A login page and nothing else: noted, out of today's path." };
+const DEAD_VPN = { id:"vpn", kind:"subdomain", label:"vpn.aperture.lab", sub:"SSL VPN portal", mark:"dead", icon:"lock",
+  note:"A VPN portal is a classic target, but it is patched and out of this program's scope. Every recon is full of boxes like this one." };
+const MAP_EXTRA = {
+  foundations:{
+    net:{ edge:"203.0.113.0/24", inside:"10.0.1.0/24" },
+    tags:{ ...SHOP_TAGS, search:["GET · q=lens", "200 · text/html"], app:["gunicorn · Python"], db:["SQLite · products"] },
+    icons:{ app:"server", db:"db" },
+    logic:[ { text:"Anyone can search. Only the server decides which products are released.", near:"db" } ]
+  },
+  sqli:{
+    net:{ edge:"203.0.113.0/24", inside:"10.0.1.0/24" },
+    add:[ DEAD_MAIL, { id:"www", kind:"subdomain", label:"www.aperture.lab", sub:"static marketing site", mark:"dead", icon:"file",
+            note:"Plain HTML pages, no input anywhere. A dead end for injection." } ],
+    links:[ { from:"d1", to:"mail" }, { from:"d1", to:"www" } ],
+    tags:{ ...SHOP_TAGS, page:["GET · text/html"], api:["GET · q= · JSON", "500 on '"], db:["SQLite 3 · shop.db", "tables: products, users"] },
+    icons:{ db:"db" },
+    logic:[ { text:"Rule: the search only shows released products. The SQL enforces it with AND released = 1.", near:"db" } ],
+    h1:{ program:"Starbucks", id:"531051", year:"2019", title:"SQL injection in a web service of a Starbucks domain",
+      reporter:"spaceraccoon", bounty:"$4,000",
+      text:"A researcher found [[sql injection]] behind a simple upload form on a Starbucks web service. The database held accounting records: tax, receipts and payroll data, close to a million entries. Starbucks patched it within two days and the report was disclosed on HackerOne in August 2019.",
+      focus:["api", "db"],
+      sources:[ { label:"Vulners mirror of HackerOne report 531051", url:"https://vulners.com/hackerone/H1:531051" },
+                { label:"PortSwigger Daily Swig", url:"https://portswigger.net/daily-swig/sql-injection-flaw-opened-doorway-to-starbucks-accounting-database" } ] }
+  },
+  "xss-reflected":{
+    net:{ edge:"203.0.113.0/24" },
+    tags:{ ...SHOP_TAGS, search:["GET · q=", "reflected ×2 in HTML"], victim:["logged in · cookie set"] },
+    icons:{ victim:"browser", session:"key" },
+    logic:[ { text:"Search results echo what you typed. A link carries the search, so a link carries the payload.", near:"search" } ],
+    h1:{ program:"PayPal", year:"2019", title:"Bypass for #488147 enables stored XSS on paypal.com/signin again",
+      bounty:"$20,000",
+      text:"A researcher showed that a fix for an earlier [[xss]] report on PayPal's sign-in page could be bypassed, so script ran again on paypal.com/signin. Community lists of disclosed HackerOne reports rank it among the most upvoted XSS reports, with a $20,000 bounty. Same lesson as this lab: escaping must hold for every way into the page.",
+      focus:["search", "victim"],
+      sources:[ { label:"Top 100 upvoted HackerOne reports (community list)", url:"https://github.com/reddelexc/hackerone-reports/blob/master/tops_100/TOP100UPVOTED.md" } ] }
+  },
+  "xss-dom":{
+    net:{ edge:"203.0.113.0/24" },
+    tags:{ ip:["AS64501 · edge-1"], page:["fragment never sent"], js:["innerHTML sink · line 10"] },
+    icons:{ js:"file", victim:"browser", session:"key" },
+    logic:[ { text:"The page reads its own URL. Whoever writes the link writes part of the page.", near:"js" } ]
+  },
+  "xss-waf":{
+    net:{ edge:"198.51.100.0/24", inside:"203.0.113.0/24" },
+    tags:{ edge:["AS64502 · CDN", "server: edge-waf"], rules:["blocks script, onerror, svg", "403 + rule id"], origin:["origin.strexca.lab"], search:["GET · q= · reflected"] },
+    icons:{ edge:"cloud", rules:"shield", origin:"server", session:"key" },
+    logic:[ { text:"The WAF guesses from outside. The app still trusts what reaches it.", near:"search" } ]
+  },
+  idor:{
+    net:{ edge:"203.0.113.0/24", inside:"10.0.1.0/24" },
+    add:[ DEAD_MAIL ],
+    links:[ { from:"dom", to:"mail" } ],
+    tags:{ ...SHOP_TAGS, mine:["your session cookie", "200 · your row"], other:["same cookie", "200 · someone else"], accounts:["ids 1000…1999", "1000 = admin"] },
+    icons:{ accounts:"db" },
+    logic:[ { text:"Rule: a customer sees only their own account. The API checks login, never ownership.", near:"other" },
+            { text:"Ids are sequential, so one bug reaches every row.", near:"accounts" } ]
+  },
+  lfi:{
+    net:{ edge:"203.0.113.0/24", inside:"10.0.2.0/24" },
+    add:[ { id:"shop", kind:"subdomain", label:"shop.aperture.lab", sub:"main shop · tested elsewhere", mark:"dead", icon:"globe",
+            note:"The main shop has its own labs. Here the side site is the target." } ],
+    links:[ { from:"dom", to:"shop" } ],
+    tags:{ ip:["AS64501 · docs-01"], p443:["TLS 1.3 · Flask"], ep:["GET · f=guide.md"], folder:["/srv/docs/*.md"], secrets:["/etc/passwd", "/srv/app/.env"] },
+    icons:{ folder:"file", secrets:"key" },
+    logic:[ { text:"Rule: the viewer shows help pages. The code opens any path it is given.", near:"ep" } ],
+    h1:{ program:"GitLab", id:"827052", year:"2020", title:"Arbitrary file read when moving an issue between projects",
+      reporter:"vakzz",
+      text:"Moving an issue between projects copied its attachments, and the attachment path was not checked. A crafted path made GitLab copy any file on the server into the new issue: a [[path traversal]] read. It became CVE-2020-10977 and affected GitLab 8.5 to 12.9.",
+      focus:["ep", "secrets"],
+      sources:[ { label:"Tenable: CVE-2020-10977", url:"https://www.tenable.com/cve/CVE-2020-10977" },
+                { label:"INE: GitLab file read to remote code execution", url:"https://ine.com/blog/gitlab-file-read-remote-code-execution" } ] }
+  },
+  csrf:{
+    net:{ edge:"198.51.100.0/24", inside:"10.0.3.0/24" },
+    tags:{ ip:["AS64503 · bank-edge"], transfer:["POST · to, amount", "no CSRF token"], victim:["cookie: no SameSite"], ledger:["balance moves"] },
+    icons:{ evil:"file", victim:"browser", ledger:"db" },
+    logic:[ { text:"Rule: only the customer moves their money. The bank only checks that a cookie came along.", near:"transfer" } ]
+  },
+  crypto:{
+    net:{ edge:"203.0.113.0/24", inside:"10.0.1.0/24" },
+    tags:{ db:["users_dump.csv · 3 columns"], hash:["32 hex chars = MD5", "duplicates → no salt"], plain:["admin: password"] },
+    icons:{ db:"db", table:"file", other:"globe" },
+    logic:[ { text:"A password store must survive a leak. Unsalted MD5 does not.", near:"hash" } ]
+  },
+  cmdi:{
+    net:{ edge:"203.0.113.0/24", inside:"10.0.4.0/24" },
+    add:[ DEAD_VPN, { id:"jenkins", kind:"subdomain", label:"ci.aperture.lab", sub:"Jenkins · login required", mark:"dead", icon:"server",
+            note:"A CI server behind a login. Worth a note, nothing reachable without an account." } ],
+    links:[ { from:"dom", to:"vpn" }, { from:"dom", to:"jenkins" } ],
+    tags:{ ip:["AS64501 · ops-01"], p443:["Werkzeug 2.3 · Python", "22 open · OpenSSH 8.9"], ping:["GET · host=", "raw ping output"], sh:["user www-data"] },
+    icons:{ sh:"shell", os:"server" },
+    logic:[ { text:"An internal tool, built for staff, published on the internet.", near:"ops" } ]
+  },
+  design:{
+    net:{ edge:"203.0.113.0/24", inside:"10.0.1.0/24" },
+    tags:{ ip:["AS64501 · edge-1"], form:["hidden: item, price"], co:["POST · JSON", "price trusted"], orders:["charged = price sent"] },
+    icons:{ form:"browser", orders:"db" },
+    logic:[ { text:"Rule: the shop sets the price. The code lets the browser set it.", near:"co" },
+            { text:"No special characters needed: only a number changed.", near:"form" } ],
+    h1:{ program:"SEMrush", id:"771694", year:"2020", title:"Negative values allowed for price parameters allowed for free goods",
+      bounty:"$2,111",
+      text:"Community lists of disclosed HackerOne reports record this [[business logic]] bug: a price parameter accepted negative values, which made goods free. Same family as this lab: the server took a price from the client instead of deciding it.",
+      focus:["co", "orders"],
+      sources:[ { label:"Bug bounty reports list (community)", url:"https://github.com/pwnpanda/Bug_Bounty_Reports" } ] }
+  },
+  misconfig:{
+    net:{ edge:"203.0.113.0/24", inside:"10.0.1.0/24" },
+    tags:{ ip:["AS64501 · edge-1"], web:["nginx 1.24.0", "web root = repo root"], env:["200 · 214 bytes"], bak:["200 · 18 MB"], git:["200 · repo config"], db:["PostgreSQL · internal"] },
+    icons:{ env:"key", bak:"file", git:"file", db:"db" },
+    logic:[ { text:"Deploys copy the whole repository into the web folder, secrets included.", near:"web" } ]
+  },
+  components:{
+    net:{ edge:"203.0.113.0/24" },
+    tags:{ ip:["AS64501 · edge-1"], bio:["POST · bio=", "stored, shown to visitors"], lib:["marked 0.3.x", "raw HTML passes"], adv:["public advisory + fix"] },
+    icons:{ lib:"file", adv:"file", viewers:"browser" },
+    logic:[ { text:"The team never wrote this bug. They shipped it inside a library.", near:"lib" } ]
+  },
+  auth:{
+    net:{ edge:"203.0.113.0/24", inside:"10.0.1.0/24" },
+    tags:{ edge:["no rate limit", "no lockout"], login:["two different errors"], users:["admin@aperture.lab"] },
+    icons:{ users:"db", edge:"shield" },
+    logic:[ { text:"Rule: guessing must be slow. Nothing here slows it down.", near:"edge" } ]
+  },
+  jwt:{
+    net:{ edge:"203.0.113.0/24", inside:"10.0.1.0/24" },
+    tags:{ ip:["AS64501 · edge-1"], tok:["header.payload.signature", "role: customer"], acct:["alg none accepted"], admin:["role read from token"] },
+    icons:{ tok:"key", admin:"shield" },
+    logic:[ { text:"Rule: only the server grants roles. Here the token grants itself.", near:"acct" } ]
+  },
+  logging:{
+    net:{ edge:"203.0.113.0/24", inside:"10.0.5.0/24" },
+    tags:{ proxy:["24 h retention"], cfg:["logs success only"], siem:["no rule: many failures"], acct:["1 login, looks normal"] },
+    icons:{ proxy:"log", cfg:"log", siem:"browser", acct:"key" },
+    logic:[ { text:"Detection needs three things: a log line, a rule and someone reading it.", near:"siem" } ]
+  },
+  ssrf:{
+    net:{ edge:"203.0.113.0/24", inside:"10.0.0.0/16 · cloud VPC" },
+    add:[ { id:"cdn", kind:"subdomain", label:"img.aperture.lab", sub:"image CDN · static", mark:"dead", icon:"cloud",
+            note:"Serves images only. No input, no fetch: a dead end." } ],
+    links:[ { from:"org", to:"cdn" } ],
+    tags:{ ip:["AS64504 · cloud"], imp:["POST · {url}", "server-side fetch"], meta:["link-local · cloud only"], dbi:["10.0.2.15:5432"], keys:["role keys · storage"] },
+    icons:{ meta:"cloud", dbi:"db", keys:"key" },
+    logic:[ { text:"Feature: staff import images by URL. Nobody said which URLs.", near:"imp" } ],
+    h1:{ program:"Shopify", id:"341876", year:"2018", title:"SSRF in Exchange leads to ROOT access in all instances",
+      reporter:"0xacb", bounty:"$25,000",
+      text:"Shopify Exchange took screenshots of pages on the server side. The researcher pointed it at the Google Cloud [[metadata service]] and obtained the machine's service account token, which led to root on the containers of that subset. Shopify core was not in that subset. Shopify disabled the service within an hour and paid $25,000.",
+      focus:["imp", "meta", "keys"],
+      sources:[ { label:"Vulners mirror of HackerOne report 341876", url:"https://vulners.com/hackerone/H1:341876" },
+                { label:"Shopify Engineering: one million dollars in bug bounties", url:"https://shopify.engineering/blogs/engineering/one-million-dollars-in-bug-bounties" } ] }
+  }
+};
+for (const id in MAP_EXTRA){
+  const M = MAPS[id], X = MAP_EXTRA[id];
+  if (!M) continue;
+  if (X.net) M.net = X.net;
+  if (X.add) M.nodes.push(...X.add);
+  if (X.links) M.links.push(...X.links);
+  for (const [nid, t] of Object.entries(X.tags || {})){ const n = M.nodes.find(x => x.id === nid); if (n) n.tags = t; }
+  for (const [nid, ic] of Object.entries(X.icons || {})){ const n = M.nodes.find(x => x.id === nid); if (n) n.icon = ic; }
+  if (X.logic) M.logic = X.logic;
+  if (X.h1) M.h1 = X.h1;
+}
 
 /* Real-world severity for each bug class — typical CVSS 3.1 base scores
    these findings carry in actual bug-triage. Teaching tool: the number a
@@ -5642,6 +5864,7 @@ function validateLab(L, opts = {}){
   if (L.map !== undefined){
     const M = L.map;
     const KINDS = ["you", "tool", "org", "domain", "subdomain", "ip", "port", "endpoint", "data", "internal"];
+    const ICONS = ["user", "tool", "org", "globe", "server", "port", "endpoint", "db", "lock", "cloud", "shield", "browser", "file", "key", "mail", "shell", "log"];
     const str = (v, max) => typeof v === "string" && v.length > 0 && v.length <= max;
     need(M && typeof M === "object" && !Array.isArray(M), "map: an object (optional)");
     if (M && typeof M === "object" && !Array.isArray(M)){
@@ -5660,7 +5883,9 @@ function validateLab(L, opts = {}){
         if (n.note !== undefined) need(str(n.note, 600), `${at}.note: up to 600 chars`);
         if (n.layer !== undefined) need(Number.isInteger(n.layer) && n.layer >= 0 && n.layer < N, `${at}.layer: a layer index 0..${N - 1}`);
         if (n.col !== undefined) need(Number.isInteger(n.col) && n.col >= 0 && n.col <= 6, `${at}.col: 0..6`);
-        if (n.mark !== undefined) need(["weak", "goal"].includes(n.mark), `${at}.mark: "weak" | "goal"`);
+        if (n.mark !== undefined) need(["weak", "goal", "dead"].includes(n.mark), `${at}.mark: "weak" | "goal" | "dead"`);
+        if (n.icon !== undefined) need(ICONS.includes(n.icon), `${at}.icon: one of ${ICONS.join(" | ")}`);
+        if (n.tags !== undefined) need(Array.isArray(n.tags) && n.tags.length <= 3 && n.tags.every(t => str(t, 32)), `${at}.tags: up to 3 strings of 32 chars`);
       });
       if (!L.tour) need((Array.isArray(M.nodes) ? M.nodes : []).some(n => n && n.mark === "weak"), 'map.nodes: mark one asset "weak", where the bug lives (a guided tour may have none)');
       need(Array.isArray(M.links), "map.links: array of {from, to, label?, attack?}");
@@ -5683,6 +5908,24 @@ function validateLab(L, opts = {}){
           need(s && str(s.text, 160) && ids.has(s.near) &&
             (s.dx === undefined || Number.isFinite(s.dx)) && (s.dy === undefined || Number.isFinite(s.dy)),
             `map.notes[${i}]: {text up to 160, near: a node id, dx?, dy?}`));
+      }
+      if (M.net !== undefined)
+        need(M.net && typeof M.net === "object" && ["edge", "inside"].every(k => M.net[k] === undefined || str(M.net[k], 40)),
+          "map.net: {edge?, inside?} subnet labels up to 40 chars");
+      if (M.logic !== undefined){
+        need(Array.isArray(M.logic) && M.logic.length <= 3, "map.logic: up to 3 business-logic notes");
+        (Array.isArray(M.logic) ? M.logic : []).forEach((s, i) =>
+          need(s && str(s.text, 160) && ids.has(s.near), `map.logic[${i}]: {text up to 160, near: a node id}`));
+      }
+      if (M.h1 !== undefined){
+        const R = M.h1;
+        need(R && str(R.program, 40) && str(R.title, 120) && str(R.year, 12) && str(R.text, 700), "map.h1: {program, title, year, text}");
+        need(R && (R.id === undefined || /^[0-9]{1,9}$/.test(R.id)), "map.h1.id: the report number, digits only");
+        need(R && (R.reporter === undefined || str(R.reporter, 40)) && (R.bounty === undefined || str(R.bounty, 20)), "map.h1: reporter and bounty are short strings");
+        need(R && Array.isArray(R.focus) && R.focus.every(f => ids.has(f)), "map.h1.focus: node ids");
+        need(R && Array.isArray(R.sources) && R.sources.length >= 1 &&
+          R.sources.every(s => s && str(s.label, 80) && /^https:\/\/[^\s"'<>]+$/.test(s.url || "")),
+          "map.h1.sources: at least one {label, url} with an https url");
       }
       if (M.case !== undefined){
         const C = M.case;
@@ -7231,7 +7474,7 @@ function goHome(){
    Draws LAB.map as a left-to-right recon tree: company, domains,
    subdomains, addresses, open doors, endpoints, and what sits behind
    them. All text is escaped; [[term]] opens the beginner glossary. */
-const mapUI = { tab:"hunt", step:0, sel:null, term:null };
+const mapUI = { tab:"hunt", step:0, sel:null, term:null, h1:false };
 const SVGNS = "http://www.w3.org/2000/svg";
 
 function mapText(s){
@@ -7246,7 +7489,7 @@ function mapText(s){
 }
 
 function mapLayout(M){
-  const padX = 16, top = 74, rowH = 118;
+  const padX = 16, top = 74, rowH = M.nodes.some(n => n.tags) ? 150 : 118;
   const colOf = n => (Number.isInteger(n.col) ? n.col : MAP_KIND[n.kind].col);
   const used = [...new Set(M.nodes.map(colOf))].sort((a, b) => a - b);
   const W = Math.max(780, used.length * 150);
@@ -7255,7 +7498,7 @@ function mapLayout(M){
   const w = Math.min(178, colW - 18), h = 62;
   const maxN = Math.max(...used.map(c => M.nodes.filter(n => colOf(n) === c).length));
   const nodesH = maxN * rowH, notesY = top + nodesH + 22;
-  const H = notesY + ((M.notes || []).length ? 86 : 10);
+  const H = notesY + ((M.notes || []).length || (M.logic || []).length ? 104 : 14);
   const pos = {};
   for (const c of used){
     const list = M.nodes.filter(n => colOf(n) === c);
@@ -7269,7 +7512,8 @@ function mapLayout(M){
 const fitPx = (text, room, base, per) => Math.max(8, Math.min(base, room / (Math.max(1, text.length) * per)));
 function drawMap(){
   const M = LAB.map, steps = mapUI.tab === "case" && M.case ? M.case.steps : M.steps;
-  el("mapBoard").innerHTML = boardSVG(M, { focus:new Set((steps[mapUI.step] || {}).focus || []), sel:mapUI.sel });
+  const focus = mapUI.tab === "case" && mapUI.h1 && M.h1 ? M.h1.focus : (mapUI.tab === "case" && !M.case ? [] : (steps[mapUI.step] || {}).focus || []);
+  el("mapBoard").innerHTML = boardSVG(M, { focus:new Set(focus), sel:mapUI.sel });
 }
 
 /* LIVE: each box tied to a layer takes that layer's taint state, recomputed
@@ -7291,6 +7535,21 @@ function boardSVG(M, opts = {}){
     <pattern id="mapGrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" class="gridln"/></pattern>
   </defs>
   <rect width="${W}" height="${H}" fill="url(#mapGrid)" class="paper"/>`;
+  // network zones: the public side and what sits behind the trust boundary
+  {
+    const a = Number.isInteger(M.boundary) ? Lay.used.filter(c => c <= M.boundary).pop() : undefined;
+    const b = Number.isInteger(M.boundary) ? Lay.used.find(c => c > M.boundary) : undefined;
+    const bx = a !== undefined && b !== undefined ? (Lay.cx(a) + Lay.cx(b)) / 2 : W - 8;
+    const y0 = 52, y1 = Lay.notesY - 6, net = M.net || {};
+    s += `<rect x="8" y="${y0}" width="${bx - 14}" height="${y1 - y0}" rx="14" class="zone pub"/>
+      <text x="20" y="${y1 - 10}" class="zonet">PUBLIC INTERNET${net.edge ? " · edge " + esc(net.edge) : ""}</text>`;
+    if (bx < W - 10){
+      const room = W - bx - 36;
+      s += `<rect x="${bx + 6}" y="${y0}" width="${W - bx - 14}" height="${y1 - y0}" rx="14" class="zone in"/>
+      <text x="${bx + 18}" y="${y1 - (net.inside ? 22 : 10)}" class="zonet in" style="font-size:${fitPx("INSIDE APERTURE", room, 9.5, .78).toFixed(1)}px">INSIDE APERTURE</text>`;
+      if (net.inside) s += `<text x="${bx + 18}" y="${y1 - 10}" class="zonet in" style="font-size:${fitPx(net.inside, room, 9.5, .78).toFixed(1)}px">${esc(net.inside)}</text>`;
+    }
+  }
   // column headings
   for (const c of Lay.used.filter(c => M.nodes.some(n => Lay.colOf(n) === c && MAP_KIND[n.kind].col === c)))
     s += `<text x="${Lay.cx(c)}" y="34" class="colh">${esc(MAP_COLS[c].toUpperCase())}</text>
@@ -7307,20 +7566,21 @@ function boardSVG(M, opts = {}){
   // sticky notes: the hunter's handwriting, in a strip under the board,
   // tied to their asset by a pencil line drawn beneath the boxes
   {
-    const nw = 168, nh = 62, placed = [];
-    (live ? [] : M.notes || []).forEach((nt, i) => {
+    const nw = 168, placed = [];
+    const strip = [...(M.logic || []).map(t => ({ ...t, logic:true })), ...(live ? [] : M.notes || [])];
+    strip.forEach((nt, i) => {
       const p = pos[nt.near]; if (!p) return;
       let x = Math.max(6, Math.min(W - nw - 6, p.x - nw / 2 + (nt.dx || 0)));
       while (placed.some(q => Math.abs(q - x) < nw + 8)) x += nw + 10;
       if (x > W - nw - 6) x = Math.max(6, Math.min(...placed) - nw - 10);
       placed.push(x);
-      const y = Lay.notesY, off = focus.size && !focus.has(nt.near) ? " off" : "";
+      const y = Lay.notesY, off = focus.size && !focus.has(nt.near) ? " off" : "", nh = nt.logic ? 66 : 62;
       const rot = i % 2 ? 1.8 : -2;
       s += `<path d="M${p.x},${p.y + h / 2} C${p.x},${y - 20} ${x + nw / 2},${p.y + h / 2 + 30} ${x + nw / 2},${y}" class="leader${off}" filter="url(#mapRough)"/>
-      <g class="sticky${off}" transform="rotate(${rot} ${x + nw / 2} ${y + nh / 2})">
-        <rect x="${x}" y="${y}" width="${nw}" height="${nh}" class="stk" filter="url(#mapRough)"/>
-        <rect x="${x + nw / 2 - 18}" y="${y - 6}" width="36" height="11" class="tape"/>
-        <foreignObject x="${x + 8}" y="${y + 7}" width="${nw - 16}" height="${nh - 12}"><div xmlns="http://www.w3.org/1999/xhtml" class="stktxt">${esc(nt.text)}</div></foreignObject>
+      <g class="sticky${nt.logic ? " logic" : ""}${off}" transform="rotate(${nt.logic ? 0 : rot} ${x + nw / 2} ${y + nh / 2})">
+        <rect x="${x}" y="${y}" width="${nw}" height="${nh + (nt.logic ? 10 : 0)}" class="stk" filter="url(#mapRough)"/>
+        ${nt.logic ? `<text x="${x + 9}" y="${y + 13}" class="logich">BUSINESS LOGIC</text>` : `<rect x="${x + nw / 2 - 18}" y="${y - 6}" width="36" height="11" class="tape"/>`}
+        <foreignObject x="${x + 8}" y="${y + (nt.logic ? 17 : 7)}" width="${nw - 16}" height="${nh - 12}"><div xmlns="http://www.w3.org/1999/xhtml" class="stktxt${nt.logic ? " logic" : ""}">${esc(nt.text)}</div></foreignObject>
       </g>`;
     });
   }
@@ -7358,15 +7618,20 @@ function boardSVG(M, opts = {}){
     s += `<g class="${cls}" data-node="${esc(n.id)}" tabindex="0" role="button" aria-label="${esc(MAP_KIND[n.kind].label + ": " + n.label)}">`;
     if (n.mark === "weak") s += `<ellipse cx="${p.x}" cy="${p.y}" rx="${w / 2 + 9}" ry="${h / 2 + 8}" class="ring" filter="url(#mapRough)"/>
       <text x="${x - 2}" y="${y - 12}" class="tag weak" text-anchor="start">✗ the bug</text>`;
+    if (n.mark === "dead") s += `<text x="${x + w - 2}" y="${y - 6}" class="tag dead" text-anchor="end">dead end</text>`;
     if (n.mark === "goal") s += live && live.solved
       ? `<text x="${p.x}" y="${y - 8}" class="tag goal breached">✹ breached</text>`
       : `<text x="${p.x}" y="${y - 8}" class="tag goal">★ the prize</text>`;
     if (lv(n.id) === "blocked") s += `<text x="${p.x}" y="${y + h + 16}" class="tag stopped">✕ stopped here</text>`;
     s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" class="box" filter="url(#mapRough)"/>
       <rect x="${x + 2.5}" y="${y + 2}" width="${w - 3}" height="${h - 3}" rx="7" class="box2" filter="url(#mapRough)"/>
-      <text x="${p.x}" y="${y + 15}" class="kind">${esc(MAP_KIND[n.kind].label.toUpperCase())}</text>
+      <g class="icon" transform="translate(${x + 7} ${y + 5}) scale(.9)">${MAP_ICON[n.icon || KIND_ICON[n.kind]] || ""}</g>
+      <text x="${p.x + 6}" y="${y + 15}" class="kind">${esc(MAP_KIND[n.kind].label.toUpperCase())}</text>
       <text x="${p.x}" y="${y + (n.sub ? 34 : 39)}" class="lbl" style="font-size:${fitPx(n.label, w - 14, 12.5, .61).toFixed(1)}px">${esc(n.label)}</text>`;
     if (n.sub) s += `<text x="${p.x}" y="${y + 51}" class="sub" style="font-size:${fitPx(n.sub, w - 14, 10.5, .5).toFixed(1)}px">${esc(n.sub)}</text>`;
+    (n.tags || []).slice(0, 3).forEach((t, k) => {
+      s += `<text x="${p.x}" y="${y + h + 13 + k * 12}" class="chip" style="font-size:${fitPx(t, w + 10, 9.5, .6).toFixed(1)}px">${esc(t)}</text>`;
+    });
     s += `</g>`;
   }
   s += `</svg>`;
@@ -7374,14 +7639,27 @@ function boardSVG(M, opts = {}){
 }
 
 function drawMapPanel(){
-  const M = LAB.map, isCase = mapUI.tab === "case" && M.case;
+  const M = LAB.map, isWild = mapUI.tab === "case" && (M.case || M.h1);
+  const isCase = isWild && M.case;
   const steps = isCase ? M.case.steps : M.steps;
   const i = Math.min(mapUI.step, steps.length - 1), st = steps[i];
-  el("mapTabHunt").classList.toggle("on", !isCase);
-  el("mapTabCase").classList.toggle("on", !!isCase);
-  el("mapTabCase").hidden = !M.case;
+  el("mapTabHunt").classList.toggle("on", !isWild);
+  el("mapTabCase").classList.toggle("on", !!isWild);
+  el("mapTabCase").hidden = !(M.case || M.h1);
   let top = "";
-  if (isCase) top = `<div class="casehead"><span class="callout">Real case · ${esc(M.case.year)}</span><h3>${esc(M.case.name)}</h3><p>${mapText(M.case.text)}</p></div>`;
+  if (isWild && M.h1){
+    const R = M.h1;
+    top += `<div class="h1card${mapUI.h1 ? " on" : ""}">
+      <div class="h1top"><span class="h1logo">h1</span><span class="callout">HackerOne report${R.id ? " #" + esc(R.id) : ""} · ${esc(R.program)} · ${esc(R.year)}</span></div>
+      <h3>${esc(R.title)}</h3>
+      <div class="h1meta">${R.reporter ? `by <b>${esc(R.reporter)}</b>` : ""}${R.reporter && R.bounty ? " · " : ""}${R.bounty ? `bounty <b>${esc(R.bounty)}</b>` : ""}</div>
+      <p>${mapText(R.text)}</p>
+      <div class="h1foot"><button type="button" class="pill" data-h1="1">${mapUI.h1 ? "Hide on the board" : "Show it on the board"}</button>
+      ${R.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a>`).join("")}</div>
+    </div>`;
+  }
+  if (isWild && !M.case){ el("mapStep").innerHTML = top; drawMapAsset(); return; }
+  if (isCase) top += `<div class="casehead"><span class="callout">Real case · ${esc(M.case.year)}</span><h3>${esc(M.case.name)}</h3><p>${mapText(M.case.text)}</p></div>`;
   const dots = steps.map((_, k) => `<button type="button" class="sdot${k === i ? " on" : ""}" data-step="${k}" aria-label="Step ${k + 1}"></button>`).join("");
   el("mapStep").innerHTML = `${top}
     <div class="stepcard">
@@ -7418,7 +7696,7 @@ function drawMapAsset(){
 
 function openMap(sel){
   if (!LAB || !LAB.map) return;
-  mapUI.tab = "hunt"; mapUI.step = 0; mapUI.sel = typeof sel === "string" ? sel : null; mapUI.term = null;
+  mapUI.tab = "hunt"; mapUI.step = 0; mapUI.sel = typeof sel === "string" ? sel : null; mapUI.term = null; mapUI.h1 = false;
   el("mapTitle").textContent = LAB.map.target;
   el("mapIntro").innerHTML = mapText(LAB.map.intro);
   el("mapwrap").hidden = false;
@@ -7427,16 +7705,17 @@ function openMap(sel){
 }
 function closeMap(){ el("mapwrap").hidden = true; el(state.live ? "liveQ" : "mapBtn").focus(); }
 function mapGo(d){
+  if (mapUI.tab === "case" && !LAB.map.case) return;
   const M = LAB.map, steps = mapUI.tab === "case" && M.case ? M.case.steps : M.steps;
   const k = Math.max(0, Math.min(steps.length - 1, mapUI.step + d));
   if (k === mapUI.step) return;
-  mapUI.step = k; drawMap(); drawMapPanel();
+  mapUI.step = k; mapUI.h1 = false; drawMap(); drawMapPanel();
 }
 el("mapBtn").addEventListener("click", () => setLive(!state.live));
 el("mapClose").addEventListener("click", closeMap);
 el("mapwrap").addEventListener("click", e => { if (e.target === el("mapwrap")) closeMap(); });
-el("mapTabHunt").addEventListener("click", () => { mapUI.tab = "hunt"; mapUI.step = 0; drawMap(); drawMapPanel(); });
-el("mapTabCase").addEventListener("click", () => { mapUI.tab = "case"; mapUI.step = 0; drawMap(); drawMapPanel(); });
+el("mapTabHunt").addEventListener("click", () => { mapUI.tab = "hunt"; mapUI.step = 0; mapUI.h1 = false; drawMap(); drawMapPanel(); });
+el("mapTabCase").addEventListener("click", () => { mapUI.tab = "case"; mapUI.step = 0; mapUI.h1 = false; drawMap(); drawMapPanel(); });
 el("mapBoard").addEventListener("click", e => {
   const g = e.target.closest("[data-node]"); if (!g) return;
   mapUI.sel = mapUI.sel === g.dataset.node ? null : g.dataset.node; mapUI.term = null;
@@ -7449,10 +7728,11 @@ el("mapBoard").addEventListener("keydown", e => {
   el("mapBoard").querySelector(`[data-node="${CSS.escape(mapUI.sel)}"]`)?.focus();
 });
 el("mapwrap").addEventListener("click", e => {
-  const t = e.target.closest(".term, [data-nav], [data-step], [data-back], [data-layer]"); if (!t) return;
+  const t = e.target.closest(".term, [data-nav], [data-step], [data-back], [data-layer], [data-h1]"); if (!t) return;
+  if (t.dataset.h1){ mapUI.h1 = !mapUI.h1; drawMap(); drawMapPanel(); return; }
   if (t.classList.contains("term")){ mapUI.term = t.dataset.term; drawMapAsset(); return; }
   if (t.dataset.nav) return mapGo(+t.dataset.nav);
-  if (t.dataset.step){ mapUI.step = +t.dataset.step; drawMap(); drawMapPanel(); return; }
+  if (t.dataset.step){ mapUI.step = +t.dataset.step; mapUI.h1 = false; drawMap(); drawMapPanel(); return; }
   if (t.dataset.back){ mapUI.term = null; drawMapAsset(); return; }
   if (t.dataset.layer){ const ly = +t.dataset.layer; closeMap(); state.cross = false; go(ly); }
 });
@@ -7493,7 +7773,8 @@ function drawLive(force){
   try { solved = !LAB.tour && typeof LAB.solved === "function" && !!LAB.solved(state.analysis) && !state.patched; } catch (_){}
   const sig = JSON.stringify([LAB.id, st, solved, state.deployedPatch]);
   const q = el("liveQ");
-  if (document.activeElement !== q && q.value !== state.q) q.value = state.q;
+  if ((document.activeElement !== q || drawLive.lab !== LAB.id) && q.value !== state.q) q.value = state.q;
+  drawLive.lab = LAB.id;
   if (!force && sig === liveSig) return;
   liveSig = sig;
   el("liveBoard").innerHTML = boardSVG(LAB.map, { live:{ st, solved } });

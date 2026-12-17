@@ -94,7 +94,7 @@ The **Defender** tab lists every lab that ships defence data. The same vulnerabl
 
 ## Live maps
 
-Press **Map** in a lab, or <kbd>M</kbd>. The stack is replaced by the target drawn on a whiteboard: the company, its domains and subdomains, the IP addresses, the open ports, the endpoints, and what sits behind them. The weak spot is circled and the prize is starred.
+Press **Map** in a lab, or <kbd>M</kbd>. The stack is replaced by the target drawn like a network diagram on a hunter's whiteboard: the company, its domains and subdomains, the IP addresses with their AS and reverse DNS, the open ports with the software behind them, the endpoints with their parameters, and what sits behind them. The public internet and the inside of the company are drawn as two zones with their subnets. Dead ends found during recon stay on the board, crossed out, the way they do in real notes. Business-logic notes say which rule of the app the bug breaks. The weak spot is circled and the prize is starred.
 
 The map is live. Type a payload in the field at the top and every box takes the state of its layer, on each keystroke: amber where your bytes travel, red where they turn into code, a dashed outline and "stopped here" where a Defender patch stops them. When the lab is solved, the prize reads **breached**. Click a box to jump to its layer in the stack.
 
@@ -103,12 +103,12 @@ The map is live. Type a payload in the field at the top and every box takes the 
 The **Walkthrough · real case** button opens the same board as a guided lesson:
 
 - **How a hunter maps it.** A step-by-step walk through the board: how the subdomain was found, which request gave the API away, which error proved the bug. Each step lights up the boxes it talks about.
-- **Seen in the wild.** Most labs end with a public incident caused by the same bug, mapped onto the same board, with links to the sources: TalkTalk's SQL injection, First American's 885 million documents, Capital One's SSRF, the Samy worm, Equifax and others.
+- **Seen in the wild.** Disclosed HackerOne reports of the same bug, shown on the same board: Shopify's SSRF to the cloud metadata service, a Starbucks SQL injection, a PayPal sign-in XSS, a GitLab file read, a SEMrush negative price. Most labs also map a public incident: TalkTalk, First American, Capital One, the Samy worm, Equifax and others. Every one links to its sources.
 - **Made for beginners.** Click any box to learn what a subdomain, a port or an endpoint is. Underlined words open a one-line definition. A button jumps from a box to its layer in the stack.
 
 Every address on a board is fiction: `.lab` names and the IP ranges reserved for documentation, so nothing points at a real machine.
 
-<div align="center"><br><img src="docs/img/07-recon-map.png" alt="The walkthrough of the SQL injection lab: the company, two domains, the shop subdomain, its IP address and port, the search page and the hidden API circled as the bug, the database starred as the prize, two sticky notes, and a side panel explaining the step and the selected endpoint." width="880"><br><sub>The SQL injection lab's board. Step 3 lights up the hidden API, and the panel explains what an endpoint is.</sub><br><br></div>
+<div align="center"><br><img src="docs/img/07-recon-map.png" alt="The walkthrough of the SSRF lab: public internet and inside zones with their subnets, icons on every box, the import endpoint circled as the bug, the metadata service and the cloud keys highlighted, a business-logic note, and a side panel showing HackerOne report 341876 from Shopify above the Capital One case." width="880"><br><sub>The SSRF lab's board with Shopify's HackerOne report shown on it: the import endpoint, the metadata service and the keys light up.</sub><br><br></div>
 
 ## The seven layers
 

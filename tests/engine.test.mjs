@@ -5,7 +5,7 @@ const shellAt = script.lastIndexOf("/*", script.indexOf("SHELL — lab-agnostic"
 if (shellAt === -1) throw new Error("shell marker not found");
 const head = script.slice(0, shellAt);
 globalThis.window = globalThis;
-const expose = `\n;globalThis.__T = { LABS, validateLab, md5, RAINBOW, b64url, b64urlDec, jwtToken, GLOSSARY, MAP_KIND, MAP_COLS };`;
+const expose = `\n;globalThis.__T = { LABS, validateLab, md5, RAINBOW, b64url, b64urlDec, jwtToken, GLOSSARY, MAP_KIND, MAP_COLS, MAP_EXTRA, MAP_ICON };`;
 new Function(head + expose)();
 
 
@@ -124,6 +124,15 @@ ok(a.waf.blocked, "waf: case trick still blocked (blocklist is case-insensitive)
       ok(/^(192\.0\.2|198\.51\.100|203\.0\.113)\.|^(10|127)\.|^169\.254\./.test(ip), `${L.id}: ${ip} is a documentation, private or link-local address`);
   }
   for (const v of Object.values(T.MAP_KIND)) ok(v.col >= 0 && v.col < T.MAP_COLS.length && v.what, "map kinds: column and explanation");
+  for (const [id, X] of Object.entries(T.MAP_EXTRA)){
+    const M = T.LABS.find(l => l.id === id)?.map;
+    ok(M, `map extra: ${id} is a lab with a map`);
+    if (!M) continue;
+    for (const nid of [...Object.keys(X.tags || {}), ...Object.keys(X.icons || {})])
+      ok(M.nodes.some(n => n.id === nid), `map extra ${id}: tag or icon for missing node ${nid}`);
+    for (const t of [X.h1?.text].filter(Boolean)) for (const term of termsIn(t)) ok(T.GLOSSARY[term], `${id}: [[${term}]] in h1 has no glossary entry`);
+  }
+  for (const L of T.LABS) for (const n of L.map?.nodes || []) if (n.icon) ok(T.MAP_ICON[n.icon], `${L.id}/${n.id}: icon ${n.icon} is drawn`);
   const base = T.LABS.find(l => l.id === "sqli");
   const bad = patch => { const L = { ...base, map:{ ...base.map, ...patch } }; return T.validateLab(L, { allowReplace:true }); };
   ok(bad({}).ok, "map: the shipped sqli board validates");
@@ -133,6 +142,7 @@ ok(a.waf.blocked, "waf: case trick still blocked (blocklist is case-insensitive)
   ok(!bad({ nodes:base.map.nodes.map(n => ({ ...n, mark:undefined })) }).ok, "map: a board with no weak spot refused");
   ok(!bad({ case:{ ...base.map.case, sources:[{ label:"x", url:"http://example.com" }] } }).ok, "map: http source refused");
   ok(!bad({ case:{ ...base.map.case, sources:[{ label:"x", url:"javascript:alert(1)" }] } }).ok, "map: javascript: source refused");
+  ok(!bad({ h1:{ ...T.LABS.find(l => l.id === "ssrf").map.h1, sources:[{ label:"x", url:"http://x" }] } }).ok, "map: h1 with an http source refused");
 }
 
 console.log(fails ? `\n${fails} FAILURES` : "\nALL ENGINE TESTS PASS");
