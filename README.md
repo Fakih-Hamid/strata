@@ -14,6 +14,7 @@ One HTML file. No server, no install, nothing leaves your browser.
 ![single file](https://img.shields.io/badge/app-one%20HTML%20file-f5b301)
 ![dependencies](https://img.shields.io/badge/dependencies-0-2ea44f)
 ![labs](https://img.shields.io/badge/labs-17%20built--in%20%2B%205%20community-6f42c1)
+![maps](https://img.shields.io/badge/recon%20maps-17-1f6feb)
 ![offline](https://img.shields.io/badge/runs-in%20the%20browser-1f6feb)
 ![owasp](https://img.shields.io/badge/covers-OWASP%20Top%2010-e5484d)
 ![license](https://img.shields.io/badge/license-MIT-lightgrey)
@@ -208,7 +209,7 @@ node scripts/strexca.mjs hash labs/…       # SHA-256 for a catalogue entry
 node scripts/strexca.mjs catalog           # refresh labs/catalog.json hashes
 node scripts/strexca.mjs check             # syntax-check the engine
 
-node tests/engine.test.mjs      # validator + reveal/benign invariants, every lab
+node tests/engine.test.mjs      # validator, reveal/benign invariants and recon maps, every lab
 node tests/regression.test.mjs  # per-lab behavioural regression
 node tests/sandbox.test.mjs     # the worker protocol in a VM
 node tests/labs.test.mjs        # disk labs validate, catalogue hashes current

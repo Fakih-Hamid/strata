@@ -149,4 +149,34 @@ STREXCA.registerLab({
     ]
   },
 */
+
+  /* ── RECON MAP (optional) ─────────────────────────────────────
+     The target drawn like a bug hunter's whiteboard, opened with M.
+     Kinds pick the column: you, tool, org, domain, subdomain, ip,
+     port, endpoint, data, internal. One node is mark:"weak".
+     Use .lab names and documentation IPs (192.0.2.x, 198.51.100.x,
+     203.0.113.x). [[term]] links the beginner glossary.
+     Full reference: docs/AUTHORING.md, "Recon map".
+
+  map: {
+    target: "Aperture · my feature",
+    intro: "What this board shows, in one or two sentences.",
+    nodes: [
+      { id: "org",  kind: "org",       label: "Aperture" },
+      { id: "sub",  kind: "subdomain", label: "app.aperture.lab", layer: 0 },
+      { id: "ip",   kind: "ip",        label: "203.0.113.40" },
+      { id: "ep",   kind: "endpoint",  label: "GET /thing?x=", layer: 4, mark: "weak",
+        note: "Why this is where the bug lives." },
+      { id: "data", kind: "data",      label: "what the attacker wants", layer: 6, mark: "goal" }
+    ],
+    links: [ { from: "org", to: "sub" }, { from: "sub", to: "ip" }, { from: "ip", to: "ep" },
+             { from: "ep", to: "data", label: "the bug", attack: true } ],
+    boundary: 5,
+    steps: [
+      { title: "Find the asset", text: "How a hunter finds the [[subdomain]].", focus: ["org", "sub"] },
+      { title: "Find the bug", text: "What the request gives away.", focus: ["ep", "data"] }
+    ],
+    notes: [ { text: "What the hunter scribbled.", near: "ep" } ]
+  },
+*/
 });
