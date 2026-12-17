@@ -1594,12 +1594,12 @@ select.labsel option{background:var(--casing); color:var(--ink)}
 }
 @media (prefers-color-scheme: light){
   :root{
-    --void:#f3eee2; --casing:#faf7ef; --raise:#fffdf7; --rule:#d3c9b2; --rule-2:#9e937a;
+    --void:#f5f7fa; --casing:#ffffff; --raise:#ffffff; --rule:#d5dbe3; --rule-2:#9aa6b5;
     --ink:#1b2a41; --ice:#3d4a5f; --dim:#6c6f77;
     --signal:#1d4f91; --signal-deep:#8eaed6; --signal-wash:rgba(29,79,145,.07);
     --taint:#c2410c; --taint-wash:rgba(194,65,12,.10); --taint-edge:rgba(194,65,12,.45);
     --breach:#a3211d; --breach-wash:rgba(163,33,29,.08); --ok:#2e6a39;
-    --grid:rgba(27,42,65,.055);
+    --grid:rgba(29,79,145,.06);
   }
 }
 :root[data-theme="dark"]{
@@ -1610,11 +1610,11 @@ select.labsel option{background:var(--casing); color:var(--ink)}
   --breach:#ff8f85; --breach-wash:rgba(255,143,133,.14); --ok:#9fe3ae; --grid:rgba(255,255,255,.055);
 }
 :root[data-theme="light"]{
-  --void:#f3eee2; --casing:#faf7ef; --raise:#fffdf7; --rule:#d3c9b2; --rule-2:#9e937a;
+  --void:#f5f7fa; --casing:#ffffff; --raise:#ffffff; --rule:#d5dbe3; --rule-2:#9aa6b5;
   --ink:#1b2a41; --ice:#3d4a5f; --dim:#6c6f77;
   --signal:#1d4f91; --signal-deep:#8eaed6; --signal-wash:rgba(29,79,145,.07);
   --taint:#c2410c; --taint-wash:rgba(194,65,12,.10); --taint-edge:rgba(194,65,12,.45);
-  --breach:#a3211d; --breach-wash:rgba(163,33,29,.08); --ok:#2e6a39; --grid:rgba(27,42,65,.055);
+  --breach:#a3211d; --breach-wash:rgba(163,33,29,.08); --ok:#2e6a39; --grid:rgba(29,79,145,.06);
 }
 
 /* the sheet: paper, grid, no glow, square corners */
@@ -1761,6 +1761,28 @@ body :not([class^="s-"]):not([class*=" s-"]){letter-spacing:normal; text-transfo
 .mapsvg .badge rect{rx:0}
 .mapsvg .badge text{font-family:var(--mono); font-variant-caps:all-small-caps; letter-spacing:.05em; font-size:10.5px}
 .mapsvg .badge.goal rect, .mapsvg .badge.dead rect{fill:var(--raise)}
+
+/* steps and command bar */
+.steps{display:flex; border:1px solid var(--ink)}
+.steps button{all:unset; cursor:pointer; white-space:nowrap; padding:6px 14px; font-family:var(--mono); font-size:12.5px; color:var(--ice); border-left:1px solid var(--ink)}
+.steps button:first-child{border-left:0}
+.steps button b{font-family:var(--serif); font-style:italic; font-size:15px; margin-right:5px; color:var(--dim)}
+.steps button.on{background:var(--ink); color:var(--void)} .steps button.on b{color:var(--taint)}
+.steps button:disabled{opacity:.35; cursor:default}
+.steps button:focus-visible{outline:2px solid var(--taint); outline-offset:-2px}
+#mapBtn{display:none !important}
+.goalstrip .g{display:none}
+.cmdq{display:flex; align-items:center; gap:10px; flex:1 1 460px; min-width:320px; margin-right:12px}
+.cmdq span{font-family:var(--mono); font-size:13px; color:var(--taint); white-space:nowrap}
+.cmdq input{flex:1; min-width:0; height:38px; font-family:var(--mono); font-size:14.5px; color:var(--taint); background:var(--raise);
+  border:1.5px solid var(--ink); padding:0 12px; border-radius:0}
+.cmdq input:focus{outline:2px solid var(--taint); outline-offset:1px}
+.cmdq button{all:unset; cursor:pointer; height:38px; padding:0 18px; display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px;
+  background:var(--ink); color:var(--void)}
+.cmdq button:hover{background:var(--taint)}
+.livehead .liveq{display:none}
+@media (max-width:1320px){ .goalstrip{display:none} .steps button{padding:6px 10px} }
+@media (max-width:1150px){ .top .brand{display:none} .labsel{max-width:220px} }
 </style>
 
 <section class="home" id="home"></section>
@@ -1782,6 +1804,11 @@ body :not([class^="s-"]):not([class*=" s-"]){letter-spacing:normal; text-transfo
     </div>
     <div class="push">
       <span class="solve" id="solvePill"><span class="dot"></span><span id="solveTxt">Not solved</span></span>
+      <nav class="steps" id="steps" aria-label="Lab steps">
+        <button type="button" data-step="case"><b>1</b> Case it</button>
+        <button type="button" data-step="break"><b>2</b> Break in</button>
+        <button type="button" data-step="fix"><b>3</b> Fix it</button>
+      </nav>
       <button class="pill" id="mapBtn" hidden aria-pressed="false" title="Live map: watch your input cross the target, from domain to data (M)"><span class="dot"></span><span>Map</span></button>
       <button class="pill" id="ixBtn" aria-pressed="false" title="Intercept the lab's virtual request before it fires. Edit raw bytes, then send"><span class="dot"></span><span id="ixTxt">Intercept</span></button>
       <button class="pill" id="modeBtn" aria-pressed="false"><span class="dot"></span><span id="modeTxt">Cross-section</span></button>
@@ -1833,6 +1860,7 @@ body :not([class^="s-"]):not([class*=" s-"]){letter-spacing:normal; text-transfo
   </aside>
 
   <div class="console">
+    <label class="cmdq"><span id="cmdParam">q =</span><input id="cmdQ" spellcheck="false" autocomplete="off" aria-label="Your input"><button type="button" id="cmdSend">Send</button></label>
     <span class="callout lbl" id="presetLbl">Payloads</span>
     <div class="presets" id="presets"></div>
   </div>
@@ -6484,6 +6512,7 @@ function layout(){
   el("modeTxt").textContent = cross ? "Cross-section" : "Focus";
   if (PERF){ perfN.layout = performance.now() - t0; perfShow(); }
   if (state.live) drawLive();
+  paintSteps();
 }
 
 /* ── LAZY PLANE RENDERING ─────────────────────────────────────────────
@@ -7188,7 +7217,7 @@ function buildHome(){
         cta1: "Patch the SQL injection" }
     : { mark:"Sheet 00 · Index of labs",
         h:`Case the target, then watch your payload <em>break in</em>, layer by layer.`,
-        sub:`Casing is what a burglar does before a job: walk the building, find the door that does not lock. Here the building is a web app. Every lab is a small working app cut into seven layers: the page, the browser code, the network, the server, the database. Each layer shows your input as you type. Type the payload yourself or intercept the request. Hints and an explanation come with every lab, and the <b>Map</b> view shows the target the way a bug hunter draws it.`,
+        sub:`Casing is what a burglar does before a job: walk the building, find the door that does not lock. Here the building is a web app. Every lab is a small working app cut into seven layers: the page, the browser code, the network, the server, the database. Each layer shows your input as you type. Type the payload yourself or intercept the request. Every lab runs in three steps: <b>case it</b> on a map of the target, <b>break in</b> through the layers, then <b>fix it</b>.`,
         cta1: "Start with Foundations" };
   const firstDef = LABS.find(l => l.defense);
 
@@ -7988,6 +8017,36 @@ el("liveBoard").addEventListener("click", e => {
   if (Number.isInteger(n.layer)){ setLive(false); state.cross = false; go(n.layer); }
   else openMap(n.id);
 });
+
+
+/* ── STEPS + COMMAND BAR ─────────────────────────────────────
+   Three steps frame every lab: case the target on the map, break in
+   on the stack, fix it in Defender. The input lives in one place, at
+   the bottom, whatever the view. */
+function paintSteps(){
+  if (!LAB) return;
+  const cur = state.live ? "case" : (state.mode === "defend" ? "fix" : "break");
+  document.querySelectorAll("#steps [data-step]").forEach(b => {
+    const st = b.dataset.step;
+    b.classList.toggle("on", st === cur);
+    b.disabled = (st === "case" && !LAB.map) || (st === "fix" && !LAB.defense);
+  });
+  const q = el("cmdQ");
+  if (q && document.activeElement !== q && q.value !== state.q) q.value = state.q;
+  const w = LAB.wire || {};
+  el("cmdParam").textContent = (w.param || (w.type === "path" ? "path" : w.type === "login" ? "login" : "input")) + " =";
+}
+el("steps").addEventListener("click", e => {
+  const b = e.target.closest("[data-step]"); if (!b || b.disabled) return;
+  const st = b.dataset.step;
+  if (st === "case"){ setLive(true); }
+  else if (st === "break"){ if (state.mode === "defend") buildLab(LAB.id, "attack"); setLive(false); }
+  else if (st === "fix"){ if (state.mode !== "defend") buildLab(LAB.id, "defend"); setLive(false); }
+  paintSteps();
+});
+el("cmdQ").addEventListener("input", e => { state.q = e.target.value; scheduleLive(); });
+el("cmdQ").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing){ e.preventDefault(); fire(state.q, "typed"); } });
+el("cmdSend").addEventListener("click", () => fire(state.q, "typed"));
 
 el("homeBtn").addEventListener("click", goHome);
 

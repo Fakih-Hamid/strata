@@ -95,9 +95,11 @@ The **Defender** tab lists every lab that ships defence data. The same vulnerabl
 
 ## Live maps
 
-Press **Map** in a lab, or <kbd>M</kbd>. The stack is replaced by the target drawn like a network diagram on a hunter's whiteboard: the company, its domains and subdomains, the IP addresses with their AS and reverse DNS, the open ports with the software behind them, the endpoints with their parameters, and what sits behind them. The public internet and the inside of the company are drawn as two zones with their subnets. Dead ends found during recon stay on the board with a dashed outline, the way they do in real notes. Business-logic notes say which rule of the app the bug breaks. The weak spot carries a **Vulnerable** badge and the data an attacker wants carries a **Target** badge.
+Every lab runs in three steps, shown at the top: **Case it**, **Break in**, **Fix it**. The input sits in one bar at the bottom, whatever the step.
 
-The map is live. Type a payload in the field at the top and every box takes the state of its layer, on each keystroke: orange where your bytes travel, red where they turn into code, and a blue **Stopped here** badge where a Defender patch stops them. When the lab is solved, the target turns to **Breached**. Click a box to jump to its layer in the stack.
+In **Case it** (or <kbd>M</kbd>), the stack is replaced by the target drawn like a network diagram on a hunter's whiteboard: the company, its domains and subdomains, the IP addresses with their AS and reverse DNS, the open ports with the software behind them, the endpoints with their parameters, and what sits behind them. The public internet and the inside of the company are drawn as two zones with their subnets. Dead ends found during recon stay on the board with a dashed outline, the way they do in real notes. Business-logic notes say which rule of the app the bug breaks. The weak spot carries a **Vulnerable** badge and the data an attacker wants carries a **Target** badge.
+
+The map is live. Type a payload in the bottom bar and every box takes the state of its layer, on each keystroke: orange where your bytes travel, red where they turn into code, and a blue **Stopped here** badge where a Defender patch stops them. When the lab is solved, the target turns to **Breached**. Click a box to jump to its layer in the stack.
 
 <div align="center"><br><img src="docs/img/08-live-map.png" alt="The live map of the SQL injection lab with a UNION payload typed in: the subdomain, address and port glow amber, the hidden API is red and circled as the bug, the database is marked breached, and the status line says the input reached shop.db." width="880"><br><sub>A UNION payload typed into the live map. The bytes cross the shop, the API turns them into SQL, and the database reads breached.</sub><br><br></div>
 
@@ -200,7 +202,7 @@ The community shelf is the only network request Casing ever makes, and only when
 | <kbd>⌥</kbd><kbd>0</kbd>…<kbd>9</kbd> | jump to a layer |
 | <kbd>⌥</kbd><kbd>Space</kbd> | cross-section view, every layer at once |
 | <kbd>Enter</kbd> | fire the payload |
-| <kbd>M</kbd> | switch between the stack and the live map |
+| <kbd>M</kbd> | switch between Case it (the live map) and Break in (the stack) |
 | <kbd>Esc</kbd> | close popup, then intercept, then back to the catalogue |
 
 Scrolling inside a layer scrolls its content. The wheel only changes layers when there is nothing left to scroll. Add `?perf` to the URL for a timing HUD.
