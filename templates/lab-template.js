@@ -1,10 +1,10 @@
 /* ════════════════════════════════════════════════════════════════════
-   STRATA LAB TEMPLATE — copy me, fill me in, drop me on the catalog.
+   STREXCA LAB TEMPLATE — copy me, fill me in, drop me on the catalog.
    The full contract is documented in docs/AUTHORING.md. Everything the
    validator checks is marked REQUIRED below. Delete unused fields.
    ════════════════════════════════════════════════════════════════════ */
 
-STRATA.registerLab({
+STREXCA.registerLab({
 
   /* ── identity ── REQUIRED ── */
   id: "my-lab",                       // unique lowercase slug
@@ -58,7 +58,7 @@ STRATA.registerLab({
         body:`<h1 class="s-h">The app</h1>${field("Input", a.q, "Go", "…")}` })}</div>`,
     1: a => `<pre class="src">${codeLines([
         { t:`<span class="cm">// the client code that matters</span>` }
-      ])}</pre>${note("", "Layer 1 · label", "One idea, in the STRATA voice.")}`,
+      ])}</pre>${note("", "Layer 1 · label", "One idea, in the STREXCA voice.")}`,
     2: a => `<pre class="src">${codeLines([
         { t:`<span class="kw">GET</span> /?x=${taint(esc(a.q))} <span class="kw">HTTP/1.1</span>`, hot:true }
       ])}</pre>`,

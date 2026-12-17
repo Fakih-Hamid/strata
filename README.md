@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="docs/img/logo.svg" width="84" height="84" alt="STRATA logo, a cross-section of stacked layers with one amber weak spot">
+<img src="docs/img/logo.svg" width="84" height="84" alt="STREXCA logo, a cross-section of stacked layers with one amber weak spot">
 
-# STRATA
+# STREXCA
 
 ### Web security, in cross-section.
 
-<sub>Forked from <a href="https://github.com/m0m0x01d/strata">m0m0x01d/strata</a>, created by <a href="https://x.com/m0m0x01d">@m0m0x01d</a> under the MIT licence. This copy is kept as is; the original is the place for stars, issues and pull requests.</sub>
+<sub>Forked from <a href="https://github.com/m0m0x01d/strata">m0m0x01d/strata</a>, created by <a href="https://x.com/m0m0x01d">@m0m0x01d</a> under the MIT licence. This copy is renamed STREXCA; the original STRATA is the place for stars, issues and pull requests.</sub>
 
 **A vulnerable web app sliced into seven layers, so you can watch your own payload travel the stack.**<br>
 One HTML file. No server, no install, nothing leaves your browser.
@@ -18,9 +18,9 @@ One HTML file. No server, no install, nothing leaves your browser.
 ![owasp](https://img.shields.io/badge/covers-OWASP%20Top%2010-e5484d)
 ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 
-<a href="https://fakih-hamid.github.io/strata/strata.html"><img src="https://img.shields.io/badge/%E2%96%B6%20%20Open%20STRATA-in%20your%20browser-f5b301?style=for-the-badge" alt="Open STRATA in your browser" height="42"></a>
+<a href="https://fakih-hamid.github.io/strexca/strexca.html"><img src="https://img.shields.io/badge/%E2%96%B6%20%20Open%20STREXCA-in%20your%20browser-f5b301?style=for-the-badge" alt="Open STREXCA in your browser" height="42"></a>
 
-<img src="docs/img/demo.gif" alt="A STRATA lab: opening the SQL injection lab, typing a UNION payload, and watching it travel across all seven layers into a cross-section view that leaks the users table." width="820">
+<img src="docs/img/demo.gif" alt="A STREXCA lab: opening the SQL injection lab, typing a UNION payload, and watching it travel across all seven layers into a cross-section view that leaks the users table." width="820">
 
 <sub>Type a payload, watch it cross the stack, from keystroke to leaked credentials.</sub>
 
@@ -28,26 +28,26 @@ One HTML file. No server, no install, nothing leaves your browser.
 
 ## Quick start
 
-Click **Open STRATA** at the top, or open `strata.html` in any modern browser. That is the whole app.
+Click **Open STREXCA** at the top, or open `strexca.html` in any modern browser. That is the whole app.
 
 ```sh
-git clone https://github.com/Fakih-Hamid/strata.git
-cd strata
+git clone https://github.com/Fakih-Hamid/strexca.git
+cd strexca
 
 # just open the file
-start strata.html               # Windows   ·   open strata.html on macOS   ·   xdg-open strata.html on Linux
+start strexca.html               # Windows   ·   open strexca.html on macOS   ·   xdg-open strexca.html on Linux
 
 # or serve the folder, which turns on the community shelf and the Authoring link
-python3 -m http.server 8641     # then visit http://127.0.0.1:8641/strata.html
+python3 -m http.server 8641     # then visit http://127.0.0.1:8641/strexca.html
 ```
 
-Without cloning: open [`strata.html`](strata.html) on GitHub, click **Raw**, save the page. Progress is kept in your browser's `localStorage` under `strata.progress.v1`.
+Without cloning: open [`strexca.html`](strexca.html) on GitHub, click **Raw**, save the page. Progress is kept in your browser's `localStorage` under `strexca.progress.v1`.
 
-<div align="center"><br><img src="docs/img/06-foundations.png" alt="STRATA's Foundations lab in cross-section: seven layers of one ordinary web request stacked in depth, with a taint trace on the right narrating each layer from the page down to the database." width="880"><br><sub>The Foundations tour, edge-on. Seven layers of a single request, from the page to the database. Every lab is this same machine with a different bug wired in.</sub><br><br></div>
+<div align="center"><br><img src="docs/img/06-foundations.png" alt="STREXCA's Foundations lab in cross-section: seven layers of one ordinary web request stacked in depth, with a taint trace on the right narrating each layer from the page down to the database." width="880"><br><sub>The Foundations tour, edge-on. Seven layers of a single request, from the page to the database. Every lab is this same machine with a different bug wired in.</sub><br><br></div>
 
 ## How it works
 
-Most trainers show you a payload that works. STRATA shows you the machine it works on, then lets you break the machine or fix it.
+Most trainers show you a payload that works. STREXCA shows you the machine it works on, then lets you break the machine or fix it.
 
 - **One request, seven layers, all at once.** The page, the client code, the wire, the edge, the server, the weak spot and the data. Every layer renders the same input you typed, on every keystroke.
 - **Your bytes are amber.** Every byte that came from you is drawn amber at every layer. Nothing else in the UI is warm. You see the exact moment amber stops being data and becomes SQL, HTML, a shell command or a `..` in a path.
@@ -58,7 +58,7 @@ Most trainers show you a payload that works. STRATA shows you the machine it wor
 
 ## Who it is for
 
-| You are | You use STRATA to |
+| You are | You use STREXCA to |
 |---|---|
 | **A student** | Understand a bug class from the mechanism up. See the quote reach the parser instead of memorising `' OR 1=1`. Start at Foundations, follow the objectives, open hints only when stuck. |
 | **A teacher** | Hand out labs with zero infrastructure. One HTML file, runs offline, progress stays on each student's machine. Write a lab for this week's topic in minutes. |
@@ -68,7 +68,7 @@ Most trainers show you a payload that works. STRATA shows you the machine it wor
 
 Because a lab is data, the catalogue is open-ended. Give [`docs/AI-LAB-BRIEF.md`](docs/AI-LAB-BRIEF.md) to an AI and ask for a lab to learn XSS, a lab built from a bug report or a CVE, a harder version of a lab you finished, or an attack plus defence lab for a finding your team got.
 
-<div align="center"><br><img src="docs/img/infinite-lab.gif" alt="Handing a bug report to an AI with the AI-LAB-BRIEF.md instructions attached: the AI writes and validates a new lab file, and it is immediately playable in the STRATA cross-section." width="760"><br><sub>Point an AI at the brief, hand it a report, get a validated, playable lab back.</sub><br><br></div>
+<div align="center"><br><img src="docs/img/infinite-lab.gif" alt="Handing a bug report to an AI with the AI-LAB-BRIEF.md instructions attached: the AI writes and validates a new lab file, and it is immediately playable in the STREXCA cross-section." width="760"><br><sub>Point an AI at the brief, hand it a report, get a validated, playable lab back.</sub><br><br></div>
 
 The community labs [`ssti-jinja`](labs/ssti-jinja.lab.js), [`blind-sqli`](labs/blind-sqli.lab.js) and [`prototype-pollution`](labs/prototype-pollution.lab.js) were built this way.
 
@@ -117,7 +117,7 @@ Each lab has its own taint signature, and the signature is the lesson. DOM XSS t
 
 17 built-in labs cover Foundations and the OWASP Top 10. Ten of them flip to Defender.
 
-<div align="center"><br><img src="docs/img/01-catalog.png" alt="The STRATA catalogue: labs grouped by OWASP category as cards, each showing a severity chip, difficulty, a signature strip and a 'defender edition' tag, with a sticky track-nav pinned at the top." width="880"><br><sub>The catalogue, grouped by category. Each card shows severity, difficulty, taint signature and whether it flips to Defender.</sub><br></div>
+<div align="center"><br><img src="docs/img/01-catalog.png" alt="The STREXCA catalogue: labs grouped by OWASP category as cards, each showing a severity chip, difficulty, a signature strip and a 'defender edition' tag, with a sticky track-nav pinned at the top." width="880"><br><sub>The catalogue, grouped by category. Each card shows severity, difficulty, taint signature and whether it flips to Defender.</sub><br></div>
 
 | # | Lab | Category | Difficulty | Obj. | Severity¹ | Defender | Intercept |
 |:--|:--|:--|:--|:-:|:--|:-:|:--|
@@ -145,7 +145,7 @@ Five community labs live in [`labs/`](labs/): `open-redirect` (the annotated ref
 
 ## Write your own lab
 
-A lab is data: layers, presets, a pure `analyze(q)`, per-layer renderers, a taint signature, objectives with hint ladders and an optional Defender edition. It is validated and smoke-run on load against a battery of hostile probes. If `STRATA.registerLab()` accepts your object, your lab appears in the catalogue, runs in the seven-plane instrument and works with Intercept and Defender.
+A lab is data: layers, presets, a pure `analyze(q)`, per-layer renderers, a taint signature, objectives with hint ladders and an optional Defender edition. It is validated and smoke-run on load against a battery of hostile probes. If `STREXCA.registerLab()` accepts your object, your lab appears in the catalogue, runs in the seven-plane instrument and works with Intercept and Defender.
 
 - [`docs/AI-LAB-BRIEF.md`](docs/AI-LAB-BRIEF.md): written to hand to an AI. The request shapes, every file to deliver, the full contract and a verify-before-handover loop.
 - [`docs/AUTHORING.md`](docs/AUTHORING.md): the same contract for a human. Helper library, style guide, pre-submit checklist.
@@ -153,9 +153,9 @@ A lab is data: layers, presets, a pure `analyze(q)`, per-layer renderers, a tain
 - [`labs/xss-waf-plus.lab.js`](labs/xss-waf-plus.lab.js): a complete worked example with a Defender edition.
 
 ```sh
-node scripts/strata.mjs new my-lab                  # scaffold labs/my-lab.lab.js
-node scripts/strata.mjs validate labs/my-lab.lab.js # the page validator, headless
-# then open strata.html and drop the file on the catalogue
+node scripts/strexca.mjs new my-lab                  # scaffold labs/my-lab.lab.js
+node scripts/strexca.mjs validate labs/my-lab.lab.js # the page validator, headless
+# then open strexca.html and drop the file on the catalogue
 ```
 
 ## Loading external labs
@@ -164,12 +164,12 @@ Two ways in, with two different trust models.
 
 | | Drag and drop a local file | Community shelf |
 |---|---|---|
-| **How** | Drop any `…lab.js` calling `STRATA.registerLab({...})` onto the catalogue | Fetch a published `catalog.json`, click **Load** |
+| **How** | Drop any `…lab.js` calling `STREXCA.registerLab({...})` onto the catalogue | Fetch a published `catalog.json`, click **Load** |
 | **Validation** | Validator + engine smoke-run | Same, inside the sandbox |
 | **Trust** | Local code with the page's full privileges. Only load files you trust. | SHA-256 checked against the catalogue entry, then run in a sandboxed worker: no DOM, no `localStorage`, no network, output sanitised on the way back |
 | **Intercept** | All wire types, custom included | Standard wire types |
 
-The community shelf is the only network request STRATA ever makes, and only when you click Fetch. A missing or mismatched hash is refused. The hash proves the file you fetched is the file the publisher catalogued, nothing more. Publish your own catalogue by dropping `labs/` and `catalog.json` on any static host; refresh hashes with `node scripts/strata.mjs catalog`.
+The community shelf is the only network request STREXCA ever makes, and only when you click Fetch. A missing or mismatched hash is refused. The hash proves the file you fetched is the file the publisher catalogued, nothing more. Publish your own catalogue by dropping `labs/` and `catalog.json` on any static host; refresh hashes with `node scripts/strexca.mjs catalog`.
 
 ## Keys
 
@@ -188,11 +188,11 @@ Scrolling inside a layer scrolls its content. The wheel only changes layers when
 The app has zero dependencies and no build. The CLI and the tests only need Node.
 
 ```sh
-node scripts/strata.mjs new <id>          # scaffold labs/<id>.lab.js
-node scripts/strata.mjs validate labs/…   # run the page validator against lab files
-node scripts/strata.mjs hash labs/…       # SHA-256 for a catalogue entry
-node scripts/strata.mjs catalog           # refresh labs/catalog.json hashes
-node scripts/strata.mjs check             # syntax-check the engine
+node scripts/strexca.mjs new <id>          # scaffold labs/<id>.lab.js
+node scripts/strexca.mjs validate labs/…   # run the page validator against lab files
+node scripts/strexca.mjs hash labs/…       # SHA-256 for a catalogue entry
+node scripts/strexca.mjs catalog           # refresh labs/catalog.json hashes
+node scripts/strexca.mjs check             # syntax-check the engine
 
 node tests/engine.test.mjs      # validator + reveal/benign invariants, every lab
 node tests/regression.test.mjs  # per-lab behavioural regression
@@ -205,14 +205,14 @@ node tests/labs.test.mjs        # disk labs validate, catalogue hashes current
 ## Layout
 
 ```
-strata.html                  the entire app + the 17 built-in labs
+strexca.html                  the entire app + the 17 built-in labs
 docs/
   AI-LAB-BRIEF.md            hand this to an AI to generate a new lab
   AUTHORING.md               the lab format, helper library, style guide
   img/                       screenshots used by this README
 templates/lab-template.js    scaffold to copy
 labs/                        community labs + catalog.json (SHA-256 pinned)
-scripts/strata.mjs           CLI: new · validate · hash · catalog · check
+scripts/strexca.mjs           CLI: new · validate · hash · catalog · check
 tests/                       engine · regression · sandbox · lab-file suites
 .github/workflows/ci.yml     runs everything on push
 ```
@@ -230,8 +230,8 @@ tests/                       engine · regression · sandbox · lab-file suites
 
 <div align="center">
 
-<img src="docs/img/logo.svg" width="60" height="60" alt="STRATA">
+<img src="docs/img/logo.svg" width="60" height="60" alt="STREXCA">
 
-<sub>Open <code>strata.html</code> and watch your payload cross the stack.</sub>
+<sub>Open <code>strexca.html</code> and watch your payload cross the stack.</sub>
 
 </div>

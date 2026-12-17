@@ -1,13 +1,13 @@
 /* ════════════════════════════════════════════════════════════════════
-   STRATA COMMUNITY LAB — Reflected XSS behind a tag blocklist, v2.
+   STREXCA COMMUNITY LAB — Reflected XSS behind a tag blocklist, v2.
    The "harder XSS" variant: the obvious tags are all gone. Written as
    community-format reference: sandbox-safe (no domMode, string helpers
    only), with a defender edition. See docs/AUTHORING.md.
    ════════════════════════════════════════════════════════════════════ */
 
-const HOSTX = "hard.strata.lab";
+const HOSTX = "hard.strexca.lab";
 
-STRATA.registerLab({
+STREXCA.registerLab({
   id: "xss-waf-plus",
   code: "X-01",
   cat: "Injection",

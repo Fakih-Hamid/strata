@@ -1,13 +1,13 @@
 /* ════════════════════════════════════════════════════════════════════
-   STRATA EXAMPLE LAB — Unvalidated open redirect (CWE-601).
-   A complete, self-contained lab in the STRATA format: real engine,
+   STREXCA EXAMPLE LAB — Unvalidated open redirect (CWE-601).
+   A complete, self-contained lab in the STREXCA format: real engine,
    objectives with hint ladders, intercept support, catalog card.
-   Load it by dropping this file onto the STRATA catalog page.
+   Load it by dropping this file onto the STREXCA catalog page.
    Written as a reference for authors (humans and AIs) — see
    docs/AUTHORING.md.
    ════════════════════════════════════════════════════════════════════ */
 
-STRATA.registerLab({
+STREXCA.registerLab({
   id: "open-redirect",
   code: "A01",
   cat: "Broken Access Control",
@@ -77,7 +77,7 @@ STRATA.registerLab({
         ${field("returnTo", a.typed, "Continue", "/account")}
         <div style="margin-top:12px">${panel}</div>`;
       return `<div class="applayer">${siteFrame({ path:"/login", search:false, body })}
-        ${alertOnce(a.js, "shop.strata.lab", a.val)}</div>`;
+        ${alertOnce(a.js, "shop.strexca.lab", a.val)}</div>`;
     },
     1: a => explain("What the client does with the answer",
         "After a successful login the server replies <b>302 Found</b> with a <code>Location</code> header, and the browser follows it <em>automatically</em> — no prompt, no rendering of the redirect body. Whatever string sits in that header is where you land.")

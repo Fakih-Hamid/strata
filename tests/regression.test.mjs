@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-const html = readFileSync(new URL("../strata.html", import.meta.url).pathname, "utf8");
+const html = readFileSync(new URL("../strexca.html", import.meta.url).pathname, "utf8");
 const script = html.match(/<script>\n([\s\S]*)<\/script>/)[1];
 const shellAt = script.lastIndexOf("/*", script.indexOf("SHELL — lab-agnostic"));
 globalThis.window = globalThis;
@@ -186,8 +186,8 @@ for (const L of T.LABS){
 /* 10. the example lab still validates and plays (fixed backslash preset) */
 const file = readFileSync(new URL("../labs/open-redirect.lab.js", import.meta.url).pathname, "utf8");
 let captured = null;
-globalThis.STRATA = { registerLab(l){ captured = l; } };
-new Function(script.slice(0, shellAt) + ";globalThis.STRATA={registerLab(l){globalThis.__cap=l;}};" + file)();
+globalThis.STREXCA = { registerLab(l){ captured = l; } };
+new Function(script.slice(0, shellAt) + ";globalThis.STREXCA={registerLab(l){globalThis.__cap=l;}};" + file)();
 const v = T.validateLab(globalThis.__cap, { allowReplace:true });
 ok(v.ok, "example lab validates: " + JSON.stringify(v.errs));
 ok(globalThis.__cap.analyze("/\\evil.example").offsite, "example: backslash preset now demonstrates the bypass");

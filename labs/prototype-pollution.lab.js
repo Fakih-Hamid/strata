@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════
-   STRATA COMMUNITY LAB — Prototype pollution through a deep merge (CWE-1321).
+   STREXCA COMMUNITY LAB — Prototype pollution through a deep merge (CWE-1321).
    A preferences endpoint deep-merges your JSON body into a fresh object.
    A key named __proto__ is not a slot on that object — it is the object
    every plain object inherits from. Write through it, and a property you
@@ -93,7 +93,7 @@ function ppApply(q, opt, at, holdWhy, failWhy){
     why:`${failWhy} Still landed on <code>Object.prototype</code>: ${ppKeys(pat.polluted)} via <code>${esc(pat.path || "?")}</code>.` };
 }
 
-STRATA.registerLab({
+STREXCA.registerLab({
   id: "prototype-pollution",
   code: "A08",
   cat: "Software & Data Integrity",
