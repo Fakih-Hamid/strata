@@ -7,7 +7,7 @@ import * as vm from "node:vm";
 
 const html = readFileSync(new URL("../strexca.html", import.meta.url).pathname, "utf8");
 const script = html.match(/<script>\n([\s\S]*)<\/script>/)[1];
-const shellAt = script.lastIndexOf("/*", script.indexOf("SHELL — lab-agnostic"));
+const shellAt = script.lastIndexOf("/*", script.indexOf("SHELL. Lab-agnostic"));
 globalThis.window = globalThis;
 const bwsStart = script.indexOf("function buildWorkerSource");
 const bwsEnd = script.indexOf("/* main-side: sanitize");

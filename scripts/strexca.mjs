@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* STREXCA lab CLI — optional developer tooling, zero dependencies.
+/* STREXCA lab CLI. Optional developer tooling, zero dependencies.
    new       <id>          scaffold labs/<id>.lab.js from the template
    validate  <file>…       run the REAL page validator against lab files
    hash      <file>…       print SHA-256 (for catalog.json entries)
@@ -18,7 +18,7 @@ const [,, cmd, ...args] = process.argv;
 function loadEngine(){
   const html = readFileSync(HTML, "utf8");
   const script = html.match(/<script>\n([\s\S]*)<\/script>/)[1];
-  const shellAt = script.lastIndexOf("/*", script.indexOf("SHELL — lab-agnostic"));
+  const shellAt = script.lastIndexOf("/*", script.indexOf("SHELL. Lab-agnostic"));
   if (shellAt === -1) throw new Error("shell marker not found");
   globalThis.window = globalThis;
   globalThis.state = { alertSeen:null };   // alertOnce/ingest helpers expect it
@@ -42,7 +42,7 @@ if (cmd === "new"){
   if (existsSync(out)){ console.error(`exists: ${out}`); process.exit(1); }
   const tpl = readFileSync(join(ROOT, "templates", "lab-template.js"), "utf8");
   writeFileSync(out, tpl.replaceAll("__LAB_ID__", id));
-  console.log(`scaffolded ${out} — now fill in the engine; validate with: node scripts/strexca.mjs validate ${out}`);
+  console.log(`scaffolded ${out}. Now fill in the engine; validate with: node scripts/strexca.mjs validate ${out}`);
 }
 
 else if (cmd === "validate"){
@@ -57,8 +57,8 @@ else if (cmd === "validate"){
     if (!captured.length){ console.error(`✗ ${f}: file never called STREXCA.registerLab(lab)`); bad++; continue; }
     for (const lab of captured){
       const v = T.validateLab(lab, { allowReplace:true });
-      if (v.ok) console.log(`✓ ${f} — ${lab.id} (${lab.layers.length} layers${lab.defense ? ", defender edition" : ""})`);
-      else { bad++; console.error(`✗ ${f} — ${lab.id}:`); v.errs.forEach(e => console.error("   · " + e)); }
+      if (v.ok) console.log(`✓ ${f}: ${lab.id} (${lab.layers.length} layers${lab.defense ? ", defender edition" : ""})`);
+      else { bad++; console.error(`✗ ${f}: ${lab.id}:`); v.errs.forEach(e => console.error("   · " + e)); }
     }
   }
   process.exit(bad ? 1 : 0);
@@ -78,7 +78,7 @@ else if (cmd === "catalog"){
   let changed = 0;
   for (const entry of cat.labs){
     const file = join(dir, entry.file);
-    if (!existsSync(file)){ console.error(`  ? ${entry.file} missing — entry kept as-is`); continue; }
+    if (!existsSync(file)){ console.error(`  ? ${entry.file} missing. Entry kept as-is`); continue; }
     const h = createHash("sha256").update(readFileSync(file)).digest("hex");
     if (entry.sha256 !== h){ entry.sha256 = h; changed++; console.log(`  ↻ ${entry.file} → ${h.slice(0, 12)}…`); }
     else console.log(`  ✓ ${entry.file} already current`);
@@ -106,5 +106,5 @@ else {
   catalog         re-hash labs/*.lab.js into labs/catalog.json
   check           syntax-check the engine
 
-Everything here is a convenience — the app itself has zero dependencies.`);
+Everything here is a convenience. The app itself has zero dependencies.`);
 }

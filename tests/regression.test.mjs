@@ -1,12 +1,12 @@
 import { readFileSync } from "node:fs";
 const html = readFileSync(new URL("../strexca.html", import.meta.url).pathname, "utf8");
 const script = html.match(/<script>\n([\s\S]*)<\/script>/)[1];
-const shellAt = script.lastIndexOf("/*", script.indexOf("SHELL — lab-agnostic"));
+const shellAt = script.lastIndexOf("/*", script.indexOf("SHELL. Lab-agnostic"));
 globalThis.window = globalThis;
 new Function(script.slice(0, shellAt) + `
 ;globalThis.__T = { LABS, validateLab, md5, RAINBOW, jwtToken, splitCreds, safeHref,
   callsAlert, autoFires, scanVectors, AUTH_LOG, normalizePath, esc };`)();
-// encodePath lives in the DOM shell — run its REAL source headless
+// encodePath lives in the DOM shell. Run its REAL source headless
 const encodePathSrc = script.match(/function encodePath\(p\)\{[\s\S]*?\n\}/)[0];
 const encodePath = new Function(encodePathSrc + "; return encodePath;")();
 const T = globalThis.__T;
@@ -36,7 +36,7 @@ a = sqli.analyze("' UNION SELECT id,email,password FROM users--");
 ok(a.leaked.length === 3 && !a.error, "sqli: correct UNION leaks");
 a = sqli.analyze("' UNION SELECT 1,2,3 FROM users--");
 ok(!a.error && a.unionLiterals?.length === 3 && a.leaked.length === 0, "sqli: 3 constants → runs, leaks nothing (constants note)");
-ok(sqli.render[6](a).includes("constants, not columns"), "sqli: L6 explains the constants result");
+ok(sqli.render[6](a).includes("constants only"), "sqli: L6 explains the constants result");
 a = sqli.analyze("' UNION SELECT email,password FROM users--");
 ok(a.error && /result columns/.test(a.error.msg), "sqli: 2-column UNION errors");
 a = sqli.analyze("' UNION SELECT id,email,password FROM products--");
@@ -165,9 +165,9 @@ ok(T.safeHref("https://x.example/") === "https://x.example/", "safeHref: https k
    lab always has something to draw (jwt -> role "user", misconfig -> path "/").
    Feeding that fallback back INTO the live input is what broke: clearing the
    box re-filled it with text nobody typed, caret at 0, so the next keystrokes
-   prepended — "admin" became "adminuser" and the lab reported a role the
+   prepended: "admin" became "adminuser" and the lab reported a role the
    student never set. Renders may show the fallback anywhere else; the input
-   must show what was typed — auth used to rebuild its box from the parsed
+   must show what was typed. Auth used to rebuild its box from the parsed
    "email : password" halves, which made its own reveal payload untypeable. */
 for (const L of T.LABS){
   if (!L.render || typeof L.render[0] !== "function") continue;

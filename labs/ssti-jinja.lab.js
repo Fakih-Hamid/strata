@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════
-   STREXCA COMMUNITY LAB — Server-Side Template Injection (Jinja2 → RCE).
+   STREXCA COMMUNITY LAB, Server-Side Template Injection (Jinja2 → RCE).
    Written by following docs/AI-LAB-BRIEF.md end to end, as the worked
    proof that the brief produces a valid lab. Sandbox-safe (string helpers
    only, no domMode), free-typed engine (a real arithmetic parser proves
@@ -13,7 +13,7 @@ const SSTI_SECRET = "s3cr3t-prod-key-9f2c4b71a0";
 /* Recursive-descent arithmetic over + - * / and parens on non-negative
    integers. Returns a number, or null if the source is not a pure
    arithmetic expression. This is how the lab knows {{7*7}} was EVALUATED
-   (→ 49) rather than echoed — without ever calling eval(). */
+   (→ 49) rather than echoed, without ever calling eval(). */
 function sstiCalc(src){
   const toks = src.match(/\d+|[+\-*/()]/g);
   if (!toks || toks.join("") !== src.replace(/\s+/g, "")) return null;
@@ -26,7 +26,7 @@ function sstiCalc(src){
   return (bad || i !== toks.length) ? null : v;
 }
 
-/* Faked stdout for the command an RCE gadget runs — simulated, never run. */
+/* Faked stdout for the command an RCE gadget runs. Simulated, never run. */
 function sstiCmdOut(cmd){
   if (!cmd || /^\s*id\b/.test(cmd)) return "uid=33(www-data) gid=33(www-data) groups=33(www-data)";
   if (/whoami/.test(cmd)) return "www-data";
@@ -64,13 +64,13 @@ STREXCA.registerLab({
   id: "ssti-jinja",
   code: "A03",
   cat: "Injection",
-  title: "A display name rendered as a template — {{7*7}} becomes 49",
+  title: "A display name rendered as a template: {{7*7}} becomes 49",
   difficulty: "Practitioner",
   severity: ["CRIT", "9.8"],
 
   goal: "The profile page greets you by name through <code>render_template_string</code>. Turn your name into <b>server-side code</b>: confirm evaluation, read the app secret, then run a shell command.",
 
-  notes:`The server builds the greeting by <em>compiling a string it concatenated your name into</em> — <code>render_template_string("Welcome back, " + name)</code>. Jinja treats <code>{{ … }}</code> as an expression to evaluate, so your bytes stop being a name and become code: <code>{{7*7}}</code> proves it (renders <code>49</code>), <code>{{ config }}</code> reads the app config, and a sandbox-escape gadget reaches <code>os.popen</code> for full RCE. <b>The fix:</b> never compile user input — pass the name as data: <code>render_template("hi.html", name=name)</code>.`,
+  notes:`The server builds the greeting by <em>compiling a string it concatenated your name into</em>: <code>render_template_string("Welcome back, " + name)</code>. Jinja treats <code>{{ … }}</code> as an expression to evaluate, so your bytes stop being a name and become code: <code>{{7*7}}</code> proves it (renders <code>49</code>), <code>{{ config }}</code> reads the app config, and a sandbox-escape gadget reaches <code>os.popen</code> for full RCE. <b>The fix:</b> never compile user input. Pass the name as data: <code>render_template("hi.html", name=name)</code>.`,
 
   layers: [
     { code:"L0", title:"Surface",  meta:"profile page" },
@@ -114,11 +114,11 @@ STREXCA.registerLab({
         panel = `<div class="ownerbad">⚠ Your "name" ran on the server. <code>${esc(a.cmd || "id")}</code> returned:</div>
           <pre class="leakfile">${esc(a.rendered)}</pre>`;
       else if (a.config)
-        panel = `<div class="ownerbad">⚠ The greeting rendered the app's config. <b>SECRET_KEY</b> = <code>${esc(a.rendered)}</code> — session forgery from here.</div>`;
+        panel = `<div class="ownerbad">⚠ The greeting rendered the app's config. <b>SECRET_KEY</b> = <code>${esc(a.rendered)}</code>. Session forgery from here.</div>`;
       else if (a.evaluated)
-        panel = `<div class="ownerbad">⚠ Welcome back, <b>${esc(a.rendered)}</b>. The server did the arithmetic — your name was <em>evaluated</em>, not printed. That is the whole vulnerability.</div>`;
+        panel = `<div class="ownerbad">⚠ Welcome back, <b>${esc(a.rendered)}</b>. The server did the arithmetic. Your name was <em>evaluated</em>, not printed. That is the whole vulnerability.</div>`;
       else if (a.injected)
-        panel = `<div class="s-empty">Welcome back, <b>${esc(a.rendered) || "&nbsp;"}</b>. The expression evaluated to nothing (Jinja Undefined) — try one that returns a value.</div>`;
+        panel = `<div class="s-empty">Welcome back, <b>${esc(a.rendered) || "&nbsp;"}</b>. The expression evaluated to nothing (Jinja Undefined). Try one that returns a value.</div>`;
       else
         panel = `<div class="ownerok">Welcome back, <b>${esc(a.rendered)}</b>. An ordinary name, printed as text.</div>`;
       const body = `<h1 class="s-h">Your profile</h1>
@@ -128,7 +128,7 @@ STREXCA.registerLab({
       return `<div class="applayer">${siteFrame({ path:"/profile", search:false, body })}</div>`;
     },
     1: a => `<pre class="src">${codeLines([
-        { t:`<span class="cm">// the form just posts what you typed — no client-side anything</span>` },
+        { t:`<span class="cm">// the form just posts what you typed, no client-side anything</span>` },
         { t:`<span class="kw">const</span> name = form.name.value;` },
         { t:`fetch(<span class="str">'/profile'</span>, { method:<span class="str">'POST'</span>, body:<span class="str">'name='</span> + encodeURIComponent(name) });` }
       ])}</pre>${note("", "Layer 1 · client", "Nothing here inspects the name. The bug is entirely server-side.")}`,
@@ -137,10 +137,10 @@ STREXCA.registerLab({
         { t:`Content-Type: application/x-www-form-urlencoded` },
         { t:`` },
         { t:`name=${taint(esc(a.typed))}`, hot:a.injected }
-      ])}</pre>${note("", "Layer 2 · request", "Your name on the wire — amber. Whether it is data or code is decided two layers down.")}`,
+      ])}</pre>${note("", "Layer 2 · request", "Your name on the wire. Amber. Whether it is data or code is decided two layers down.")}`,
     3: a => note(a.injected ? "warn" : "", "Layer 3 · edge",
         a.injected
-          ? `No WAF, no allowlist. <code>{{</code> and <code>}}</code> are ordinary characters to the edge — it forwards them untouched. There is nothing here to bypass because there is nothing here.`
+          ? `No WAF, no allowlist. <code>{{</code> and <code>}}</code> are ordinary characters to the edge. It forwards them untouched. There is nothing here to bypass because there is nothing here.`
           : `The request passes straight through to the app.`),
     4: a => `<pre class="src">${codeLines([
         { t:`<span class="nd">@app.route</span>(<span class="str">'/profile'</span>, methods=[<span class="str">'POST'</span>])` },
@@ -148,16 +148,16 @@ STREXCA.registerLab({
         { t:`    name = request.form[<span class="str">'name'</span>]` },
         { t:`    <span class="cm"># builds a NEW template out of the name, then compiles it</span>` },
         { t:`    <span class="kw">return</span> render_template_string(<span class="str">"Welcome back, "</span> + name)`, hot:true }
-      ])}</pre>${note("warn", "Layer 4 · the bug is this line", `<code>render_template_string</code> compiles its argument as a Jinja template. Concatenating <code>name</code> into it means the attacker writes template source. <b>The fix:</b> <code>render_template("hi.html", name=name)</code> — the name becomes a variable, never code.`)}`,
+      ])}</pre>${note("warn", "Layer 4 · the bug is this line", `<code>render_template_string</code> compiles its argument as a Jinja template. Concatenating <code>name</code> into it means the attacker writes template source. <b>The fix:</b> <code>render_template("hi.html", name=name)</code>. The name becomes a variable, never code.`)}`,
     5: a => {
-      if (!a.injected) return note("", "Layer 5 · Jinja compiler", "No <code>{{ }}</code> in the input — the whole string is literal text. This is the safe baseline you are breaking.");
+      if (!a.injected) return note("", "Layer 5 · Jinja compiler", "No <code>{{ }}</code> in the input. The whole string is literal text. This is the safe baseline you are breaking.");
       if (a.rce) return note("warn", "Layer 5 · sandbox escaped",
-        `The expression walks Python's object graph — <code>__globals__</code> reaches the <code>os</code> module, and <code>popen</code> runs a command. Jinja's sandbox never stood between your bytes and the interpreter, because <em>you wrote the template</em>.`);
+        `The expression walks Python's object graph: <code>__globals__</code> reaches the <code>os</code> module, and <code>popen</code> runs a command. Jinja's sandbox never stood between your bytes and the interpreter, because <em>you wrote the template</em>.`);
       if (a.config) return note("warn", "Layer 5 · attribute access",
-        `<code>config</code> is a name in the template's global scope. The compiler resolves it and hands back the live config object — including <code>SECRET_KEY</code>.`);
+        `<code>config</code> is a name in the template's global scope. The compiler resolves it and hands back the live config object. Including <code>SECRET_KEY</code>.`);
       if (a.evaluated) return note("warn", "Layer 5 · expression evaluated",
         `<code>${esc(a.expr)}</code> was compiled and run as a Python expression → <code style="color:var(--taint)">${esc(a.rendered)}</code>. Data would have been printed verbatim; this was executed.`);
-      return note("", "Layer 5 · Undefined", `<code>${esc(a.expr)}</code> evaluated to nothing — a valid expression, but with no value to print.`);
+      return note("", "Layer 5 · Undefined", `<code>${esc(a.expr)}</code> evaluated to nothing. A valid expression, but with no value to print.`);
     },
     6: a => {
       const rows = [
@@ -168,7 +168,7 @@ STREXCA.registerLab({
       const n = a.rce
         ? note("warn", "Layer 6 · full compromise", "From a display name to shell output. The template engine was a code interpreter the whole time; the only question was whether you fed it code.")
         : a.config
-          ? note("warn", "Layer 6 · key disclosed", "With <code>SECRET_KEY</code> an attacker forges any session. This is already critical — and RCE is one gadget further.")
+          ? note("warn", "Layer 6 · key disclosed", "With <code>SECRET_KEY</code> an attacker forges any session. This is already critical, and RCE is one gadget further.")
           : a.evaluated
             ? note("", "Layer 6 · proven", "Arithmetic you did not ask the app to do. Escalate: read <code>config</code>, then reach <code>os</code>.")
             : note("", "Layer 6 · as intended", "The name rendered as text, which is all a name should ever do.");
@@ -204,7 +204,7 @@ STREXCA.registerLab({
       test: a => a.evaluated,
       hints: ["A real name renders as text. What if the value could do arithmetic the app never coded?",
               "Jinja evaluates whatever sits inside double curly braces.",
-              "Send {{7*7}} and read the greeting — 49 means it ran."],
+              "Send {{7*7}} and read the greeting, 49 means it ran."],
       reveal: "{{7*7}}" },
     { id:"secret", label:"Read the server's SECRET_KEY",
       test: a => a.config,
@@ -224,7 +224,7 @@ STREXCA.registerLab({
           blurb:"A profile greeting compiled as a Jinja template. <code>{{7*7}}</code> → <code>49</code> → <code>config</code> → shell." },
 
   defense: {
-    blurb:"The greeting compiles user input as a template. Stop compiling it — or watch the classic non-fixes fail: escaping runs on the result <em>after</em> the code already ran, and throttling changes how fast, not whether.",
+    blurb:"The greeting compiles user input as a template. Stop compiling it, or watch the classic non-fixes fail: escaping runs on the result <em>after</em> the code already ran, and throttling changes how fast, not whether.",
     vectors: [
       { q:"{{ cycler.__init__.__globals__.os.popen('id').read() }}", label:"RCE · cycler gadget" },
       { q:"{{ self.__init__.__globals__.__builtins__.__import__('os').popen('whoami').read() }}", label:"RCE · builtins gadget" }
@@ -234,20 +234,20 @@ STREXCA.registerLab({
         code:'return render_template("hi.html", name=name)',
         apply(q){ const s = String(q);
           return /\{\{|\{%/.test(s)
-            ? { blocked:true, at:4, why:"The name is a context variable now — the template is a fixed file. Your {{…}} renders as the literal text {{…}}; nothing is ever compiled from user input. This is the fix; everything else is scenery." }
-            : { blocked:false, at:null, why:"An ordinary name — bound to a variable and printed, exactly as before." }; } },
+            ? { blocked:true, at:4, why:"The name is a context variable now. The template is a fixed file. Your {{…}} renders as the literal text {{…}}; nothing is ever compiled from user input. This is the fix; everything else is scenery." }
+            : { blocked:false, at:null, why:"An ordinary name. Bound to a variable and printed, exactly as before." }; } },
       { id:"autoescape", label:"Turn on autoescaping",
         code:"env.autoescape = True",
         apply(q){ const a = sstiAnalyze(q);
           return a.injected
-            ? { blocked:false, at:5, why:"Autoescape HTML-encodes the template's OUTPUT — after the expression already executed. The command ran, config leaked, the arithmetic evaluated; escaping only encodes the result's angle brackets. Wrong layer entirely." }
-            : { blocked:false, at:null, why:"A plain name — escaped output looks identical to the input." }; } },
+            ? { blocked:false, at:5, why:"Autoescape HTML-encodes the template's OUTPUT. After the expression already executed. The command ran, config leaked, the arithmetic evaluated; escaping only encodes the result's angle brackets. Wrong layer entirely." }
+            : { blocked:false, at:null, why:"A plain name. Escaped output looks identical to the input." }; } },
       { id:"ratelimit", label:"Rate-limit the profile endpoint",
         code:"@limiter.limit('5/minute')",
         apply(q){ const a = sstiAnalyze(q);
           return a.injected
             ? { blocked:false, at:2, why:"SSTI needs one request. Throttling caps how many names you can save per minute; the one that runs code still runs it." }
-            : { blocked:false, at:null, why:"Normal traffic, well under the limit — served." }; } }
+            : { blocked:false, at:null, why:"Normal traffic, well under the limit. Served." }; } }
     ]
   }
 });

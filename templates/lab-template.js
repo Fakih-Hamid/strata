@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════
-   STREXCA LAB TEMPLATE — copy me, fill me in, drop me on the catalog.
+   STREXCA LAB TEMPLATE. Copy me, fill me in, drop me on the catalog.
    The full contract is documented in docs/AUTHORING.md. Everything the
    validator checks is marked REQUIRED below. Delete unused fields.
    ════════════════════════════════════════════════════════════════════ */
@@ -12,7 +12,7 @@ STREXCA.registerLab({
   cat: "Broken Access Control",       // catalog group (reuse an existing one when it fits)
   title: "One sentence: what is broken, and where",
   difficulty: "Apprentice",           // REQUIRED enum: Beginner | Apprentice | Practitioner
-  goal: "Impacting HTML — what the student must achieve.",
+  goal: "Impacting HTML. What the student must achieve.",
 
   /* ── structure ── REQUIRED ── */
   layers: [                           // 7 entries is the house style (4–9 allowed)
@@ -37,7 +37,7 @@ STREXCA.registerLab({
   consoleLabel: "Things to try",
 
   /* ── the engine ── REQUIRED ────────────────────────────────────────
-     analyze must be PURE and must genuinely parse the input — a lookup
+     analyze must be PURE and must genuinely parse the input. A lookup
      table that only accepts the preset strings is not a lab. */
   analyze(q){
     const a = { q: String(q) };
@@ -52,7 +52,7 @@ STREXCA.registerLab({
             a.solved ? "boundary" : "present", a.solved ? "promoted" : "present"][i];
   },
 
-  /* one renderer per layer — REQUIRED for every layer index */
+  /* one renderer per layer, REQUIRED for every layer index */
   render: {
     0: a => `<div class="applayer">${siteFrame({ path:"/", search:false,
         body:`<h1 class="s-h">The app</h1>${field("Input", a.q, "Go", "…")}` })}</div>`,
@@ -62,7 +62,7 @@ STREXCA.registerLab({
     2: a => `<pre class="src">${codeLines([
         { t:`<span class="kw">GET</span> /?x=${taint(esc(a.q))} <span class="kw">HTTP/1.1</span>`, hot:true }
       ])}</pre>`,
-    3: a => note("", "Layer 3 · label", "What the edge sees — or doesn't."),
+    3: a => note("", "Layer 3 · label", "What the edge sees, or doesn't."),
     4: a => `<pre class="src">${codeLines([
         { t:`<span class="cm"># the vulnerable line, with the fix named next to it</span>` }
       ])}</pre>`,
@@ -70,7 +70,7 @@ STREXCA.registerLab({
     6: a => note("", "Layer 6 · label", "The outcome, and the one-line fix.")
   },
 
-  /* REQUIRED — one entry per layer, states from the vocabulary */
+  /* REQUIRED. One entry per layer, states from the vocabulary */
   trace(a){
     const S = i => this.layerState(i, a);
     return [
@@ -84,7 +84,7 @@ STREXCA.registerLab({
     ];
   },
 
-  /* REQUIRED — rows of [key, value, class] where class ∈ "", "bad", "hot", "good" */
+  /* REQUIRED. Rows of [key, value, class] where class ∈ "", "bad", "hot", "good" */
   verdict(a){
     return [
       ["Status", a.solved ? "exploited" : "normal", a.solved ? "bad" : ""],
@@ -95,7 +95,7 @@ STREXCA.registerLab({
   /* REQUIRED unless tour:true */
   solved: a => !!a.solved,
 
-  /* ── challenge — strongly recommended ──
+  /* ── challenge. Strongly recommended ──
      Steps mirror the real attack: recon → first effect → impact.
      hints[] and reveal are REQUIRED per step; ids must be unique. */
   challenge: { steps: [
@@ -107,12 +107,12 @@ STREXCA.registerLab({
   ]},
 
   /* ── optional behavior hooks ──
-     onFire(a)  — called when a run FIRES (Enter/preset/intercept), never
+     onFire(a) . Called when a run FIRES (Enter/preset/intercept), never
                   per keystroke; use for attempt logs. analyze() stays pure.
-     domMode    — "parser" | "innerHTML": how <script> nodes are badged in
+     domMode   : "parser" | "innerHTML": how <script> nodes are badged in
                   buildDomTree. Set "innerHTML" for DOM-sink labs. */
 
-  /* ── intercept — optional ──
+  /* ── intercept. Optional ──
      type: query | path | json | form | login | fragment | offline
      (or a custom type with your own build(q) and parse(raw)) */
   wire: { type:"query", path:"/", param:"q" },
@@ -123,7 +123,7 @@ STREXCA.registerLab({
   notes:`The bug: <b>what happens and where</b>. <b>The fix:</b> <code>one line</code>.`,
 
   /* ── catalog card ── optional (built-in labs keep theirs in the file)
-     sig: one mark per layer — a=your input active · x=weak spot ·
+     sig: one mark per layer. A=your input active · x=weak spot ·
           d=absent · s=safe */
   card: { sig:["a","a","a","a","x","x","a"],
           blurb:"Two sentences for the catalog card. <code>code</code> allowed." }

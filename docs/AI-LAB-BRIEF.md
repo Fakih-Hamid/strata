@@ -8,12 +8,12 @@ voice, and how to check the result before handing it over.
 A lab is one `.js` file. There is no build step, no dependency, no server.
 That is why the lab catalog is open-ended: *"teach me XSS"*, *"turn this
 HackerOne report into a lab"*, *"the last one was too easy"*, *"we just got
-this finding — make me an attack **and** defense lab"* all end at the same
+this finding. Make me an attack **and** defense lab"* all end at the same
 place, a single file that drops onto the page and runs.
 
 ### How to use it
 
-**With a coding agent in this repo** — the best path, because the agent can
+**With a coding agent in this repo**. The best path, because the agent can
 run the validator:
 
 ```
@@ -21,7 +21,7 @@ claude "Read docs/AI-LAB-BRIEF.md, then build me a lab that teaches
         second-order SQL injection. Validate it before you hand it over."
 ```
 
-**With a chat assistant and no repo** — paste this file, plus
+**With a chat assistant and no repo**. Paste this file, plus
 `templates/lab-template.js` and one golden lab from `labs/`, then ask. You
 lose the automatic validation loop, so run `node scripts/strexca.mjs validate`
 yourself, or just drop the file on `strexca.html` and read the error box.
@@ -39,10 +39,10 @@ in depth, all rendering the same student input at once.
 
 | plane | what lives there |
 |---|---|
-| L0 Surface | the app as the victim sees it — a simulated browser window with a live input |
+| L0 Surface | the app as the victim sees it. A simulated browser window with a live input |
 | L1 Client | browser code, the DOM, the URL bar |
 | L2 Request | the HTTP request, as Burp would show it |
-| L3 Edge | proxy / WAF / CDN — whatever sits between client and origin |
+| L3 Edge | proxy / WAF / CDN. Whatever sits between client and origin |
 | L4 Server | the app's code (Flask-ish Python, by house convention) |
 | L5 **the weak spot** | the query / the authz check / the crypto / the missing line |
 | L6 Data | the database, the DOM tree, the outcome |
@@ -71,11 +71,11 @@ using whichever of these four shapes matches the request.
 
 ### 1.1 The four request shapes
 
-**A. "Teach me ⟨bug class⟩."** — *"make me a lab to learn XSS"*
+**A. "Teach me ⟨bug class⟩."**, *"make me a lab to learn XSS"*
 
 The request is a syllabus, not a spec; you choose the scenario. Pick the
 *smallest realistic app* where the bug is inevitable, not a toy. Decide which
-**one** thing this lab teaches — "reflected XSS" is a topic, "your bytes leave
+**one** thing this lab teaches: "reflected XSS" is a topic, "your bytes leave
 the server already inside an attribute, so quotes are the whole game" is a
 lab. Check `strexca.html` for what already exists (17 built-ins) and do not
 rebuild one; if the class is covered, either pick a different *context* for
@@ -83,7 +83,7 @@ the same class (a different sink, a different encoder in the way) or say so
 and propose the variant.
 
 > Ask one clarifying question at most, and only if the answer changes the
-> instrument — e.g. "server-reflected or DOM sink?" Otherwise choose, build,
+> instrument. E.g. "server-reflected or DOM sink?" Otherwise choose, build,
 > and say what you chose and why.
 
 **B. "Build a lab from this ⟨report / writeup / CVE / URL⟩."**
@@ -91,13 +91,13 @@ and propose the variant.
 The report is the source of truth for the *anatomy*; you supply the app.
 Extract, in order:
 
-1. **Where the input enters** — parameter, header, path, fragment, body field.
-2. **What it crosses** — is there a WAF, an encoder, a normaliser, a proxy?
+1. **Where the input enters**. Parameter, header, path, fragment, body field.
+2. **What it crosses**. Is there a WAF, an encoder, a normaliser, a proxy?
    Each one is a layer with a job.
-3. **Where it is trusted** — the exact line that treats data as something
+3. **Where it is trusted**. The exact line that treats data as something
    else. This is L5.
-4. **What the impact was** — this is L6, and it is what `solved()` tests.
-5. **The reproduction steps** — these become your `challenge.steps`, in order.
+4. **What the impact was**. This is L6, and it is what `solved()` tests.
+5. **The reproduction steps**. These become your `challenge.steps`, in order.
 
 Reproduce the *mechanism*, never the target. Rename the affected company to
 the house fiction (`aperture.lab`, `shop.strexca.lab`), drop real hostnames,
@@ -105,7 +105,7 @@ tokens and PII, and keep anything that is genuinely technical: the encoding
 trick, the parser disagreement, the ordering bug. If the report is thin on a
 layer, say what you inferred rather than inventing detail that reads as fact.
 
-**C. "I finished lab X — make me a harder one."**
+**C. "I finished lab X. Make me a harder one."**
 
 Keep the bug class and the instrument; raise exactly one axis, and name which
 one you raised:
@@ -113,7 +113,7 @@ one you raised:
 - **A defense to bypass.** Add L3 with a real filter and make your engine
   actually run it (see `wafScan`). The lesson becomes the grammar the
   blocklist cannot enumerate.
-- **A constraint.** No angle brackets. No quotes. Length-capped. Blind — the
+- **A constraint.** No angle brackets. No quotes. Length-capped. Blind. The
   response body never changes and the student reads a side channel.
 - **A nastier context.** The reflection lands inside an attribute, a
   `<script>` string, a URL, a template.
@@ -121,15 +121,15 @@ one you raised:
 - **Chained.** Two small flaws, neither exploitable alone.
 
 Raise `difficulty` to `Practitioner`, add a step to `challenge.steps`, and
-make the hint ladder *longer*, not more generous — the first rung should now
+make the hint ladder *longer*, not more generous. The first rung should now
 point at a layer, not at a technique.
 
-**D. "We received a report: ⟨finding⟩ — make an attack/defense lab."**
+**D. "We received a report: ⟨finding⟩. Make an attack/defense lab."**
 
 Build the attack lab exactly as in B, then add the `defense` block (§8). This
 is the shape to use whenever a team wants the *fix* understood and not just
 the bug. Your patch options must include the tempting wrong answers the team
-actually proposed — a lab where every option works teaches nothing.
+actually proposed. A lab where every option works teaches nothing.
 
 ### 1.2 The spec worksheet
 
@@ -166,7 +166,7 @@ No imports, no exports, no module wrapper, no build step. Naming:
 - `id` is a lowercase slug, 2–32 chars, `[a-z0-9][a-z0-9-]*`, and must not
   collide with a built-in (`sqli`, `xss-reflected`, `xss-dom`, `xss-waf`,
   `idor`, `crypto`, `design`, `misconfig`, `components`, `auth`, `jwt`,
-  `logging`, `ssrf`, `cmdi`, `lfi`, `csrf`, `foundations`) — the page rejects
+  `logging`, `ssrf`, `cmdi`, `lfi`, `csrf`, `foundations`). The page rejects
   reserved ids with a clear error.
 
 That file is the whole deliverable for a lab someone loads by hand.
@@ -185,10 +185,10 @@ file or CI fails on a stale hash.
 
 - **Never edit `strexca.html`.** A lab is data; if you find yourself wanting to
   add a helper to the engine, you are solving the wrong problem. (The one
-  exception is a genuine engine bug — raise it separately, do not smuggle it
+  exception is a genuine engine bug. Raise it separately, do not smuggle it
   into a lab.)
 - Do not add dependencies, a `package.json`, a bundler, or a test framework.
-- Do not add your lab to `README.md`'s built-in table — that table is the 17
+- Do not add your lab to `README.md`'s built-in table, that table is the 17
   labs inside `strexca.html`.
 - Do not write a separate test file. `tests/labs.test.mjs` discovers every
   `labs/*.lab.js` automatically and runs the real validator against it.
@@ -213,10 +213,10 @@ STREXCA.registerLab({
   /* ── identity ─────────────────────────────────── REQUIRED ── */
   id: "my-lab",                 // lowercase slug, 2–32 chars, unique
   code: "A03",                  // badge: an OWASP id, or "LAB 07"
-  cat: "Injection",             // catalog group — reuse an existing one (§3.1)
+  cat: "Injection",             // catalog group. Reuse an existing one (§3.1)
   title: "One sentence: what is broken, and where",
   difficulty: "Apprentice",     // "Beginner" | "Apprentice" | "Practitioner"
-  goal: "HTML — what the student must achieve",
+  goal: "HTML. What the student must achieve",
 
   severity: ["CRIT", "9.8"],    // optional; the bug class's typical real-world
                                 // CVSS 3.1 base, as strings. "CRIT"|"HIGH"|"MED"|"LOW"
@@ -267,7 +267,7 @@ STREXCA.registerLab({
   /* ── hooks ────────────────────────────────────── optional ── */
   // onFire(a): called when a run FIRES (Enter / preset / intercept), never on
   //   keystrokes. For per-fire side effects like attempt logs. analyze() stays pure.
-  // domMode: "parser" | "innerHTML" — how buildDomTree badges <script> nodes.
+  // domMode: "parser" | "innerHTML". How buildDomTree badges <script> nodes.
 
   /* ── explanation ───────────────────── optional but expected ── */
   notes:`The bug in plain words, 2–5 sentences. <b>The fix:</b> <code>one line</code>.`,
@@ -285,7 +285,7 @@ STREXCA.registerLab({
 
 ### 3.1 Categories and badges
 
-Reuse an existing `cat` whenever the bug fits one — it groups the catalog:
+Reuse an existing `cat` whenever the bug fits one. It groups the catalog:
 
 `Foundations` · `Broken Access Control` · `Cryptographic Failures` ·
 `Injection` · `Insecure Design` · `Security Misconfiguration` ·
@@ -308,7 +308,7 @@ say, and link them.
 
 ---
 
-## 4. The engine — `analyze(q)`
+## 4. The engine: `analyze(q)`
 
 This is the lab. Everything else renders what it returns.
 
@@ -321,8 +321,8 @@ built-ins set the bar: a real SQL lexer with quote-state and comment offsets, a
 vector scanner that knows which handlers auto-fire, an IP canonicaliser that
 collapses `2852039166` and `0xA9FEA9FE` to `169.254.169.254`, RFC-1321 MD5
 against a wordlist, Python-faithful `os.path.join` semantics. If a student
-types a *neighbouring* payload — different casing, an extra space, a different
-encoding, a synonym tag — your engine should still be right.
+types a *neighbouring* payload. Different casing, an extra space, a different
+encoding, a synonym tag. Your engine should still be right.
 
 **3. Simulate, never execute.** Prove the vector *would* fire; do not run it.
 `alert()` on the surface is a drawing (`alertSim`), shown only once the engine
@@ -330,7 +330,7 @@ proved execution. Never `eval`, never `fetch`, never inject live HTML.
 
 **4. The live box echoes what the student typed.** If your L0 renders an input
 with `data-live` (`field()` does), its `value` must be the student's own bytes
-— never a trimmed, defaulted or reformatted version. The surface repaints on
+. Never a trimmed, defaulted or reformatted version. The surface repaints on
 every keystroke, so a value that differs from what they typed is rewritten
 under the caret: trimming eats the space they just typed (`a b c` can only be
 entered as `abc`), and a default re-fills a box they just cleared so the next
@@ -352,14 +352,14 @@ render: {
 default all you like *below* the input; just never feed it back into the box.
 
 **5. Never crash.** The validator smoke-runs `analyze` on `defaultQ`, every
-preset, and a hostile battery — `""`, `<`, `'`, `"`, `//`, and a 64-char
-string — then runs every `layerState`, every `render`, `trace`, `verdict`,
+preset, and a hostile battery: `""`, `<`, `'`, `"`, `//`, and a 64-char
+string, then runs every `layerState`, every `render`, `trace`, `verdict`,
 `solved` and every `step.test` against each result. Guard your indexing and
 your regex groups.
 
 ---
 
-## 5. `layerState(i, a)` — the taint signature
+## 5. `layerState(i, a)`: the taint signature
 
 One word per layer. The shell colours planes, callouts and trace steps from it.
 
@@ -376,12 +376,12 @@ One word per layer. The shell colours planes, callouts and trace steps from it.
 **The signature is the lesson.** Choose it so the cross-section view
 (`⌥space`) tells the story with no words at all:
 
-- Reflected XSS — amber all the way down, promoted at the parser.
-- DOM XSS — `present, sink, absent, absent, absent, absent, promoted`: the
+- Reflected XSS. Amber all the way down, promoted at the parser.
+- DOM XSS: `present, sink, absent, absent, absent, absent, promoted`: the
   network planes go dark because the fragment never leaves the browser.
-- WAF bypass — `blocked` at L3 until the payload slips the grammar, then amber
+- WAF bypass: `blocked` at L3 until the payload slips the grammar, then amber
   continues past it.
-- CSRF — the student's amber never crosses the boundary at all; the victim's
+- CSRF. The student's amber never crosses the boundary at all; the victim's
   cookie rides along by itself.
 
 If every layer of your lab is `present`, you have not thought about the
@@ -410,11 +410,11 @@ field(label, value, btn, ph) // ONE live input + submit button (see §4 rule 4)
 siteFrame({ path, q, editFrag, search, body })   // the simulated browser window
 productCard(p)               // a storefront card for the demo shop
 
-safeRender(frag)             // show how a payload WOULD render — allowlist only
+safeRender(frag)             // show how a payload WOULD render. Allowlist only
 buildDomTree(html, hostSel)  // parse into a DETACHED document and draw the tree
 intendedVsParsed(pre, payload, suf)   // the "what you meant vs what parsed" split
 vectorList(vectors, hasMarkup)        // list scanned vectors
-alertSim(host, payload)      // the simulated alert dialog — a drawing, not a call
+alertSim(host, payload)      // the simulated alert dialog. A drawing, not a call
 
 scanVectors(html, mode)      // which vectors fire, and how ("parser"|"innerHTML")
 wafScan(payload)             // the built-in blocklist edge
@@ -436,12 +436,12 @@ step completes whichever way the input arrived. Write `test` against the
 
 **Hints escalate over three rungs:** point at a layer → describe the technique
 → reveal the payload. One sentence each, in the lab's voice. A solve earned
-from the reveal is labelled "Solved · hints" — that is deliberate, so make the
+from the reveal is labelled "Solved · hints", that is deliberate, so make the
 earlier rungs genuinely useful.
 
 **Presets are guided examples, not answers.** Mark the preset that completes
 the final objective `spoiler: true`; it stays hidden until the lab is solved.
-Failure-state presets ("Blocked · script") are teaching moments — keep those
+Failure-state presets ("Blocked · script") are teaching moments. Keep those
 visible. At least one preset must stay visible; the validator enforces it.
 Convention: `defaultQ` equals the first non-spoiler preset.
 
@@ -457,7 +457,7 @@ anything that still burns through reads "✗ bypassed".
 
 ```js
 defense: {
-  blurb: "HTML for the defender card — why patching here matters.",
+  blurb: "HTML for the defender card. Why patching here matters.",
   vectors: [                       // ≥2, and each MUST breach the unpatched lab
     { q:"' UNION SELECT id,email,password,NULL,NULL FROM users-- ", label:"UNION exfil" },
     { q:"' OR 1=1-- ",  label:"tautology" }
@@ -466,19 +466,19 @@ defense: {
     { id:"parameterize", label:"Parameterized query",
       code:'db.execute("… WHERE name LIKE ?", (f"%{q}%",))',
       apply(q){ return /['"]/.test(String(q))
-        ? { blocked:true, at:4, why:"The value is bound, not concatenated — the parser never sees your quote as syntax." }
-        : { blocked:false, at:null, why:"An ordinary search — bound and served exactly as before." }; } },
+        ? { blocked:true, at:4, why:"The value is bound, not concatenated. The parser never sees your quote as syntax." }
+        : { blocked:false, at:null, why:"An ordinary search. Bound and served exactly as before." }; } },
 
     { id:"hide-errors", label:"Hide SQL errors from users",
       code:"except DBError: return generic_500()",
       apply(q){ return /'/.test(String(q))
         ? { blocked:false, at:5, why:"Quieter, not safer. The UNION still executes and its rows still render." }
-        : { blocked:false, at:null, why:"An ordinary search — served, with a quieter error page." }; } }
+        : { blocked:false, at:null, why:"An ordinary search. Served, with a quieter error page." }; } }
   ]
 }
 ```
 
-Rules the validator enforces — they *are* the pedagogy:
+Rules the validator enforces. They *are* the pedagogy:
 
 - **Vectors are real attacks.** Each must make `solved(analyze(v.q))` true
   against the unpatched lab. A vector that does not currently work is a lie.
@@ -491,8 +491,8 @@ Rules the validator enforces — they *are* the pedagogy:
   `apply("lens")` under a parameterized query must return `blocked:false` with
   a *why* that says the search was served normally. A patch that "blocks"
   everything is not a patch, and the student will see it.
-- **Re-run your own engine inside `apply`** — escape, strip, resolve,
-  classify — rather than returning hardcoded booleans. That is what keeps the
+- **Re-run your own engine inside `apply`**. Escape, strip, resolve,
+  classify. Rather than returning hardcoded booleans. That is what keeps the
   bypass verdict truthful when the student invents a payload you never listed.
 - Optionally give an option `respond(analysis, q) → HTML` to render a
   lab-specific patched response instead of the generic panel.
@@ -510,7 +510,7 @@ Worked reference: `labs/xss-waf-plus.lab.js`.
 With a `wire`, the student can toggle **Intercept**, pause the lab's virtual
 request and edit the raw HTTP bytes Burp-style before sending. The shell
 builds the request, URL-encodes the payload, and re-derives every layer from
-the edited bytes — your `analyze()` receives the decoded parameter exactly as
+the edited bytes. Your `analyze()` receives the decoded parameter exactly as
 an origin would. STREXCA makes no network calls; the request is virtual.
 
 | `type` | use for | needs |
@@ -520,8 +520,8 @@ an origin would. STREXCA makes no network calls; the request is virtual.
 | `json` | a JSON body field | `path`, `param` |
 | `form` | a form-encoded field | `path`, `param` |
 | `login` | credential pairs | `path` |
-| `fragment` | DOM labs — the pill explains there is nothing to intercept, which *is* the lesson | — |
-| `offline` | no live request at all (cracking, log replay) | — |
+| `fragment` | DOM labs, the pill explains there is nothing to intercept, which *is* the lesson |, |
+| `offline` | no live request at all (cracking, log replay) |, |
 
 Anything else is allowed if you also supply `build(q) → raw` and
 `parse(raw) → {q} | {error}` (see `LAB_JWT`), at the cost of intercept in the
@@ -548,7 +548,7 @@ person, lowercase prose under short uppercase labels. Match it.
   network planes going dark, do not write a paragraph explaining that the
   network planes are dark. Say the thing the picture cannot: *why*.
 - **Be honest about limits.** When a fix is real but has a footnote, write the
-  footnote: *"(DNS rebinding is this fix's real-world caveat — pin the IP you
+  footnote: *"(DNS rebinding is this fix's real-world caveat. Pin the IP you
   checked.)"* The built-ins do this everywhere, and it is why they are
   trusted.
 - **Difficulty calibration.** *Beginner* = a tour. *Apprentice* = the classic
@@ -578,7 +578,7 @@ python3 -m http.server 8641     # then open http://127.0.0.1:8641/strexca.html
 
 Drag the file onto the catalog (or *Your labs → Load a lab file*), and check:
 
-1. **Every objective completes — and only when it should.** Type each step's
+1. **Every objective completes, and only when it should.** Type each step's
    payload by hand; watch the rail tick over.
 2. **Free-typed neighbours work.** Change the case, add a space, re-encode it,
    swap the tag. Does the engine still tell the truth?
@@ -588,7 +588,7 @@ Drag the file onto the catalog (or *Your labs → Load a lab file*), and check:
    the prose out of frame.
 5. **Intercept works**, or is deliberately `fragment`/`offline`.
 6. **The defender battery is honest**, if you shipped one: deploy the real fix
-   and search for something benign — it must be served normally.
+   and search for something benign. It must be served normally.
 
 Iterating is cheap: dropping a file whose `id` matches a lab you already
 loaded **replaces** it in place.
@@ -602,13 +602,13 @@ looking for each one.
 
 - **A lookup table wearing a parser's clothes.** `analyze` recognises the
   three presets and returns `solved:false` for everything else.
-- **Seven layers of prose with no engine** — beautiful renders, an `analyze`
+- **Seven layers of prose with no engine**. Beautiful renders, an `analyze`
   that returns `{ q }`.
 - **Missing `esc()`** on a dynamic byte. Every one, every time.
 - **Executing instead of simulating.** If your lab can pop a real alert, it
   is broken, not realistic.
 - **The answer as a visible preset.** Mark it `spoiler: true`.
-- **`test` matching the payload string** instead of the analysis — the student
+- **`test` matching the payload string** instead of the analysis. The student
   who finds a *different* working payload is told they failed.
 - **States outside the vocabulary**, or a signature that is `present` × 7.
 - **The fix never named**, or named vaguely ("use proper validation").

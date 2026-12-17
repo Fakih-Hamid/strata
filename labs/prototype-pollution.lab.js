@@ -1,13 +1,13 @@
 /* ════════════════════════════════════════════════════════════════════
-   STREXCA COMMUNITY LAB — Prototype pollution through a deep merge (CWE-1321).
+   STREXCA COMMUNITY LAB, Prototype pollution through a deep merge (CWE-1321).
    A preferences endpoint deep-merges your JSON body into a fresh object.
-   A key named __proto__ is not a slot on that object — it is the object
+   A key named __proto__ is not a slot on that object. It is the object
    every plain object inherits from. Write through it, and a property you
    never had appears on every object in the process, including the one
    the admin check reads.
    Engine: a symbolic model of the classic recursive merge, driven by real
    JSON.parse (which keeps "__proto__" as an own key). Nothing is merged
-   into the page's own prototype — the effect is simulated.
+   into the page's own prototype. The effect is simulated.
    Ships with a defender edition.
    ════════════════════════════════════════════════════════════════════ */
 
@@ -61,7 +61,7 @@ function ppMerge(raw, opt){
   return out;
 }
 
-/* The app's gate is `if (user.isAdmin)` — JavaScript truthiness, so the
+/* The app's gate is `if (user.isAdmin)`, JavaScript truthiness, so the
    string "false" passes it. role must equal "admin" exactly. */
 function ppAdmin(r){
   return r.polluted.some(p =>
@@ -84,9 +84,9 @@ function ppKeys(list){
 function ppApply(q, opt, at, holdWhy, failWhy){
   const base = ppMerge(String(q).trim());
   if (!base.isObj)
-    return { blocked:false, at:null, why:"Not a JSON object — rejected with 400 before any merge, same as before the patch." };
+    return { blocked:false, at:null, why:"Not a JSON object. Rejected with 400 before any merge, same as before the patch." };
   if (!base.polluted.length)
-    return { blocked:false, at:null, why:"An ordinary preference — merged and saved exactly as before." };
+    return { blocked:false, at:null, why:"An ordinary preference. Merged and saved exactly as before." };
   const pat = ppMerge(String(q).trim(), opt);
   if (!pat.polluted.length) return { blocked:true, at, why:holdWhy };
   return { blocked:false, at:5,
@@ -101,9 +101,9 @@ STREXCA.registerLab({
   difficulty: "Practitioner",
   severity: ["HIGH", "8.1"],
 
-  goal: "The settings page deep-merges your JSON into a fresh object. Make the app treat <b>every</b> visitor as an admin — without ever sending an <code>isAdmin</code> for your own account.",
+  goal: "The settings page deep-merges your JSON into a fresh object. Make the app treat <b>every</b> visitor as an admin, without ever sending an <code>isAdmin</code> for your own account.",
 
-  notes:`<code>merge(prefs, req.body)</code> walks every key you send. For a plain object, <code>target["__proto__"]</code> is not an empty slot — it is <code>Object.prototype</code>, the object every <code>{}</code> in the process inherits from. So <code>{"__proto__":{"isAdmin":true}}</code> writes <code>isAdmin</code> onto all of them, and a later <code>if (user.isAdmin)</code> on an unrelated object finds it by inheritance. <code>JSON.parse</code> keeps <code>"__proto__"</code> as an ordinary own key, which is why a JSON body is enough to carry it. Blocking the string <code>__proto__</code> is not the fix: <code>constructor.prototype</code> reaches the same object. <b>The fix:</b> skip <code>__proto__</code>, <code>constructor</code> and <code>prototype</code> at every depth of the merge — or merge into <code>Object.create(null)</code> / a <code>Map</code>, and <code>Object.freeze(Object.prototype)</code> at startup as a backstop.`,
+  notes:`<code>merge(prefs, req.body)</code> walks every key you send. For a plain object, <code>target["__proto__"]</code> is not an empty slot. It is <code>Object.prototype</code>, the object every <code>{}</code> in the process inherits from. So <code>{"__proto__":{"isAdmin":true}}</code> writes <code>isAdmin</code> onto all of them, and a later <code>if (user.isAdmin)</code> on an unrelated object finds it by inheritance. <code>JSON.parse</code> keeps <code>"__proto__"</code> as an ordinary own key, which is why a JSON body is enough to carry it. Blocking the string <code>__proto__</code> is not the fix: <code>constructor.prototype</code> reaches the same object. <b>The fix:</b> skip <code>__proto__</code>, <code>constructor</code> and <code>prototype</code> at every depth of the merge, or merge into <code>Object.create(null)</code> / a <code>Map</code>, and <code>Object.freeze(Object.prototype)</code> at startup as a backstop.`,
 
   layers: [
     { code:"L0", title:"Surface",   meta:"the settings page" },
@@ -123,7 +123,7 @@ STREXCA.registerLab({
     parse: raw => {
       const lines = String(raw).replace(/\r/g, "").split("\n");
       const blank = lines.findIndex(l => l.trim() === "");
-      if (blank < 0) return { error:"No blank line — the JSON body goes after the headers." };
+      if (blank < 0) return { error:"No blank line. The JSON body goes after the headers." };
       return { q: lines.slice(blank + 1).join("\n").replace(/\n+$/, "") };
     }
   },
@@ -166,15 +166,15 @@ STREXCA.registerLab({
     0: a => {
       let panel;
       if (!a.isObj)
-        panel = `<div class="loginerr">400 Bad Request — ${esc(a.error || "")}</div>`;
+        panel = `<div class="loginerr">400 Bad Request: ${esc(a.error || "")}</div>`;
       else if (a.admin)
-        panel = `<div class="ownerbad">⚠ Saved. The navigation now shows an <b>Admin</b> panel — for you, and for every visitor served by this process. Nobody granted it.</div>`;
+        panel = `<div class="ownerbad">⚠ Saved. The navigation now shows an <b>Admin</b> panel, for you, and for every visitor served by this process. Nobody granted it.</div>`;
       else if (a.reached)
-        panel = `<div class="ownerbad">⚠ Saved — and every object in the server now has ${ppKeys(a.polluted)}. Nothing on the page reads ${a.polluted.length === 1 ? "it" : "them"} yet.</div>`;
+        panel = `<div class="ownerbad">⚠ Saved, and every object in the server now has ${ppKeys(a.polluted)}. Nothing on the page reads ${a.polluted.length === 1 ? "it" : "them"} yet.</div>`;
       else if (a.benign.length)
         panel = `<div class="ownerok">✓ Preferences saved: ${a.benign.map(p => `<b>${esc(p.key)}</b> = ${esc(ppFmt(p.value))}`).join(", ")}.</div>`;
       else
-        panel = `<div class="loginerr">Nothing to save — that object has no preferences in it.</div>`;
+        panel = `<div class="loginerr">Nothing to save, that object has no preferences in it.</div>`;
       const body = `<h1 class="s-h">Preferences</h1>
         <p class="s-sub">signed in as <b>guest</b> · settings are saved as JSON</p>
         ${field("preferences", a.typed, "Save", '{"theme":"dark"}')}
@@ -189,7 +189,7 @@ STREXCA.registerLab({
         { t:`  body: ${taint(clip(a.val, 60))}`, hot:true },
         { t:`});` }
       ])}</pre>${note("", "Layer 1 · the form sends what you typed",
-        "The settings box is the request body. The client has no opinion about which keys an object may have — neither does JSON.")}`,
+        "The settings box is the request body. The client has no opinion about which keys an object may have. Neither does JSON.")}`,
 
     2: a => `<pre class="src">${codeLines([
         { t:`<span class="kw">PUT</span> /api/preferences <span class="kw">HTTP/1.1</span>` },
@@ -199,7 +199,7 @@ STREXCA.registerLab({
         { t:taint(clip(a.val, 80)), hot:true }
       ])}</pre>${note("", "Layer 2 · a legal body",
         a.isObj
-          ? "Well-formed JSON. <code>\"__proto__\"</code> is as valid a key as <code>\"theme\"</code> — the JSON grammar has no reserved words for object keys."
+          ? "Well-formed JSON. <code>\"__proto__\"</code> is as valid a key as <code>\"theme\"</code>. The JSON grammar has no reserved words for object keys."
           : "The body doesn't parse as a JSON object, so the server will reject it before the merge runs.")}`,
 
     3: a => note("", "Layer 3 · nothing to see",
@@ -226,12 +226,12 @@ STREXCA.registerLab({
 
     5: a => explain("Where did each write land?",
         a.reached
-          ? `The merge followed <code>${esc(a.path || "")}</code> out of your object and assigned onto <code>Object.prototype</code>. Your preferences object is untouched — the damage is on the object it inherits from.`
+          ? `The merge followed <code>${esc(a.path || "")}</code> out of your object and assigned onto <code>Object.prototype</code>. Your preferences object is untouched. The damage is on the object it inherits from.`
           : "Every key you sent became an own property of your fresh <code>prefs</code> object. That is the whole intended behavior of the endpoint.")
       + kv([
-          ["Parsed as", a.isObj ? "a JSON object" : esc(a.error || "—"), a.isObj ? "" : "bad"],
+          ["Parsed as", a.isObj ? "a JSON object" : esc(a.error || "-"), a.isObj ? "" : "bad"],
           ["Route out", a.path ? `<span class="mono">${esc(a.path)}</span>` : "none", a.reached ? "bad" : ""],
-          ["Your own keys", a.benign.length ? a.benign.map(p => esc(p.key)).join(", ") : "—", ""],
+          ["Your own keys", a.benign.length ? a.benign.map(p => esc(p.key)).join(", ") : "-", ""],
           ...a.polluted.slice(0, 5).map(p => [
             `Object.prototype.${esc(clip(p.key, 18))}`, taint(ppFmt(p.value)), "hot"]),
           ["Object.prototype", a.reached ? `<b style="color:var(--breach)">modified</b>` : "pristine", a.reached ? "bad" : "good"]
@@ -241,7 +241,7 @@ STREXCA.registerLab({
       const inh = a.polluted.find(p => p.key === "isAdmin");
       const role = a.polluted.find(p => p.key === "role");
       const src = `<pre class="src">${codeLines([
-          { t:`<span class="cm">// middleware.js — runs on every request, for every visitor</span>` },
+          { t:`<span class="cm">// middleware.js. Runs on every request, for every visitor</span>` },
           { t:`<span class="kw">const</span> user = { name: <span class="str">"guest"</span> };   <span class="cm">// no isAdmin of its own</span>` },
           { t:`<span class="kw">if</span> (user.isAdmin || user.role === <span class="str">"admin"</span>) showAdminPanel();`, hot:true }
         ])}</pre>`;
@@ -252,7 +252,7 @@ STREXCA.registerLab({
         ["Admin panel", a.admin ? "<b>shown to everyone</b>" : "hidden", a.admin ? "bad" : "good"]
       ]);
       if (a.admin) return src + rows + note("warn", "Layer 6 · the check read a property nobody set",
-        `<code>user</code> is a different object from your preferences, built on a different request. It has no <code>${esc(a.adminVia ? a.adminVia.key : "isAdmin")}</code> of its own, so the lookup walked up to <code>Object.prototype</code> and found yours.${inh && typeof inh.value === "string" ? " Truthiness did the rest — any non-empty string passes <code>if</code>, including <code>\"false\"</code>." : ""}`);
+        `<code>user</code> is a different object from your preferences, built on a different request. It has no <code>${esc(a.adminVia ? a.adminVia.key : "isAdmin")}</code> of its own, so the lookup walked up to <code>Object.prototype</code> and found yours.${inh && typeof inh.value === "string" ? " Truthiness did the rest. Any non-empty string passes <code>if</code>, including <code>\"false\"</code>." : ""}`);
       if (a.reached) return src + rows + note("", "Layer 6 · polluted, not yet exploited",
         "Every object in the process now inherits your keys. The pollution is real; the impact depends on finding a property some check trusts. Look at the line above.");
       return src + rows + note("", "Layer 6 · the baseline",
@@ -285,17 +285,17 @@ STREXCA.registerLab({
   challenge: { steps: [
     { id:"honest", label:"Save an honest preference",
       test: a => a.isObj && !a.reached && a.benign.length > 0,
-      hints:["The endpoint takes a JSON object of settings — send one."],
+      hints:["The endpoint takes a JSON object of settings. Send one."],
       reveal:'{"theme":"dark"}' },
     { id:"reach", label:"Write to Object.prototype",
       test: a => a.reached,
       hints:["Watch Layer 4: target[key] is read before it is written. Which key reads something that already exists on every object?",
-             "Every plain object has a __proto__ — and JSON.parse keeps it as an ordinary key.",
+             "Every plain object has a __proto__, and JSON.parse keeps it as an ordinary key.",
              "Nest any property under a top-level \"__proto__\" key."],
       reveal:'{"__proto__":{"polluted":"yes"}}' },
     { id:"escalate", label:"Open the admin panel for everyone",
       test: a => a.admin,
-      hints:["Layer 6 shows the check the app trusts — and the object it runs on has no such property of its own.",
+      hints:["Layer 6 shows the check the app trusts, and the object it runs on has no such property of its own.",
              "Pollute the exact property that check reads, with a value that passes it.",
              "Put isAdmin: true on the prototype."],
       reveal:'{"__proto__":{"isAdmin":true}}' }
@@ -303,11 +303,11 @@ STREXCA.registerLab({
 
   card: {
     sig: ["a","a","a","a","a","x","a"],
-    blurb:"A preferences endpoint deep-merges your JSON. One key isn't a slot — it's the object every object inherits from, and the admin check reads it too."
+    blurb:"A preferences endpoint deep-merges your JSON. One key isn't a slot. It's the object every object inherits from, and the admin check reads it too."
   },
 
   defense: {
-    blurb:"The attack never touches the admin check — it changes what every object inherits. Patch the merge so no key can walk out of the object it was sent for, and watch the obvious blocklist fall to <code>constructor.prototype</code>.",
+    blurb:"The attack never touches the admin check. It changes what every object inherits. Patch the merge so no key can walk out of the object it was sent for, and watch the obvious blocklist fall to <code>constructor.prototype</code>.",
     vectors: [
       { q:'{"__proto__":{"isAdmin":true}}',                 label:"top-level __proto__" },
       { q:'{"prefs":{"__proto__":{"isAdmin":true}}}',       label:"nested __proto__" },
@@ -324,26 +324,26 @@ STREXCA.registerLab({
         code:'if (key === "__proto__") continue;   // inside merge()',
         apply(q){ return ppApply(q, { drop:["__proto__"], anyDepth:true }, 4,
           "Every <code>__proto__</code> key was skipped inside the merge, at every depth.",
-          "Closer — but <code>__proto__</code> is one of two doors. <code>target.constructor.prototype</code> is the same object and never spells the blocked word."); } },
+          "Closer, but <code>__proto__</code> is one of two doors. <code>target.constructor.prototype</code> is the same object and never spells the blocked word."); } },
 
       { id:"skip-all", label:"Skip __proto__, constructor and prototype in merge()",
         code:'if (key === "__proto__" || key === "constructor" || key === "prototype") continue;',
         apply(q){ return ppApply(q, { drop:["__proto__","constructor","prototype"], anyDepth:true }, 4,
-          "The merge refuses every key that can reach a prototype, at every depth. Ordinary preferences merge exactly as before. (Merging into <code>Object.create(null)</code> or a <code>Map</code> removes the chain entirely — the stronger form of the same idea.)",
+          "The merge refuses every key that can reach a prototype, at every depth. Ordinary preferences merge exactly as before. (Merging into <code>Object.create(null)</code> or a <code>Map</code> removes the chain entirely. The stronger form of the same idea.)",
           "A key-level denylist must cover all three names at every depth."); } },
 
       { id:"freeze", label:"Object.freeze(Object.prototype) at startup",
         code:"Object.freeze(Object.prototype);   // first line of server.js",
         apply(q){ return ppApply(q, { frozen:true }, 5,
-          "The write reached <code>Object.prototype</code> and bounced: a frozen object ignores new properties (and throws under strict mode). Honest traffic never writes there, so nothing else changes. (Its real-world caveat: an old dependency that patches built-ins will break at boot — which is how you find it.)",
+          "The write reached <code>Object.prototype</code> and bounced: a frozen object ignores new properties (and throws under strict mode). Honest traffic never writes there, so nothing else changes. (Its real-world caveat: an old dependency that patches built-ins will break at boot, which is how you find it.)",
           "Freezing only protects what it freezes."); } },
 
       { id:"validate-types", label:"Validate that theme and fontSize have the right types",
         code:'if (Object.hasOwn(body, "theme") && typeof body.theme !== "string") return res.sendStatus(400);',
         apply(q){
           const base = ppMerge(String(q).trim());
-          if (!base.isObj) return { blocked:false, at:null, why:"Not a JSON object — rejected with 400, same as before the patch." };
-          if (!base.polluted.length) return { blocked:false, at:null, why:"An ordinary preference — validated, merged and saved." };
+          if (!base.isObj) return { blocked:false, at:null, why:"Not a JSON object. Rejected with 400, same as before the patch." };
+          if (!base.polluted.length) return { blocked:false, at:null, why:"An ordinary preference. Validated, merged and saved." };
           return { blocked:false, at:5, why:`Schema checks on the keys you expect say nothing about the keys you don't. The merge still walked ${ppKeys(base.polluted)} onto <code>Object.prototype</code> via <code>${esc(base.path || "?")}</code>.` };
         } }
     ]

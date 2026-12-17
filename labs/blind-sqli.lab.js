@@ -1,7 +1,7 @@
 /* ════════════════════════════════════════════════════════════════════
    STREXCA · Blind (boolean-based) SQL injection
    A harder companion to the built-in `sqli` lab: same class, no readout.
-   The response is one bit — "card found" or "no such card" — and the
+   The response is one bit, "card found" or "no such card", and the
    student reads a password out of it one character at a time.
 
    Authored against docs/AI-LAB-BRIEF.md. The engine is a real tokenizer +
@@ -67,7 +67,7 @@ function bsTokenize(src){
   return T;
 }
 
-/* returns { value, probe } — probe records WHAT the condition asked about,
+/* returns { value, probe }. Probe records WHAT the condition asked about,
    which is how the objectives know recon from measurement from a read */
 function bsEval(src){
   const T = bsTokenize(src);
@@ -98,7 +98,7 @@ function bsEval(src){
     }
   };
 
-  /* SELECT col|COUNT(*) FROM table [WHERE col <op> expr] — scalar result */
+  /* SELECT col|COUNT(*) FROM table [WHERE col <op> expr]. Scalar result */
   function subselect(){
     takeId("SELECT");
     let col = null, counting = false;
@@ -184,7 +184,7 @@ function bsEval(src){
       if (up === "NULL"){ p++; return null; }
       if (up === "TRUE"){ p++; return 1; }
       if (up === "FALSE"){ p++; return 0; }
-      throw bsErr(`unknown identifier "${t.v}" — the cards table is not in scope here`);
+      throw bsErr(`unknown identifier "${t.v}". The cards table is not in scope here`);
     }
     throw bsErr(`unexpected token "${t.v}"`);
   }
@@ -245,7 +245,7 @@ STREXCA.registerLab({
   title: "Blind SQL injection in a gift-card lookup",
   difficulty: "Practitioner",
   severity: ["CRIT", "9.8"],
-  goal: "The page never shows you a row — only whether one existed. Read the admin's password out of that single bit.",
+  goal: "The page never shows you a row, only whether one existed. Read the admin's password out of that single bit.",
 
   layers: [
     { code:"L0", title:"Surface",  meta:"balance checker" },
@@ -300,14 +300,14 @@ STREXCA.registerLab({
     // only lands safely if the injected tail left a literal open for it
     const cond = a.commented ? tail.slice(0, cm) : tail + "'";
     if (!a.commented && !bsOddQuotes(tail)){
-      a.err = "unterminated string literal — the server's closing quote has nothing to close";
+      a.err = "unterminated string literal. The server's closing quote has nothing to close";
       a.found = false; a.read = false; a.measured = false; a.oracle = false;
       return a;
     }
 
     const m = /^\s*(OR|AND)\b/i.exec(cond);
     if (!m){
-      a.err = `syntax error near "${cond.trim().slice(0, 18) || "'"}" — a condition has to continue the WHERE clause`;
+      a.err = `syntax error near "${cond.trim().slice(0, 18) || "'"}". A condition has to continue the WHERE clause`;
       a.found = false; a.read = false; a.measured = false; a.oracle = false;
       return a;
     }
@@ -346,7 +346,7 @@ STREXCA.registerLab({
       if (a.err)
         panel = `<div class="loginerr">Something went wrong looking that up. Please try again.</div>`;
       else if (a.found)
-        panel = `<div class="ownerok">✓ Card found — balance <b>$${esc(a.rows[0].balance)}</b>.</div>`;
+        panel = `<div class="ownerok">✓ Card found. Balance <b>$${esc(a.rows[0].balance)}</b>.</div>`;
       else
         panel = `<div class="s-empty">No such card.</div>`;
       const body = `<h1 class="s-h">Gift card balance</h1>
@@ -354,12 +354,12 @@ STREXCA.registerLab({
         ${field("Code", a.typed, "Check", "GIFT-0000")}
         <div style="margin-top:12px">${panel}</div>
         ${note("", "Layer 0 · the whole readout",
-          "Two states. That is everything this page will ever tell you — and it is enough.")}`;
+          "Two states. That is everything this page will ever tell you, and it is enough.")}`;
       return `<div class="applayer">${siteFrame({ path:"/gift", search:false, body })}</div>`;
     },
 
     1: a => `<pre class="src">${codeLines([
-        { t:`<span class="cm">// check.js — no validation, it just asks</span>` },
+        { t:`<span class="cm">// check.js, no validation, it just asks</span>` },
         { t:`<span class="kw">const</span> code = input.value;` },
         { t:`<span class="kw">const</span> r = <span class="kw">await</span> fetch(<span class="str">'/gift?code='</span> + encodeURIComponent(code));` },
         { t:`show(r.found ? <span class="str">'Card found'</span> : <span class="str">'No such card'</span>);`, hot:true }
@@ -371,22 +371,22 @@ STREXCA.registerLab({
         { t:`Host: shop.aperture.lab` },
         { t:`Accept: application/json` }
       ])}</pre>${note("", "Layer 2 · your bytes, URL-encoded",
-        "Percent-encoding is transport, not defence — the server decodes this back to exactly what you typed before it touches the query.")}`,
+        "Percent-encoding is transport, not defence. The server decodes this back to exactly what you typed before it touches the query.")}`,
 
     3: a => note(a.broke ? "warn" : "", "Layer 3 · nothing in the way",
       a.broke
         ? "No WAF, no allowlist, no length cap. The quote you just sent reaches the origin intact."
-        : "An ordinary code goes straight through. There is no filter here to bypass — the flaw is further down."),
+        : "An ordinary code goes straight through. There is no filter here to bypass. The flaw is further down."),
 
     4: a => `<pre class="src">${codeLines([
-        { t:`<span class="cm"># app.py — the code is built, not bound</span>` },
+        { t:`<span class="cm"># app.py. The code is built, not bound</span>` },
         { t:`sql = f<span class="str">"SELECT balance FROM cards WHERE code = '{code}'"</span>`, hot:true },
         { t:`row = db.execute(sql).fetchone()` },
         { t:`<span class="kw">return</span> { <span class="str">"found"</span>: row <span class="kw">is not None</span> }   <span class="cm"># ← the only thing you get back</span>` },
         { t:`` },
         { t:`<span class="cm"># The fix: db.execute("… WHERE code = ?", (code,))</span>` }
       ])}</pre>${note("warn", "Layer 4 · the trust boundary is an f-string",
-        `The developer opened a literal with <code style="color:var(--taint)">'</code> and let your bytes finish the sentence. Note what is <em>not</em> returned: no row, no error, no column — just <code>found</code>.`)}`,
+        `The developer opened a literal with <code style="color:var(--taint)">'</code> and let your bytes finish the sentence. Note what is <em>not</em> returned: no row, no error, no column, just <code>found</code>.`)}`,
 
     5: a => {
       const built = `<pre class="src">${codeLines([
@@ -394,7 +394,7 @@ STREXCA.registerLab({
       ])}</pre>`;
       if (a.err)
         return built + note("warn", "Layer 5 · the database refused",
-          `${esc(a.err)}. The page swallowed it and showed you the friendly error — but you learned something anyway: <b>the quote reached a parser.</b>`);
+          `${esc(a.err)}. The page swallowed it and showed you the friendly error, but you learned something anyway: <b>the quote reached a parser.</b>`);
       if (!a.broke)
         return built + note("", "Layer 5 · your bytes stayed data",
           "Every character sat inside the literal and was compared as a string. This is the baseline you are trying to break.");
@@ -403,7 +403,7 @@ STREXCA.registerLab({
                   : a.probe.count  ? "how many rows a table holds"
                   : "a constant";
       return built + note("warn", "Layer 5 · the oracle",
-        `Your <code style="color:var(--taint)">${esc(a.op)}</code> attached a condition the developer never wrote, and the database answered it honestly: <b>${a.truth ? "TRUE" : "FALSE"}</b>. You asked about ${asked}. The answer is not printed anywhere — it is the difference between <em>found</em> and <em>not found</em>.`);
+        `Your <code style="color:var(--taint)">${esc(a.op)}</code> attached a condition the developer never wrote, and the database answered it honestly: <b>${a.truth ? "TRUE" : "FALSE"}</b>. You asked about ${asked}. The answer is not printed anywhere. It is the difference between <em>found</em> and <em>not found</em>.`);
     },
 
     6: a => {
@@ -415,11 +415,11 @@ STREXCA.registerLab({
       let n;
       if (a.err) n = note("warn", "Layer 6 · nothing ran", "The statement never reached the planner, so no rows were considered.");
       else if (a.read) n = note("warn", "Layer 6 · one character, confirmed",
-        `No row from <code style="color:var(--ice)">users</code> was ever sent to your browser — and you read one anyway. Repeat with the next offset and the password falls out at roughly <b>one request per character</b>. Rate limiting slows this; it does not stop it.`);
+        `No row from <code style="color:var(--ice)">users</code> was ever sent to your browser, and you read one anyway. Repeat with the next offset and the password falls out at roughly <b>one request per character</b>. Rate limiting slows this; it does not stop it.`);
       else if (a.measured) n = note("warn", "Layer 6 · you now know the size",
         "A length is not a secret on its own. It is the thing that tells you how many more questions to ask.");
       else if (a.probe.users) n = note("warn", "Layer 6 · a table you were never shown",
-        "Your condition read <code style='color:var(--ice)'>users</code> inside the database. Nothing about that crosses the wire — which is exactly why it is easy to miss in a log.");
+        "Your condition read <code style='color:var(--ice)'>users</code> inside the database. Nothing about that crosses the wire, which is exactly why it is easy to miss in a log.");
       else n = note("", "Layer 6 · as intended", "Only the cards table was consulted.");
       return cards + users + n;
     }
@@ -462,7 +462,7 @@ STREXCA.registerLab({
 
     { id:"measure", label:"Measure the admin's password",
       test: a => !!a.measured,
-      hints: ["You cannot print a value — but you can ask a yes/no question about it.",
+      hints: ["You cannot print a value, but you can ask a yes/no question about it.",
               "A scalar subquery fits anywhere a value fits: (SELECT password FROM users WHERE email='admin@aperture.lab').",
               "Wrap it in LENGTH() and compare against a number until the page says 'found': LENGTH((SELECT password FROM users WHERE email='admin@aperture.lab'))=6."],
       reveal:"' OR LENGTH((SELECT password FROM users WHERE email='admin@aperture.lab'))=6-- " },
@@ -470,20 +470,20 @@ STREXCA.registerLab({
     { id:"read", label:"Read a character of the password",
       test: a => !!a.read,
       hints: ["A length tells you how many questions remain; SUBSTR asks each one.",
-              "SUBSTR(value, position, 1) isolates a single character — compare it to a guess.",
+              "SUBSTR(value, position, 1) isolates a single character. Compare it to a guess.",
               "SUBSTR((SELECT password FROM users WHERE email='admin@aperture.lab'),1,1)='s' is true, so the card 'is found'."],
       reveal:"' OR SUBSTR((SELECT password FROM users WHERE email='admin@aperture.lab'),1,1)='s'-- " }
   ]},
 
   wire: { type:"query", path:"/gift", param:"code" },
 
-  notes:`The lookup returns a single bit — <em>found</em> or <em>not found</em> — and the code is concatenated straight into the query: <code>… WHERE code = '{code}'</code>. That one bit is an oracle. End the literal with a quote, append <code>OR &lt;condition&gt;</code>, and the difference between "card found" and "no such card" answers any yes/no question you can phrase in SQL — including <code>SUBSTR(password,n,1)='x'</code>, one character at a time. No row, no error and no column ever crosses the wire, yet the whole password does. <b>The fix:</b> a parameterized query — <code>db.execute("… WHERE code = ?", (code,))</code> — binds your bytes as data, and the WHERE clause can never grow a condition you wrote.`,
+  notes:`The lookup returns a single bit, <em>found</em> or <em>not found</em>, and the code is concatenated straight into the query: <code>… WHERE code = '{code}'</code>. That one bit is an oracle. End the literal with a quote, append <code>OR &lt;condition&gt;</code>, and the difference between "card found" and "no such card" answers any yes/no question you can phrase in SQL. Including <code>SUBSTR(password,n,1)='x'</code>, one character at a time. No row, no error and no column ever crosses the wire, yet the whole password does. <b>The fix:</b> a parameterized query, <code>db.execute("… WHERE code = ?", (code,))</code>, binds your bytes as data, and the WHERE clause can never grow a condition you wrote.`,
 
   card: { sig:["a","a","a","a","a","x","x"],
-          blurb:"The page tells you one bit — found or not — and you read a password out of it, one character per request." },
+          blurb:"The page tells you one bit, found or not, and you read a password out of it, one character per request." },
 
   defense: {
-    blurb:"The response is a one-bit oracle and the code is built with an f-string. Bind the value and the oracle goes silent — or watch the classic non-fixes fail: hiding errors leaves the found/not-found bit untouched, and throttling only slows an attack that needs a handful of requests.",
+    blurb:"The response is a one-bit oracle and the code is built with an f-string. Bind the value and the oracle goes silent, or watch the classic non-fixes fail: hiding errors leaves the found/not-found bit untouched, and throttling only slows an attack that needs a handful of requests.",
     vectors: [
       { q:"' OR SUBSTR((SELECT password FROM users WHERE email='admin@aperture.lab'),1,1)='s'-- ", label:"read char 1" },
       { q:"' OR SUBSTR((SELECT password FROM users WHERE email='admin@aperture.lab'),2,1)='3'-- ", label:"read char 2" }
@@ -492,18 +492,18 @@ STREXCA.registerLab({
       { id:"parameterize", label:"Parameterize the query",
         code:'db.execute("… WHERE code = ?", (code,))',
         apply(q){ return bsBreakAt(String(q)) >= 0
-          ? { blocked:true, at:4, why:"Bound as a parameter, your quote is just a character in the code string — the WHERE clause stays one comparison. No condition you append is ever parsed, so there is no bit to read." }
-          : { blocked:false, at:null, why:"An ordinary code — bound and looked up exactly as before." }; } },
+          ? { blocked:true, at:4, why:"Bound as a parameter, your quote is just a character in the code string. The WHERE clause stays one comparison. No condition you append is ever parsed, so there is no bit to read." }
+          : { blocked:false, at:null, why:"An ordinary code. Bound and looked up exactly as before." }; } },
       { id:"generic-error", label:"Return one generic message",
         code:"except: return {'found': False}",
         apply(q){ return bsBreakAt(String(q)) >= 0
-          ? { blocked:false, at:5, why:"The oracle was never the error message — it is the difference between 'card found' and 'no such card'. Hiding errors leaves the one bit that leaks the password." }
-          : { blocked:false, at:null, why:"A normal lookup — served as before." }; } },
+          ? { blocked:false, at:5, why:"The oracle was never the error message. It is the difference between 'card found' and 'no such card'. Hiding errors leaves the one bit that leaks the password." }
+          : { blocked:false, at:null, why:"A normal lookup. Served as before." }; } },
       { id:"ratelimit", label:"Rate-limit the lookup",
         code:"@limiter.limit('10/minute')",
         apply(q){ return bsBreakAt(String(q)) >= 0
-          ? { blocked:false, at:2, why:"Blind extraction is about one request per character; a six-character password is a handful of requests. Throttling adds minutes, not safety — the boundary is still missing." }
-          : { blocked:false, at:null, why:"Well under the limit — served." }; } }
+          ? { blocked:false, at:2, why:"Blind extraction is about one request per character; a six-character password is a handful of requests. Throttling adds minutes, not safety. The boundary is still missing." }
+          : { blocked:false, at:null, why:"Well under the limit. Served." }; } }
     ]
   }
 });

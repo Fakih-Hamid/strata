@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 
 const html = readFileSync(new URL("../strexca.html", import.meta.url).pathname, "utf8");
 const script = html.match(/<script>\n([\s\S]*)<\/script>/)[1];
-const shellAt = script.lastIndexOf("/*", script.indexOf("SHELL — lab-agnostic"));
+const shellAt = script.lastIndexOf("/*", script.indexOf("SHELL. Lab-agnostic"));
 globalThis.window = globalThis;
 globalThis.state = { alertSeen: null };
 const expose = `;globalThis.__T={LABS,validateLab};

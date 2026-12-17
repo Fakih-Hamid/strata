@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 const html = readFileSync(new URL("../strexca.html", import.meta.url).pathname, "utf8");
 const script = html.match(/<script>\n([\s\S]*)<\/script>/)[1];
-const shellAt = script.lastIndexOf("/*", script.indexOf("SHELL — lab-agnostic"));
+const shellAt = script.lastIndexOf("/*", script.indexOf("SHELL. Lab-agnostic"));
 if (shellAt === -1) throw new Error("shell marker not found");
 const head = script.slice(0, shellAt);
 globalThis.window = globalThis;
@@ -16,12 +16,12 @@ const ok = (cond, msg) => { if (!cond){ fails++; console.log("FAIL:", msg); } };
 
 /* HTML-faithful script extraction: the browser ends the script tag at the
    FIRST literal </script>. A raw closer inside a JS string (a payload!)
-   silently truncates the app — every headless check with a greedy regex
+   silently truncates the app. Every headless check with a greedy regex
    passes while the page dies. This guard fails that loudly. */
 {
   const first = html.indexOf("</script>");
   const last = html.lastIndexOf("</script>");
-  ok(first === last, `strexca.html has ${last - first > 0 ? "premature </script> closers — escape them as <\\/script> inside JS strings" : "OK"}`);
+  ok(first === last, `strexca.html has ${last - first > 0 ? "premature </script> closers. Escape them as <\\/script> inside JS strings" : "OK"}`);
 }
 
 
@@ -50,7 +50,7 @@ for (const L of T.LABS){
   }
 }
 
-/* 3. free-typed engine checks — inputs NOT present in any preset */
+/* 3. free-typed engine checks. Inputs NOT present in any preset */
 const by = id => T.LABS.find(l => l.id === id);
 
 const sqli = by("sqli");

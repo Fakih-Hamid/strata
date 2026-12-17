@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════
-   STREXCA COMMUNITY LAB — Reflected XSS behind a tag blocklist, v2.
+   STREXCA COMMUNITY LAB, Reflected XSS behind a tag blocklist, v2.
    The "harder XSS" variant: the obvious tags are all gone. Written as
    community-format reference: sandbox-safe (no domMode, string helpers
    only), with a defender edition. See docs/AUTHORING.md.
@@ -14,9 +14,9 @@ STREXCA.registerLab({
   title: "Reflected XSS when every obvious tag is blocked",
   difficulty: "Practitioner",
 
-  goal: "Fire <b>alert()</b>. The WAF eats <code>&lt;script&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;svg&gt;</code> and <code>&lt;iframe&gt;</code> before they reach the server — the tag list is not the language.",
+  goal: "Fire <b>alert()</b>. The WAF eats <code>&lt;script&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;svg&gt;</code> and <code>&lt;iframe&gt;</code> before they reach the server. The tag list is not the language.",
 
-  notes:`This blocklist bans the four most famous XSS tags and feels airtight. It isn't: the HTML grammar has <b>110+ elements</b>, and <code>&lt;details open ontoggle=…&gt;</code> auto-fires without a single banned byte. Blocklists enumerate what you know; parsers accept what exists. <b>The fix:</b> escape the reflection at the origin — then the filter's job stops mattering.`,
+  notes:`This blocklist bans the four most famous XSS tags and feels airtight. It isn't: the HTML grammar has <b>110+ elements</b>, and <code>&lt;details open ontoggle=…&gt;</code> auto-fires without a single banned byte. Blocklists enumerate what you know; parsers accept what exists. <b>The fix:</b> escape the reflection at the origin, then the filter's job stops mattering.`,
 
   layers: [
     { code:"L0", title:"Surface",  meta:"search page" },
@@ -44,7 +44,7 @@ STREXCA.registerLab({
 
   challenge:{ steps:[
     { id:"blocked", label:"Watch the blocklist say no", test:a => !!a.waf.blocked,
-      hints:["Send the classic payloads first — seeing the wall is step one.",
+      hints:["Send the classic payloads first. Seeing the wall is step one.",
              "<script>alert(1)<\/script>"],
       reveal:"<script>alert(1)<\/script>" },
     { id:"bypass", label:"Fire alert() with zero banned tags", test:a => !!a.fires,
@@ -81,14 +81,14 @@ STREXCA.registerLab({
       }
       return `<div class="applayer">${siteFrame({ path, q:a.q, body })}${alertOnce(a.solved, HOSTX, a.q)}</div>`;
     },
-    1: a => explain("What the browser did", "Sent the bytes, drew the response. If markup comes back unescaped, the tokenizer — not the attacker — turns it into elements."),
+    1: a => explain("What the browser did", "Sent the bytes, drew the response. If markup comes back unescaped, the tokenizer, not the attacker, turns it into elements."),
     2: a => `<pre class="src">${codeLines([
         {t:`<span class="kw">GET</span> /search?q=${taint(encodeURIComponent(a.q))} <span class="kw">HTTP/1.1</span>`, hot:true},
         {t:`<span class="kw">Host:</span> ${HOSTX}`}
       ])}</pre>`,
     3: a => a.waf.blocked
       ? note("warn","Layer 3 · the blocklist answered","The four famous tags die here. Feel safe? The tokenizer two layers down accepts 110+ elements and never read this list.")
-      : note("","Layer 3 · nothing matched","No banned byte sequence — forwarded. The filter checks spelling; the parser reads grammar."),
+      : note("","Layer 3 · nothing matched","No banned byte sequence. Forwarded. The filter checks spelling; the parser reads grammar."),
     4: a => `<pre class="src">${codeLines([
         {t:`<span class="kw">return</span> render(<span class="str">"0 results for {}"</span>, q)`, hot:true},
         {t:`<span class="cm"># q goes into the HTML unescaped</span>`}
@@ -97,7 +97,7 @@ STREXCA.registerLab({
       ? explain("Promotion", "The tokenizer built an element from your bytes and read its attribute as an event handler. Data became structure became behavior.")
       : explain("Text, for now", "Without an auto-firing vector, your bytes render as text. The promotion is one forgotten tag away."),
     6: a => a.fires
-      ? note("warn","Layer 6 · alert() ran", "Same-origin script context, DOM access, keys, credentials — the dialog is just the proof of purchase.")
+      ? note("warn","Layer 6 · alert() ran", "Same-origin script context, DOM access, keys, credentials. The dialog is just the proof of purchase.")
       : note("","Layer 6 · quiet", "Fire a vector to hear it speak.")
   },
   trace(a){ const S = i => this.layerState(i, a);
@@ -105,7 +105,7 @@ STREXCA.registerLab({
       {h:"L0 · Surface", state:S(0), b:`You search <em>${esc(clip(a.q, 30))}</em>.`},
       {h:"L1 · Client",  state:S(1), b:`Bytes on their way.`},
       {h:"L2 · Request", state:S(2), b:`Ordinary query string.`},
-      {h:"L3 · Edge",    state:S(3), b:a.waf.blocked ? `<strong>Blocked — banned tag.</strong>` : `No banned sequence.`},
+      {h:"L3 · Edge",    state:S(3), b:a.waf.blocked ? `<strong>Blocked. Banned tag.</strong>` : `No banned sequence.`},
       {h:"L4 · Server",  state:S(4), b:a.waf.blocked ? `Never reached.` : `Reflected unescaped.`},
       {h:"L5 · Parser",  state:S(5), b:a.fires ? `<strong>Your bytes became an element + handler.</strong>` : (a.hasMarkup ? `Markup built; no auto-fire.` : `Text.`)},
       {h:"L6 · Runtime", state:S(6), b:a.fires ? `<strong>alert() executed.</strong>` : `Quiet.`}
@@ -120,7 +120,7 @@ STREXCA.registerLab({
   },
 
   defense:{
-    blurb:"Escape the reflection, extend the tag list, or protect the cookie — the engine fires both bypasses at every patch.",
+    blurb:"Escape the reflection, extend the tag list, or protect the cookie. The engine fires both bypasses at every patch.",
     vectors:[
       {q:"<details open ontoggle=alert(1)>", label:"details ontoggle"},
       {q:"<body onload=alert(1)>",           label:"body onload"}
@@ -129,21 +129,21 @@ STREXCA.registerLab({
       { id:"origin-escape", label:"Escape the reflection at the origin", code:"return render('search.html', q=escape(q))",
         apply(q){ let fires = false; try { fires = scanVectors(String(q), "parser").some(v => v.fires); } catch(_){}
           return fires
-            ? { blocked:true, at:4, why:"Whatever slips the edge now arrives at the tokenizer pre-neutralized — &lt;details&gt; is visible text. Both vectors die at the same line, and the WAF becomes optional." }
-            : { blocked:false, at:null, why:"Served normally — text and harmless markup render exactly as before." }; } },
+            ? { blocked:true, at:4, why:"Whatever slips the edge now arrives at the tokenizer pre-neutralized, &lt;details&gt; is visible text. Both vectors die at the same line, and the WAF becomes optional." }
+            : { blocked:false, at:null, why:"Served normally. Text and harmless markup render exactly as before." }; } },
       { id:"add-details", label:"Add <details> to the blocklist", code:"deny <script|img|svg|iframe|object|embed|details",
         apply(q){ const s = String(q);
-          if (/^<\s*details\b/i.test(s)) return { blocked:true, at:3, why:"details dies — and <body onload> never needed it. The list grew by one; the grammar didn't shrink." };
+          if (/^<\s*details\b/i.test(s)) return { blocked:true, at:3, why:"details dies, and <body onload> never needed it. The list grew by one; the grammar didn't shrink." };
           if (/^<\s*body\b/i.test(s)) return { blocked:false, at:5, why:"body onload was never on any list. Your bytes become an element + handler two layers past the filter." };
-          return { blocked:false, at:null, why:"No banned tag in it — served normally." }; } },
+          return { blocked:false, at:null, why:"No banned tag in it. Served normally." }; } },
       { id:"httponly", label:"Set the session cookie HttpOnly", code:"Set-Cookie: session=…; HttpOnly; Secure",
         apply(q){ let fires = false; try { fires = scanVectors(String(q), "parser").some(v => v.fires); } catch(_){}
-          if (fires) return { blocked:false, at:6, why:"HttpOnly hides the cookie from script — a real mitigation for cookie theft, not for injection. The alert fires, the DOM is theirs, keylogging works. Wrong layer, real flag." };
-          return { blocked:false, at:null, why:"Nothing fires here — and when something does, HttpOnly still won't stop it." }; } },
+          if (fires) return { blocked:false, at:6, why:"HttpOnly hides the cookie from script. A real mitigation for cookie theft, not for injection. The alert fires, the DOM is theirs, keylogging works. Wrong layer, real flag." };
+          return { blocked:false, at:null, why:"Nothing fires here, and when something does, HttpOnly still won't stop it." }; } },
       { id:"allowlist", label:"Reject input containing < entirely", code:'if (q.includes("<")) return 400',
         apply(q){ return q.includes("<")
-          ? { blocked:true, at:4, why:"No markup can enter — both vectors die. Search is text-only on this endpoint, so the door can be this blunt." }
-          : { blocked:false, at:null, why:"No markup in it — plain search, correctly served." }; } }
+          ? { blocked:true, at:4, why:"No markup can enter. Both vectors die. Search is text-only on this endpoint, so the door can be this blunt." }
+          : { blocked:false, at:null, why:"No markup in it. Plain search, correctly served." }; } }
     ]
   }
 });
