@@ -16,7 +16,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import re
-          html = open("strexca.html").read()
+          html = open("casing.html").read()
           m = re.search(r"<script>\n(.*)</script>", html, re.S)
           open("/tmp/engine.js", "w").write(m.group(1))
           PY
@@ -28,8 +28,8 @@ jobs:
           node tests/sandbox.test.mjs
           node tests/labs.test.mjs
       - name: Community labs validate (CLI)
-        run: node scripts/strexca.mjs validate labs/*.lab.js
+        run: node scripts/casing.mjs validate labs/*.lab.js
       - name: Catalog hashes current
         run: |
-          node scripts/strexca.mjs catalog
+          node scripts/casing.mjs catalog
           git diff --exit-code -- labs/catalog.json || { echo "labs/catalog.json hashes are stale — commit the update"; exit 1; }

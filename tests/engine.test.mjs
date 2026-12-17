@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-const html = readFileSync(new URL("../strexca.html", import.meta.url).pathname, "utf8");
+const html = readFileSync(new URL("../casing.html", import.meta.url).pathname, "utf8");
 const script = html.match(/<script>\n([\s\S]*)<\/script>/)[1];
 const shellAt = script.lastIndexOf("/*", script.indexOf("SHELL. Lab-agnostic"));
 if (shellAt === -1) throw new Error("shell marker not found");
@@ -21,7 +21,7 @@ const ok = (cond, msg) => { if (!cond){ fails++; console.log("FAIL:", msg); } };
 {
   const first = html.indexOf("</script>");
   const last = html.lastIndexOf("</script>");
-  ok(first === last, `strexca.html has ${last - first > 0 ? "premature </script> closers. Escape them as <\\/script> inside JS strings" : "OK"}`);
+  ok(first === last, `casing.html has ${last - first > 0 ? "premature </script> closers. Escape them as <\\/script> inside JS strings" : "OK"}`);
 }
 
 

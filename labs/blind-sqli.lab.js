@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════
-   STREXCA · Blind (boolean-based) SQL injection
+   CASING · Blind (boolean-based) SQL injection
    A harder companion to the built-in `sqli` lab: same class, no readout.
    The response is one bit, "card found" or "no such card", and the
    student reads a password out of it one character at a time.
@@ -238,7 +238,7 @@ function bsOddQuotes(s){
   return n % 2 === 1;
 }
 
-STREXCA.registerLab({
+CASING.registerLab({
   id: "blind-sqli",
   code: "A03",
   cat: "Injection",

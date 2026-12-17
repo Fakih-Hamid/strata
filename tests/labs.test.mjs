@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 
-const html = readFileSync(new URL("../strexca.html", import.meta.url).pathname, "utf8");
+const html = readFileSync(new URL("../casing.html", import.meta.url).pathname, "utf8");
 const script = html.match(/<script>\n([\s\S]*)<\/script>/)[1];
 const shellAt = script.lastIndexOf("/*", script.indexOf("SHELL. Lab-agnostic"));
 globalThis.window = globalThis;
@@ -25,7 +25,7 @@ const files = readdirSync(dir).filter(f => f.endsWith(".lab.js"));
 ok(files.length >= 2, "labs/ ships lab files");
 for (const f of files){
   const captured = [];
-  new Function("STREXCA", readFileSync(dir + f, "utf8"))({ registerLab: l => captured.push(l) });
+  new Function("CASING", readFileSync(dir + f, "utf8"))({ registerLab: l => captured.push(l) });
   ok(captured.length === 1, `${f}: registers exactly one lab`);
   for (const lab of captured){
     const v = validateLab(lab, { allowReplace: true });
@@ -35,7 +35,7 @@ for (const f of files){
 const cat = JSON.parse(readFileSync(dir + "catalog.json", "utf8"));
 for (const e of cat.labs){
   const h = createHash("sha256").update(readFileSync(dir + e.file)).digest("hex");
-  ok(h === e.sha256, `catalog hash current for ${e.file} (run: node scripts/strexca.mjs catalog)`);
+  ok(h === e.sha256, `catalog hash current for ${e.file} (run: node scripts/casing.mjs catalog)`);
 }
 console.log(fails ? `\n${fails} FAILURES` : "\nALL LAB-FILE TESTS PASS");
 process.exit(fails ? 1 : 0);

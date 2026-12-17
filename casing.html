@@ -1,6 +1,6 @@
 <!doctype html>
 <meta charset="utf-8">
-<title>STREXCA: web vulnerabilities in cross-section</title>
+<title>Casing: web vulnerabilities in cross-section</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlNUUkFUQSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwRTE0MUIiLz4KICA8cmVjdCB4PSIwLjUiIHk9IjAuNSIgd2lkdGg9IjYzIiBoZWlnaHQ9IjYzIiByeD0iMTMuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUUyRTNCIi8+CiAgPCEtLSBzZXZlbiBsYXllcnMgb2Ygb25lIHJlcXVlc3QsIHNlZW4gZWRnZS1vbjsgdGhlIHdlYWsgc3BvdCBpcyBhbWJlciAtLT4KICA8ZyBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDwhLS0gTDAuLkw2IGFzIHJlY2VkaW5nIHBhcmFsbGVsb2dyYW1zLCBvZmZzZXQgNnB4IGVhY2ggLS0+CiAgICA8ZyBvcGFjaXR5PSIwLjkiPgogICAgICA8cGF0aCBkPSJNMTQgMTUgTDQ2IDEwIEw1MiAxNyBMMjAgMjIgWiIgZmlsbD0iIzhGQTlCQyIgZmlsbC1vcGFjaXR5PSIwLjEwIiBzdHJva2U9IiM4RkE5QkMiIHN0cm9rZS13aWR0aD0iMS40Ii8+CiAgICAgIDxwYXRoIGQ9Ik0xNCAyMSBMNDYgMTYgTDUyIDIzIEwyMCAyOCBaIiBmaWxsPSIjOEZBOUJDIiBmaWxsLW9wYWNpdHk9IjAuMTAiIHN0cm9rZT0iIzhGQTlCQyIgc3Ryb2tlLXdpZHRoPSIxLjQiLz4KICAgICAgPHBhdGggZD0iTTE0IDI3IEw0NiAyMiBMNTIgMjkgTDIwIDM0IFoiIGZpbGw9IiM4RkE5QkMiIGZpbGwtb3BhY2l0eT0iMC4xMCIgc3Ryb2tlPSIjOEZBOUJDIiBzdHJva2Utd2lkdGg9IjEuNCIvPgogICAgPC9nPgogICAgPCEtLSB0aGUgd2VhayBzcG90IC0tPgogICAgPHBhdGggZD0iTTE0IDMzIEw0NiAyOCBMNTIgMzUgTDIwIDQwIFoiIGZpbGw9IiNGRkEyNEEiIGZpbGwtb3BhY2l0eT0iMC4yMiIgc3Ryb2tlPSIjRkZBMjRBIiBzdHJva2Utd2lkdGg9IjIiLz4KICAgIDxnIG9wYWNpdHk9IjAuOSI+CiAgICAgIDxwYXRoIGQ9Ik0xNCAzOSBMNDYgMzQgTDUyIDQxIEwyMCA0NiBaIiBmaWxsPSIjOEZBOUJDIiBmaWxsLW9wYWNpdHk9IjAuMTAiIHN0cm9rZT0iIzhGQTlCQyIgc3Ryb2tlLXdpZHRoPSIxLjQiLz4KICAgICAgPHBhdGggZD0iTTE0IDQ1IEw0NiA0MCBMNTIgNDcgTDIwIDUyIFoiIGZpbGw9IiM4RkE5QkMiIGZpbGwtb3BhY2l0eT0iMC4xMCIgc3Ryb2tlPSIjOEZBOUJDIiBzdHJva2Utd2lkdGg9IjEuNCIvPgogICAgPC9nPgogIDwvZz4KICA8IS0tIHRoZSB0YWludDogeW91ciBpbnB1dCBlbnRlcmluZyBhdCB0aGUgdG9wIC0tPgogIDxjaXJjbGUgY3g9IjMwIiBjeT0iMTIuNSIgcj0iMi40IiBmaWxsPSIjRkZBMjRBIi8+Cjwvc3ZnPgo=">
 
 <style>
@@ -14,7 +14,7 @@
   color-scheme: dark light;
 
   --void:#080C11;
-  --strexca:#0F161E;
+  --casing:#0F161E;
   --raise:#16202B;
   --rule:#1E2E3B;
   --rule-2:#2C4152;
@@ -50,7 +50,7 @@
 @media (prefers-color-scheme: light){
   :root{
     --void:#DCE5E9;
-    --strexca:#EEF3F5;
+    --casing:#EEF3F5;
     --raise:#F9FBFC;
     --rule:#BDCDD4;
     --rule-2:#95A9B3;
@@ -73,7 +73,7 @@
 }
 :root[data-theme="dark"]{
   color-scheme: dark;
-  --void:#080C11; --strexca:#0F161E; --raise:#16202B;
+  --void:#080C11; --casing:#0F161E; --raise:#16202B;
   --rule:#1E2E3B; --rule-2:#2C4152;
   --ink:#DCE8F0; --ice:#8FA9BC; --dim:#5A7286;
   --signal:#63D2E6; --signal-deep:#1D6C7C; --signal-wash:rgba(99,210,230,.10);
@@ -82,7 +82,7 @@
 }
 :root[data-theme="light"]{
   color-scheme: light;
-  --void:#DCE5E9; --strexca:#EEF3F5; --raise:#F9FBFC;
+  --void:#DCE5E9; --casing:#EEF3F5; --raise:#F9FBFC;
   --rule:#BDCDD4; --rule-2:#95A9B3;
   --ink:#0D1922; --ice:#415866; --dim:#71858F;
   --signal:#07697E; --signal-deep:#9BC4CE; --signal-wash:rgba(7,105,126,.09);
@@ -123,7 +123,7 @@ code,pre,.code{font-family:var(--mono); letter-spacing:0}
   grid-column:1/-1; display:flex; align-items:center; gap:20px;
   padding:0 18px; height:52px;
   border-bottom:1px solid var(--rule);
-  background:color-mix(in srgb, var(--strexca) 72%, transparent);
+  background:color-mix(in srgb, var(--casing) 72%, transparent);
 }
 .brand{display:flex; align-items:baseline; gap:10px}
 .brand b{
@@ -156,7 +156,7 @@ code,pre,.code{font-family:var(--mono); letter-spacing:0}
 .rail{
   border-right:1px solid var(--rule); padding:14px 0 10px;
   display:flex; flex-direction:column; min-height:0;
-  background:color-mix(in srgb, var(--strexca) 40%, transparent);
+  background:color-mix(in srgb, var(--casing) 40%, transparent);
 }
 .rail h2, .side h2{
   margin:0 0 10px; padding:0 16px; color:var(--dim);
@@ -237,7 +237,7 @@ kbd{
   transform-style:preserve-3d;
   border:1px solid var(--rule-2); border-radius:7px;
   background:
-    linear-gradient(180deg, color-mix(in srgb,var(--raise) 96%,transparent), var(--strexca));
+    linear-gradient(180deg, color-mix(in srgb,var(--raise) 96%,transparent), var(--casing));
   /* shadow lives on .plane.active only, 7 large soft shadows on
      transformed layers was the single most expensive thing in the scene */
   box-shadow:none;
@@ -279,7 +279,7 @@ kbd{
 .is-cross .pbody{opacity:.13}
 .is-cross .phead{opacity:0}
 .is-cross .plane{
-  background:color-mix(in srgb, var(--strexca) 20%, transparent);
+  background:color-mix(in srgb, var(--casing) 20%, transparent);
   box-shadow:none;
   border-color:var(--rule-2);
 }
@@ -457,7 +457,7 @@ table.db + table.db{margin-top:16px}
 .side{
   border-left:1px solid var(--rule); padding:14px 0 0;
   display:flex; flex-direction:column; min-height:0;
-  background:color-mix(in srgb,var(--strexca) 40%,transparent);
+  background:color-mix(in srgb,var(--casing) 40%,transparent);
 }
 .trace{list-style:none; margin:0; padding:0 16px 14px; overflow-y:auto; min-height:0;
   display:flex; flex-direction:column;}
@@ -498,7 +498,7 @@ table.db + table.db{margin-top:16px}
 /* ── BOTTOM CONSOLE ────────────────────────────────────────── */
 .console{
   grid-column:1/-1; border-top:1px solid var(--rule);
-  background:color-mix(in srgb,var(--strexca) 72%,transparent);
+  background:color-mix(in srgb,var(--casing) 72%,transparent);
   padding:11px 18px; display:flex; align-items:center; gap:16px; flex-wrap:wrap;
 }
 .console .lbl{color:var(--dim); flex:0 0 auto}
@@ -534,11 +534,11 @@ table.db + table.db{margin-top:16px}
 .notes li{margin-bottom:5px}
 .notes li b{color:var(--ink); font-weight:600}
 .notes code{
-  font-size:12px; background:var(--strexca); border:1px solid var(--rule);
+  font-size:12px; background:var(--casing); border:1px solid var(--rule);
   padding:1px 5px; border-radius:3px; color:var(--ice);
 }
 .swatches{display:flex; flex-wrap:wrap; gap:10px; margin:16px 0 4px}
-.sw{flex:1 1 130px; border:1px solid var(--rule); border-radius:5px; overflow:hidden; background:var(--strexca)}
+.sw{flex:1 1 130px; border:1px solid var(--rule); border-radius:5px; overflow:hidden; background:var(--casing)}
 .sw i{display:block; height:34px}
 .sw div{padding:7px 9px}
 .sw .n{font-family:var(--mono); font-size:9.5px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--ink)}
@@ -559,8 +559,8 @@ select.labsel{
   padding:6px 26px 6px 10px; cursor:pointer; max-width:340px;
 }
 select.labsel:hover{border-color:var(--signal)}
-select.labsel optgroup{background:var(--strexca); color:var(--dim); font-style:normal}
-select.labsel option{background:var(--strexca); color:var(--ink)}
+select.labsel optgroup{background:var(--casing); color:var(--dim); font-style:normal}
+select.labsel option{background:var(--casing); color:var(--ink)}
 
 .goalstrip{display:flex; align-items:center; gap:9px; min-width:0}
 .goalstrip .lvl{
@@ -594,7 +594,7 @@ select.labsel option{background:var(--strexca); color:var(--ink)}
   display:flex; align-items:stretch; border:1px solid var(--rule-2);
   border-radius:6px; overflow:hidden; background:var(--void); font-family:var(--mono); font-size:12px;
 }
-.urlbar .scheme{display:flex; align-items:center; gap:6px; padding:0 10px; color:var(--dim); background:color-mix(in srgb,var(--strexca) 60%,transparent); border-right:1px solid var(--rule)}
+.urlbar .scheme{display:flex; align-items:center; gap:6px; padding:0 10px; color:var(--dim); background:color-mix(in srgb,var(--casing) 60%,transparent); border-right:1px solid var(--rule)}
 .urlbar .path{display:flex; align-items:center; padding:8px 0 8px 10px; color:var(--ice); white-space:nowrap}
 .urlbar .hash{color:var(--dim); padding:8px 2px}
 .urlbar input{
@@ -675,7 +675,7 @@ select.labsel option{background:var(--strexca); color:var(--ink)}
 }
 .alertsim .box{
   width:min(340px,86%); border-radius:9px; overflow:hidden;
-  border:1px solid var(--rule-2); background:var(--strexca);
+  border:1px solid var(--rule-2); background:var(--casing);
   box-shadow:0 30px 80px rgba(0,0,0,.6);
 }
 .alertsim .abar{
@@ -879,7 +879,7 @@ select.labsel option{background:var(--strexca); color:var(--ink)}
   display:flex; flex-direction:column; gap:9px; min-height:172px;
   padding:16px 17px 14px; border-radius:11px;
   border:1px solid var(--rule); background:
-    linear-gradient(180deg, color-mix(in srgb,var(--raise) 92%,transparent), var(--strexca));
+    linear-gradient(180deg, color-mix(in srgb,var(--raise) 92%,transparent), var(--casing));
   transition:border-color .16s, transform .16s, box-shadow .16s;
 }
 .labcard:hover{border-color:var(--signal-deep); transform:translateY(-3px); box-shadow:0 16px 40px rgba(0,0,0,.4)}
@@ -1049,7 +1049,7 @@ select.labsel option{background:var(--strexca); color:var(--ink)}
   background:color-mix(in srgb, var(--void) 66%, transparent); backdrop-filter:blur(2px)}
 .ixwrap[hidden]{display:none}
 .ixpanel{width:min(640px, 92vw); border-radius:10px; overflow:hidden;
-  border:1px solid var(--rule-2); background:var(--strexca); box-shadow:0 34px 90px rgba(0,0,0,.55);
+  border:1px solid var(--rule-2); background:var(--casing); box-shadow:0 34px 90px rgba(0,0,0,.55);
   display:flex; flex-direction:column}
 .ixhead{display:flex; align-items:center; gap:10px; padding:9px 13px;
   border-bottom:1px solid var(--rule); background:color-mix(in srgb,var(--void) 40%,transparent)}
@@ -1071,7 +1071,7 @@ select.labsel option{background:var(--strexca); color:var(--ink)}
 #toasts{position:fixed; bottom:18px; left:50%; transform:translateX(-50%); z-index:90;
   display:flex; flex-direction:column; gap:7px; align-items:center; pointer-events:none}
 .toastmsg{padding:8px 15px; border-radius:7px; border:1px solid var(--ok);
-  background:color-mix(in srgb, var(--strexca) 88%, transparent); color:var(--ok);
+  background:color-mix(in srgb, var(--casing) 88%, transparent); color:var(--ok);
   font-family:var(--mono); font-size:11px; letter-spacing:.02em;
   box-shadow:0 14px 40px rgba(0,0,0,.4); animation:toastin .22s ease}
 @keyframes toastin{from{opacity:0; transform:translateY(8px)} to{opacity:1}}
@@ -1104,11 +1104,11 @@ select.labsel option{background:var(--strexca); color:var(--ink)}
 .ms-plane{
   position:absolute; left:50%; top:46%; width:212px; height:120px; border-radius:7px;
   border:1px solid var(--rule-2);
-  background:linear-gradient(180deg, color-mix(in srgb,var(--raise) 92%,transparent), var(--strexca));
+  background:linear-gradient(180deg, color-mix(in srgb,var(--raise) 92%,transparent), var(--casing));
   box-shadow:0 16px 40px rgba(0,0,0,.28);
   transform:translate(-50%,-50%) rotateX(57deg) rotateZ(-13deg) translateZ(calc(var(--i) * -30px));
 }
-.ms-plane.hot{border-color:var(--taint-edge); background:color-mix(in srgb,var(--taint) 6%,var(--strexca))}
+.ms-plane.hot{border-color:var(--taint-edge); background:color-mix(in srgb,var(--taint) 6%,var(--casing))}
 .ms-plane.top{border-color:var(--signal-deep)}
 .ms-label{
   position:absolute; left:50%; top:46%; white-space:nowrap;
@@ -1169,7 +1169,7 @@ select.labsel option{background:var(--strexca); color:var(--ink)}
 
 /* ── PATCHED LENS + SEVERITY ───────────────────────────────────── */
 .patchheld{border:1px solid color-mix(in srgb,var(--ok) 40%,var(--rule));border-radius:10px;
-  background:color-mix(in srgb,var(--ok) 5%,var(--strexca));padding:14px 16px}
+  background:color-mix(in srgb,var(--ok) 5%,var(--casing));padding:14px 16px}
 .ph-t{font:700 15px/1.3 var(--sans);color:var(--ok);margin-bottom:7px}
 .ph-m{font:12.5px/1.6 var(--sans);color:var(--ink)}
 .ph-m code{color:var(--taint)}
@@ -1213,7 +1213,7 @@ select.labsel option{background:var(--strexca); color:var(--ink)}
 /* ── DEFENDER MODE ─────────────────────────────────────────────── */
 .hometabs{display:flex;gap:6px;margin:20px auto 0;width:min(1080px,calc(100% - 48px))}
 .htab{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.09em;text-transform:uppercase;
-  color:var(--dim);background:var(--strexca);border:1px solid var(--rule);border-radius:999px;
+  color:var(--dim);background:var(--casing);border:1px solid var(--rule);border-radius:999px;
   padding:9px 18px;cursor:pointer;transition:color .15s,border-color .15s}
 .htab:hover{color:var(--ice)}
 .htab[aria-pressed="true"]{color:var(--ink);border-color:var(--signal)}
@@ -1225,13 +1225,13 @@ select.labsel option{background:var(--strexca); color:var(--ink)}
 .catnav::-webkit-scrollbar{height:6px}
 .catnav::-webkit-scrollbar-thumb{background:var(--rule);border-radius:3px}
 .catchip{flex:0 0 auto;font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.05em;
-  color:var(--dim);background:var(--strexca);border:1px solid var(--rule);border-radius:999px;
+  color:var(--dim);background:var(--casing);border:1px solid var(--rule);border-radius:999px;
   padding:7px 12px;cursor:pointer;white-space:nowrap;transition:color .15s,border-color .15s}
 .catchip:hover{color:var(--ink);border-color:var(--signal)}
 .catchip b{color:var(--ice);font-weight:700;margin-left:5px}
 .track,.notes{scroll-margin-top:58px}   /* clear the sticky catnav when jumped to */
 .defnote{font-size:11.5px;color:var(--dim);margin:2px 2px 10px;line-height:1.5}
-.dopt{display:block;width:100%;text-align:left;margin:0 0 8px;padding:9px 11px;background:var(--strexca);
+.dopt{display:block;width:100%;text-align:left;margin:0 0 8px;padding:9px 11px;background:var(--casing);
   border:1px solid var(--rule);border-radius:8px;cursor:pointer;transition:border-color .15s}
 .dopt:hover{border-color:var(--signal)}
 .dopt b{display:block;font-size:12px;color:var(--ink)}
@@ -1256,7 +1256,7 @@ select.labsel option{background:var(--strexca); color:var(--ink)}
   position:fixed; right:18px; bottom:18px; z-index:60;
   display:inline-flex; align-items:center; gap:8px;
   padding:9px 16px; border-radius:999px; cursor:pointer;
-  border:1px solid var(--rule-2); background:color-mix(in srgb, var(--strexca) 88%, transparent);
+  border:1px solid var(--rule-2); background:color-mix(in srgb, var(--casing) 88%, transparent);
   color:var(--ice); font-family:var(--mono); font-size:10.5px; font-weight:700;
   letter-spacing:.14em; text-transform:uppercase;
   box-shadow:0 14px 40px rgba(0,0,0,.4);
@@ -1270,7 +1270,7 @@ select.labsel option{background:var(--strexca); color:var(--ink)}
 .exwrap[hidden]{display:none}
 .explainbox{width:min(620px,92vw); max-height:76vh; display:flex; flex-direction:column;
   border-radius:12px; overflow:hidden; border:1px solid var(--signal-deep);
-  background:var(--strexca); box-shadow:0 34px 90px rgba(0,0,0,.55)}
+  background:var(--casing); box-shadow:0 34px 90px rgba(0,0,0,.55)}
 .exhead{display:flex; align-items:center; justify-content:space-between; gap:10px;
   padding:13px 16px; border-bottom:1px solid var(--rule);
   background:color-mix(in srgb,var(--void) 40%,transparent)}
@@ -1305,7 +1305,7 @@ select.labsel option{background:var(--strexca); color:var(--ink)}
   background:color-mix(in srgb, var(--void) 66%, transparent)}
 .modalwrap[hidden]{display:none}
 .modalbox{width:min(560px,92vw); max-height:76vh; overflow:auto; border-radius:10px;
-  border:1px solid var(--breach); background:var(--strexca); padding:16px 18px;
+  border:1px solid var(--breach); background:var(--casing); padding:16px 18px;
   box-shadow:0 34px 90px rgba(0,0,0,.55)}
 .modalbox h3{margin:0 0 4px; font-family:var(--mono); font-size:12px; letter-spacing:.16em;
   text-transform:uppercase; color:var(--breach)}
@@ -1330,7 +1330,7 @@ select.labsel option{background:var(--strexca); color:var(--ink)}
   /* top bar wraps; the goal drops to its own line */
   .top{order:0; position:sticky; top:0; z-index:30; height:auto; min-height:50px;
     padding:8px 12px; gap:9px 10px; flex-wrap:wrap;
-    background:color-mix(in srgb,var(--strexca) 94%,transparent)}
+    background:color-mix(in srgb,var(--casing) 94%,transparent)}
   .top .sep{display:none}
   .brand{display:none}
   .labwrap{order:1; flex:1 1 auto; min-width:120px}
@@ -1419,7 +1419,7 @@ select.labsel option{background:var(--strexca); color:var(--ink)}
   background:color-mix(in srgb, var(--void) 72%, transparent); backdrop-filter:blur(3px)}
 .mapwrap[hidden]{display:none}
 .mapbox{width:min(1400px,97vw); height:min(860px,95svh); display:grid; grid-template-rows:auto minmax(0,1fr);
-  border-radius:14px; overflow:hidden; border:1px solid var(--signal-deep); background:var(--strexca);
+  border-radius:14px; overflow:hidden; border:1px solid var(--signal-deep); background:var(--casing);
   box-shadow:0 34px 90px rgba(0,0,0,.55)}
 .maphead{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 14px; align-items:start;
   padding:14px 18px 12px; border-bottom:1px solid var(--rule); background:color-mix(in srgb,var(--void) 40%,transparent)}
@@ -1441,7 +1441,7 @@ select.labsel option{background:var(--strexca); color:var(--ink)}
 .mapsvg .arr{fill:none; stroke:var(--ice); stroke-width:1.6}
 .mapsvg .arr.hot{stroke:var(--taint)}
 .mapsvg .lnkt{font-family:var(--mono); font-size:10px; fill:var(--ice);
-  paint-order:stroke; stroke:var(--strexca); stroke-width:4px; stroke-linejoin:round}
+  paint-order:stroke; stroke:var(--casing); stroke-width:4px; stroke-linejoin:round}
 .mapsvg .lnkt.hot{fill:var(--taint)}
 .mapsvg .lnkt:not([text-anchor]){text-anchor:middle}
 .mapsvg .off{opacity:.26 !important; animation:none}
@@ -1473,7 +1473,7 @@ select.labsel option{background:var(--strexca); color:var(--ink)}
 .mapsvg .tape{fill:var(--rule-2); opacity:.45}
 .stktxt{font-family:"Segoe Print","Bradley Hand","Comic Sans MS",var(--sans); font-size:11px; line-height:1.3; color:var(--ink)}
 .mappanel{border-left:1px solid var(--rule); display:flex; flex-direction:column; min-height:0; overflow-y:auto;
-  background:color-mix(in srgb,var(--void) 22%,var(--strexca))}
+  background:color-mix(in srgb,var(--void) 22%,var(--casing))}
 .maptabs{display:flex; gap:6px; padding:12px 14px 0}
 .maptabs button{flex:1; font-family:var(--mono); font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
   padding:8px 6px; border-radius:8px; border:1px solid var(--rule); background:transparent; color:var(--dim); cursor:pointer}
@@ -1522,7 +1522,7 @@ select.labsel option{background:var(--strexca); color:var(--ink)}
 .livemap[hidden]{display:none}
 .stage.is-live > :not(.livemap){visibility:hidden}
 .livehead{display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; padding:12px 18px;
-  border-bottom:1px solid var(--rule); background:color-mix(in srgb, var(--strexca) 80%, transparent)}
+  border-bottom:1px solid var(--rule); background:color-mix(in srgb, var(--casing) 80%, transparent)}
 .livehead .callout{color:var(--signal)}
 .liveq{flex:1 1 320px; display:flex; align-items:center; gap:8px; font-family:var(--mono); font-size:11px; color:var(--dim)}
 .liveq input{flex:1; min-width:0; font-family:var(--mono); font-size:13px; color:var(--taint);
@@ -1582,7 +1582,7 @@ select.labsel option{background:var(--strexca); color:var(--ink)}
    Orange stays the colour of your input.
    ──────────────────────────────────────────────────────────── */
 :root{
-  --void:#12305a; --strexca:#15365f; --raise:#1a3f6d; --rule:#3a6295; --rule-2:#7196c6;
+  --void:#12305a; --casing:#15365f; --raise:#1a3f6d; --rule:#3a6295; --rule-2:#7196c6;
   --ink:#f1f6fc; --ice:#cddcef; --dim:#94afd2;
   --signal:#a8d8ff; --signal-deep:#5f8fc4; --signal-wash:rgba(168,216,255,.10);
   --taint:#ffad66; --taint-wash:rgba(255,173,102,.16); --taint-edge:rgba(255,173,102,.55);
@@ -1594,7 +1594,7 @@ select.labsel option{background:var(--strexca); color:var(--ink)}
 }
 @media (prefers-color-scheme: light){
   :root{
-    --void:#f3eee2; --strexca:#faf7ef; --raise:#fffdf7; --rule:#d3c9b2; --rule-2:#9e937a;
+    --void:#f3eee2; --casing:#faf7ef; --raise:#fffdf7; --rule:#d3c9b2; --rule-2:#9e937a;
     --ink:#1b2a41; --ice:#3d4a5f; --dim:#6c6f77;
     --signal:#1d4f91; --signal-deep:#8eaed6; --signal-wash:rgba(29,79,145,.07);
     --taint:#c2410c; --taint-wash:rgba(194,65,12,.10); --taint-edge:rgba(194,65,12,.45);
@@ -1603,14 +1603,14 @@ select.labsel option{background:var(--strexca); color:var(--ink)}
   }
 }
 :root[data-theme="dark"]{
-  --void:#12305a; --strexca:#15365f; --raise:#1a3f6d; --rule:#3a6295; --rule-2:#7196c6;
+  --void:#12305a; --casing:#15365f; --raise:#1a3f6d; --rule:#3a6295; --rule-2:#7196c6;
   --ink:#f1f6fc; --ice:#cddcef; --dim:#94afd2;
   --signal:#a8d8ff; --signal-deep:#5f8fc4; --signal-wash:rgba(168,216,255,.10);
   --taint:#ffad66; --taint-wash:rgba(255,173,102,.16); --taint-edge:rgba(255,173,102,.55);
   --breach:#ff8f85; --breach-wash:rgba(255,143,133,.14); --ok:#9fe3ae; --grid:rgba(255,255,255,.055);
 }
 :root[data-theme="light"]{
-  --void:#f3eee2; --strexca:#faf7ef; --raise:#fffdf7; --rule:#d3c9b2; --rule-2:#9e937a;
+  --void:#f3eee2; --casing:#faf7ef; --raise:#fffdf7; --rule:#d3c9b2; --rule-2:#9e937a;
   --ink:#1b2a41; --ice:#3d4a5f; --dim:#6c6f77;
   --signal:#1d4f91; --signal-deep:#8eaed6; --signal-wash:rgba(29,79,145,.07);
   --taint:#c2410c; --taint-wash:rgba(194,65,12,.10); --taint-edge:rgba(194,65,12,.45);
@@ -1631,10 +1631,10 @@ body :not([class^="s-"]):not([class*=" s-"]){letter-spacing:normal; text-transfo
 .pill, .stat, .cta, .fab, .solve, .lvl, .homebtn, .labsel, .maptabs button, .labcard, .stepcard, .assetcard, .h1card,
 .explainbox, .mapbox, .plane, .chip, .sev, .startchip, .tier, .pre, .hint, .tab, .tnav a, .tnav button{border-radius:0 !important}
 .sdot{border-radius:50% !important}
-.top, .homebar{background:var(--strexca) !important; backdrop-filter:none !important; border-bottom:3px double var(--ink) !important}
-.rail{background:var(--strexca); border-right:1px solid var(--ink)}
-.side{background:var(--strexca); border-left:1px solid var(--ink)}
-.console{background:var(--strexca); border-top:1px solid var(--ink)}
+.top, .homebar{background:var(--casing) !important; backdrop-filter:none !important; border-bottom:3px double var(--ink) !important}
+.rail{background:var(--casing); border-right:1px solid var(--ink)}
+.side{background:var(--casing); border-left:1px solid var(--ink)}
+.console{background:var(--casing); border-top:1px solid var(--ink)}
 .mapwrap, .exwrap{backdrop-filter:none}
 
 /* lettering: serif titles, small-caps callouts, mono for anything technical */
@@ -1653,7 +1653,7 @@ body :not([class^="s-"]):not([class*=" s-"]){letter-spacing:normal; text-transfo
 .pill:hover, .homebtn:hover{border-color:var(--ink)}
 .pill[aria-pressed="true"]{background:var(--ink); color:var(--void); border-color:var(--ink)}
 .pill .dot{display:none}
-.fab{font-family:var(--mono); font-size:12px; font-weight:600; background:var(--strexca); border:1px solid var(--ink)}
+.fab{font-family:var(--mono); font-size:12px; font-weight:600; background:var(--casing); border:1px solid var(--ink)}
 
 /* catalog cards as drawing items: a balloon number, ink frame */
 .labcard{background:var(--raise); border:1px solid var(--ink) !important}
@@ -1697,19 +1697,19 @@ body :not([class^="s-"]):not([class*=" s-"]){letter-spacing:normal; text-transfo
 .mapsvg .arr.hot{fill:var(--taint)}
 .mapsvg .lnkt{font-family:var(--sans); font-size:10px; fill:var(--dim); paint-order:stroke; stroke:var(--void); stroke-width:4px}
 .mapsvg .lnkt.hot{fill:var(--taint)}
-.mapsvg .box{fill:var(--strexca); stroke:var(--rule-2); stroke-width:1}
-.mapsvg .rail{fill:color-mix(in srgb, var(--signal-wash) 100%, var(--strexca)); stroke:none}
+.mapsvg .box{fill:var(--casing); stroke:var(--rule-2); stroke-width:1}
+.mapsvg .rail{fill:color-mix(in srgb, var(--signal-wash) 100%, var(--casing)); stroke:none}
 .mapsvg .icon{fill:none; stroke:var(--signal); stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round}
 .mapsvg .kind{font-family:var(--sans); font-size:9.5px; font-weight:500; fill:var(--dim); text-anchor:start; letter-spacing:0}
 .mapsvg .lbl{font-family:var(--mono); font-weight:600; fill:var(--ink); text-anchor:start}
 .mapsvg .sub{font-family:var(--sans); fill:var(--ice); text-anchor:start}
 .mapsvg .chip{font-family:var(--mono); fill:var(--dim); text-anchor:start}
 .mapsvg .mnode.on .box, .mapsvg .mnode:hover .box, .mapsvg .mnode.sel .box{stroke:var(--signal); stroke-width:1.6}
-.mapsvg .m-weak .box{stroke:var(--taint); stroke-width:1.6; fill:var(--strexca)}
+.mapsvg .m-weak .box{stroke:var(--taint); stroke-width:1.6; fill:var(--casing)}
 .mapsvg .m-weak .rail{fill:var(--taint-wash)}
 .mapsvg .m-weak .icon{stroke:var(--taint)}
 .mapsvg .m-weak .lbl{fill:var(--ink)}
-.mapsvg .m-goal .box{stroke:var(--breach); stroke-width:1.4; fill:var(--strexca)}
+.mapsvg .m-goal .box{stroke:var(--breach); stroke-width:1.4; fill:var(--casing)}
 .mapsvg .m-goal .rail{fill:var(--breach-wash)}
 .mapsvg .m-goal .icon{stroke:var(--breach)}
 .mapsvg .m-dead{opacity:.6}
@@ -1719,12 +1719,12 @@ body :not([class^="s-"]):not([class*=" s-"]){letter-spacing:normal; text-transfo
 .mapsvg .m-dead .lbl{fill:var(--dim); text-decoration:none}
 .mapsvg .badge text{font-family:var(--sans); font-size:9.5px; font-weight:600}
 .mapsvg .badge.weak rect{fill:var(--taint)} .mapsvg .badge.weak text{fill:#fff}
-.mapsvg .badge.goal rect{fill:var(--strexca); stroke:var(--breach)} .mapsvg .badge.goal text{fill:var(--breach)}
+.mapsvg .badge.goal rect{fill:var(--casing); stroke:var(--breach)} .mapsvg .badge.goal text{fill:var(--breach)}
 .mapsvg .badge.breached rect{fill:var(--breach)} .mapsvg .badge.breached text{fill:#fff}
 .mapsvg .badge.dead rect{fill:transparent; stroke:var(--rule-2)} .mapsvg .badge.dead text{fill:var(--dim)}
 .mapsvg .badge.stopped rect{fill:var(--signal)} .mapsvg .badge.stopped text{fill:#fff}
 .mapsvg .leader{fill:none; stroke:var(--rule-2); stroke-width:1; stroke-dasharray:3 3}
-.mapsvg .note rect{fill:var(--strexca); stroke:var(--rule-2); stroke-width:1}
+.mapsvg .note rect{fill:var(--casing); stroke:var(--rule-2); stroke-width:1}
 .mapsvg .note.logic rect{stroke:var(--taint-edge)}
 .mapsvg .noteh{font-family:var(--sans); font-size:10px; font-weight:600; fill:var(--dim)}
 .mapsvg .note.logic .noteh{fill:var(--taint)}
@@ -1771,7 +1771,7 @@ body :not([class^="s-"]):not([class*=" s-"]){letter-spacing:normal; text-transfo
 
   <header class="top">
     <button class="homebtn" id="homeBtn" title="Back to all labs">‹ Labs</button>
-    <div class="brand"><b>STREXCA</b></div>
+    <div class="brand"><b>Casing</b></div>
     <div class="sep"></div>
     <div class="labwrap"><select class="labsel" id="labsel" aria-label="Choose a lab"></select></div>
     <div class="goalstrip">
@@ -1875,7 +1875,7 @@ body :not([class^="s-"]):not([class*=" s-"]){letter-spacing:normal; text-transfo
 "use strict";
 
 /* ════════════════════════════════════════════════════════════════════
-   STREXCA. Multi-lab engine.
+   CASING. Multi-lab engine.
    A lab is data: layers, presets, a pure analyze(payload), per-layer
    renderers, a taint signature, and a solved() check. The shell (stage,
    cross-section, trace, console) is lab-agnostic and reads the active lab.
@@ -2002,7 +2002,7 @@ function readTokens(){
 }
 
 /* ── Persistent progress (objectives, hints used, solves) ─────────── */
-const STORE_KEY = "strexca.progress.v1";
+const STORE_KEY = "casing.progress.v1";
 let PROGRESS = Object.create(null);
 try {
   const stored = JSON.parse(localStorage.getItem(STORE_KEY));
@@ -2240,7 +2240,7 @@ function vectorList(vectors, hasMarkup){
    actually execute the payload. Same philosophy as the SQL lexer sim. */
 function alertSim(host, payload){
   const arg = alertArg(payload);
-  const msg = arg === "document.domain" ? "shop.strexca.lab"
+  const msg = arg === "document.domain" ? "shop.casing.lab"
             : arg === "" || arg == null ? "1" : arg;
   return `<div class="alertsim"><div class="box">
       <div class="abar">${esc(host)} says</div>
@@ -2588,7 +2588,7 @@ const XSS_LAYERS = [
   {code:"L5",title:"Response",meta:"HTTP in"},
   {code:"L6",title:"Parse & DOM", meta:"HTML tokenizer"}
 ];
-const HOST = "shop.strexca.lab";
+const HOST = "shop.casing.lab";
 
 /* Render a payload the way a browser visibly would, but SANITISED: only a
    whitelist of formatting tags survive, all handlers/scripts/svg are dropped
@@ -3175,7 +3175,7 @@ const LAB_FOUNDATIONS = {
         "They are two different computers. They talk over <b>HTTP</b>: your browser sends a <b>request</b>, the server sends back a <b>response</b>. This is the part that travels across the internet, and the request is exactly what a tool like Burp Suite lets you watch and modify.")
       + `<pre class="src">${codeLines([
           {t:`<span class="kw">GET</span> /search?q=${esc(encodeURIComponent(a.q))} <span class="kw">HTTP/1.1</span>`},
-          {t:`<span class="kw">Host:</span> shop.strexca.lab`},
+          {t:`<span class="kw">Host:</span> shop.casing.lab`},
           {t:``},
           {t:`<span class="cm">──── the server replies ────</span>`},
           {t:`<span class="kw">HTTP/1.1</span> <span class="num">200 OK</span>`},
@@ -5113,9 +5113,9 @@ foundations:{
   nodes:[
     { id:"you", kind:"you", label:"You", sub:"a browser and curiosity", note:"Everything starts from the outside, with nothing more than what any visitor has." },
     { id:"org", kind:"org", label:"Aperture", sub:"sells cameras online", note:"The company. Recon starts from its name: its website, its brands, its job ads, its code on GitHub." },
-    { id:"dom", kind:"domain", label:"strexca.lab", sub:"the shop's brand domain", note:"The domain behind the storefront. Companies often run shops under a brand name that differs from the company name." },
-    { id:"shop", kind:"subdomain", label:"shop.strexca.lab", sub:"the storefront", layer:0, note:"The name you type in the browser. [[dns]] turns it into an address." },
-    { id:"ip", kind:"ip", label:"203.0.113.10", sub:"web server", note:"The machine answering for shop.strexca.lab. 203.0.113.x is a range reserved for documentation, so it points nowhere real." },
+    { id:"dom", kind:"domain", label:"casing.lab", sub:"the shop's brand domain", note:"The domain behind the storefront. Companies often run shops under a brand name that differs from the company name." },
+    { id:"shop", kind:"subdomain", label:"shop.casing.lab", sub:"the storefront", layer:0, note:"The name you type in the browser. [[dns]] turns it into an address." },
+    { id:"ip", kind:"ip", label:"203.0.113.10", sub:"web server", note:"The machine answering for shop.casing.lab. 203.0.113.x is a range reserved for documentation, so it points nowhere real." },
     { id:"p443", kind:"port", label:"443 · HTTPS", sub:"nginx in front of app.py", layer:3, note:"The open door. Port 443 speaks [[https]]: the request travels encrypted, then gets decrypted on the server." },
     { id:"search", kind:"endpoint", label:"GET /search?q=lens", sub:"your search box", layer:2, note:"Your words leave the browser here, in the q [[parameter]]. In this tour the server handles them safely. In every other lab, this is the spot where things go wrong." },
     { id:"app", kind:"internal", label:"app.py · 10.0.1.5", sub:"the program deciding", layer:4, note:"The application code. It sits on the [[internal network]], reachable only through the front door." },
@@ -5129,8 +5129,8 @@ foundations:{
   ],
   boundary:5,
   steps:[
-    { title:"Start from a name", text:"A hunter starts with the company: **Aperture**. What domains does it own? The shop lives on **strexca.lab**, a brand name. Finding every [[domain]] a company owns is the first job of [[recon]].", focus:["you", "org", "dom"] },
-    { title:"From a name to a machine", text:"**shop.strexca.lab** is a [[subdomain]]. Your browser asks [[dns]] for its address and gets **203.0.113.10**. That number is the machine you are really talking to.", focus:["dom", "shop", "ip"] },
+    { title:"Start from a name", text:"A hunter starts with the company: **Aperture**. What domains does it own? The shop lives on **casing.lab**, a brand name. Finding every [[domain]] a company owns is the first job of [[recon]].", focus:["you", "org", "dom"] },
+    { title:"From a name to a machine", text:"**shop.casing.lab** is a [[subdomain]]. Your browser asks [[dns]] for its address and gets **203.0.113.10**. That number is the machine you are really talking to.", focus:["dom", "shop", "ip"] },
     { title:"Find the open door", text:"The machine listens on [[port]] 443, the door for [[https]]. A scan of a real target lists every open port, and each one is a program that could have a bug.", focus:["ip", "p443"] },
     { title:"Find where your input goes", text:"Type a search and watch the Network tab of [[devtools]]: the page calls **/search?q=lens**. That [[parameter]] carries your words into the app. Hunters collect every [[endpoint]] like this one.", focus:["p443", "search"] },
     { title:"Behind the counter", text:"Past the [[trust boundary]], app.py builds a [[sql]] query and the [[database]] answers. You never see these boxes directly. The other labs are about making your input reach them in a way the developer did not plan.", focus:["search", "app", "db"] }
@@ -5144,8 +5144,8 @@ sqli:{
   nodes:[
     { id:"org", kind:"org", label:"Aperture", sub:"camera shop" },
     { id:"d1", kind:"domain", label:"aperture.lab", sub:"corporate site" },
-    { id:"d2", kind:"domain", label:"strexca.lab", sub:"shop brand", note:"Found in the shop's footer and in its HTTPS certificate. Same company, second domain, second attack surface." },
-    { id:"shop", kind:"subdomain", label:"shop.strexca.lab", sub:"storefront", layer:0 },
+    { id:"d2", kind:"domain", label:"casing.lab", sub:"shop brand", note:"Found in the shop's footer and in its HTTPS certificate. Same company, second domain, second attack surface." },
+    { id:"shop", kind:"subdomain", label:"shop.casing.lab", sub:"storefront", layer:0 },
     { id:"ip", kind:"ip", label:"203.0.113.10", sub:"nginx + app.py" },
     { id:"p443", kind:"port", label:"443 · HTTPS", layer:3 },
     { id:"page", kind:"endpoint", label:"GET /search", sub:"the page you see", layer:1 },
@@ -5160,8 +5160,8 @@ sqli:{
   ],
   boundary:5,
   steps:[
-    { title:"Two domains, one company", text:"The corporate site is **aperture.lab**, but the shop runs on **strexca.lab**. A hunter reads the footer, the privacy page and the [[certificate transparency]] logs to find every [[domain]] in [[scope]].", focus:["org", "d1", "d2"] },
-    { title:"The storefront", text:"**shop.strexca.lab** resolves to one machine with one open door, 443. Small surface, so the interesting part will be inside the app.", focus:["shop", "ip", "p443"] },
+    { title:"Two domains, one company", text:"The corporate site is **aperture.lab**, but the shop runs on **casing.lab**. A hunter reads the footer, the privacy page and the [[certificate transparency]] logs to find every [[domain]] in [[scope]].", focus:["org", "d1", "d2"] },
+    { title:"The storefront", text:"**shop.casing.lab** resolves to one machine with one open door, 443. Small surface, so the interesting part will be inside the app.", focus:["shop", "ip", "p443"] },
     { title:"The hidden API", text:"The search page looks static. [[devtools]] shows the truth: every keystroke calls **/api/search?q=**. Hunters test the [[api]] directly, because the page often hides what the API accepts.", focus:["page", "api"] },
     { title:"One quote, one error", text:"Send a single `'`. The API answers 500 with **sqlite3.OperationalError**. Your quote closed the developer's string early: the value is part of the query. That is [[sql injection]].", focus:["api"] },
     { title:"Pick the prize", text:"Error messages name the [[database]]: SQLite, file shop.db. Products are public, so they are worth nothing. The **users** table is the goal, and UNION SELECT can append its rows to the search results.", focus:["api", "db"] }
@@ -5189,12 +5189,12 @@ sqli:{
   nodes:[
     { id:"you", kind:"you", label:"You", sub:"crafting a link" },
     { id:"org", kind:"org", label:"Aperture", sub:"camera shop" },
-    { id:"dom", kind:"domain", label:"strexca.lab" },
-    { id:"shop", kind:"subdomain", label:"shop.strexca.lab", sub:"storefront" },
+    { id:"dom", kind:"domain", label:"casing.lab" },
+    { id:"shop", kind:"subdomain", label:"shop.casing.lab", sub:"storefront" },
     { id:"ip", kind:"ip", label:"203.0.113.10" },
     { id:"p443", kind:"port", label:"443 · HTTPS", layer:3 },
     { id:"search", kind:"endpoint", label:"GET /search?q=", sub:"echoes q into the HTML", layer:4, mark:"weak", note:"The server writes your search into the page without escaping it: 1 result for \"<your text>\". If your text is HTML, the browser builds it as HTML." },
-    { id:"victim", kind:"internal", label:"A shopper's browser", sub:"logged in to the shop", layer:6, note:"The code runs here, in someone else's browser, with their session on shop.strexca.lab." },
+    { id:"victim", kind:"internal", label:"A shopper's browser", sub:"logged in to the shop", layer:6, note:"The code runs here, in someone else's browser, with their session on shop.casing.lab." },
     { id:"session", kind:"data", label:"Their session", sub:"cookies · account · cart", mark:"goal", note:"Script on the shop's [[origin]] can read the page, act as the user, and send data out." }
   ],
   links:[
@@ -5228,7 +5228,7 @@ sqli:{
   nodes:[
     { id:"you", kind:"you", label:"You", sub:"crafting a link" },
     { id:"org", kind:"org", label:"Aperture" },
-    { id:"shop", kind:"subdomain", label:"shop.strexca.lab" },
+    { id:"shop", kind:"subdomain", label:"shop.casing.lab" },
     { id:"ip", kind:"ip", label:"203.0.113.10", note:"The server only ever sees /search. It has no idea what follows the #." },
     { id:"page", kind:"endpoint", label:"/search#<fragment>", sub:"the URL you send", layer:0, note:"The [[fragment]] stays in the browser. Server logs, proxies and WAFs never see it." },
     { id:"js", kind:"endpoint", label:"search.js", sub:"el.innerHTML = hash", layer:1, mark:"weak", note:"The [[sink]]. innerHTML builds whatever HTML it is given. The developer meant to show a word and wrote a parser call instead." },
@@ -5256,7 +5256,7 @@ sqli:{
   nodes:[
     { id:"you", kind:"you", label:"You" },
     { id:"org", kind:"org", label:"Aperture" },
-    { id:"shop", kind:"subdomain", label:"shop.strexca.lab" },
+    { id:"shop", kind:"subdomain", label:"shop.casing.lab" },
     { id:"edge", kind:"ip", label:"198.51.100.20", sub:"CDN + WAF edge", layer:3, note:"The name now points at the [[cdn]], whose [[waf]] inspects every request before forwarding it. Response headers like Server or Via often reveal which product it is." },
     { id:"rules", kind:"port", label:"443 · WAF rules", sub:"blocks <script, onerror…", layer:3, mark:"weak", note:"A blocklist: it rejects requests containing known bad strings. HTML has far more ways to run code than any list can name." },
     { id:"origin", kind:"internal", label:"203.0.113.10", sub:"the real origin server", note:"The shop's own server, behind the edge. Sometimes it is reachable directly, which skips the WAF entirely." },
@@ -5270,7 +5270,7 @@ sqli:{
   ],
   boundary:4,
   steps:[
-    { title:"Spot the edge", text:"Look up shop.strexca.lab: it resolves to a [[cdn]] range, and a blocked request returns a WAF error page. A [[waf]] is in the way.", focus:["shop", "edge"] },
+    { title:"Spot the edge", text:"Look up shop.casing.lab: it resolves to a [[cdn]] range, and a blocked request returns a WAF error page. A [[waf]] is in the way.", focus:["shop", "edge"] },
     { title:"Map the filter", text:"Send pieces one at a time: `<b>`, `<script>`, `onerror=`, `<svg>`. Note which get blocked. You are drawing the blocklist from the outside.", focus:["you", "rules"] },
     { title:"Find what the list forgot", text:"The list names some tags and handlers. HTML has dozens more. A tag or event the list never heard of passes straight through to the same reflection.", focus:["rules", "search"] },
     { title:"The bug never moved", text:"The fix belongs in the app: escape the output. The WAF only guesses what an attack looks like.", focus:["search", "session"] }
@@ -5565,7 +5565,7 @@ components:{
     steps:[
       { title:"A framework inside the app", text:"The portal's own code was not the problem. Struts, a [[dependency]], was.", focus:["lib"] },
       { title:"A public bug with a public fix", text:"The [[cve]] and its [[patch]] were public in March 2017. Attackers scanned for servers still running the old version.", focus:["adv", "lib"] },
-      { title:"Months of access", text:"The intrusion went unnoticed for 76 days. The STREXCA logging lab tells that part of the story.", focus:["viewers"] }
+      { title:"Months of access", text:"The intrusion went unnoticed for 76 days. The Casing logging lab tells that part of the story.", focus:["viewers"] }
     ],
     sources:[
       { label:"US House Oversight Committee report (PDF)", url:"https://oversight.house.gov/wp-content/uploads/2018/12/Equifax-Report.pdf" },
@@ -5777,7 +5777,7 @@ const MAP_EXTRA = {
   },
   "xss-waf":{
     net:{ edge:"198.51.100.0/24", inside:"203.0.113.0/24" },
-    tags:{ edge:["AS64502 · CDN", "server: edge-waf"], rules:["blocks script, onerror, svg", "403 + rule id"], origin:["origin.strexca.lab"], search:["GET · q= · reflected"] },
+    tags:{ edge:["AS64502 · CDN", "server: edge-waf"], rules:["blocks script, onerror, svg", "403 + rule id"], origin:["origin.casing.lab"], search:["GET · q= · reflected"] },
     icons:{ edge:"cloud", rules:"shield", origin:"server", session:"key" },
     logic:[ { text:"The WAF guesses from outside. The app still trusts what reaches it.", near:"search" } ]
   },
@@ -5970,7 +5970,7 @@ const CARD = {
 
 /* ════════════════════════════════════════════════════════════════════
    EXTERNAL LABS. The "infinite labs" seam. A lab file is a plain .js
-   that calls STREXCA.registerLab({...}). It is validated against the lab
+   that calls CASING.registerLab({...}). It is validated against the lab
    contract, including a real smoke run of analyze/layerState/render, 
    before it joins the catalog. See docs/AUTHORING.md.
    ════════════════════════════════════════════════════════════════════ */
@@ -6218,7 +6218,7 @@ function showLabErrors(title, errs){
   document.body.appendChild(w);
 }
 
-/* Runs a lab file's code. The file must call STREXCA.registerLab(lab).
+/* Runs a lab file's code. The file must call CASING.registerLab(lab).
    A lab file is LOCAL CODE with the page's full privileges. Validation
    checks the shape of a lab and nothing about its safety. Only load files you trust. */
 function loadLabText(code, name){
@@ -6227,7 +6227,7 @@ function loadLabText(code, name){
   const onErr = e => { if (!(e.target && e.target.src)) runErr = e.message || "script error"; };
   window.addEventListener("error", onErr);
   const s = document.createElement("script");
-  s.textContent = code + `\n//# sourceURL=${name || "strexca-lab-file.js"}`;
+  s.textContent = code + `\n//# sourceURL=${name || "casing-lab-file.js"}`;
   document.head.appendChild(s);
   window.removeEventListener("error", onErr);
   if (runErr){
@@ -6238,10 +6238,10 @@ function loadLabText(code, name){
     return;
   }
   if (LABS.length === before)
-    showLabErrors("Lab file did not register", ["The file ran but never called STREXCA.registerLab(lab). Wrap your lab object in that call. See templates/lab-template.js."]);
+    showLabErrors("Lab file did not register", ["The file ran but never called CASING.registerLab(lab). Wrap your lab object in that call. See templates/lab-template.js."]);
 }
 
-window.STREXCA = {
+window.CASING = {
   labs: LABS,
   registerLab(lab, opts = {}){
     if (BUILTIN_IDS.has(lab?.id)){
@@ -6312,7 +6312,7 @@ function buildLab(id, mode){
   el("mapBtn").hidden = !LAB.map;
   {
     const sv = sevOf(LAB), sheet = LABS.indexOf(LAB);
-    el("titleBlock").innerHTML = `<div class="brandc">STREXCA</div><div><span class="k">sheet</span>${esc(LAB.code)}</div><div><span class="k">no.</span>${String(sheet < 0 ? 0 : sheet).padStart(2, "0")} / ${String(LABS.length - 1).padStart(2, "0")}</div>
+    el("titleBlock").innerHTML = `<div class="brandc">Casing</div><div><span class="k">sheet</span>${esc(LAB.code)}</div><div><span class="k">no.</span>${String(sheet < 0 ? 0 : sheet).padStart(2, "0")} / ${String(LABS.length - 1).padStart(2, "0")}</div>
       <div class="wide"><span class="k">title</span>${esc(LAB.title)}</div>
       <div><span class="k">category</span>${esc(LAB.cat)}</div><div><span class="k">severity</span>${sv ? esc(sv[0] + " " + sv[1]) : "n/a"}</div><div><span class="k">level</span>${esc(LAB.difficulty)}</div>`;
   }
@@ -6915,7 +6915,7 @@ function run(q, opts = {}){
 
 /* ══ VIRTUAL INTERCEPT ═══════════════════════════════════════════════
    Burp-style request editing, scoped to the lab's simulated request.
-   STREXCA makes no network calls at all: "intercepting" means pausing
+   Casing makes no network calls at all: "intercepting" means pausing
    the virtual request the lab already renders on its wire layer. The
    student edits the raw bytes (URL-encoding and all), sends, and every
    layer re-derives from those bytes exactly as a real server would
@@ -7187,14 +7187,14 @@ function buildHome(){
         sub:`Same labs, flipped. You have seen the payload cross the boundary; now pick the patch that stops it. A patch only counts when <b>every attack vector dies</b>. The popular fixes that do not hold fail on screen, with the reason.`,
         cta1: "Patch the SQL injection" }
     : { mark:"Sheet 00 · Index of labs",
-        h:`See <em>why</em> a vulnerability works, layer by layer.`,
-        sub:`Every lab is a small working app cut into seven layers: the page, the browser code, the network, the server, the database. Each layer shows your input as you type. Type the payload yourself or intercept the request. Hints and an explanation come with every lab, and the <b>Map</b> view shows the target the way a bug hunter draws it.`,
+        h:`Case the target, then watch your payload <em>break in</em>, layer by layer.`,
+        sub:`Casing is what a burglar does before a job: walk the building, find the door that does not lock. Here the building is a web app. Every lab is a small working app cut into seven layers: the page, the browser code, the network, the server, the database. Each layer shows your input as you type. Type the payload yourself or intercept the request. Hints and an explanation come with every lab, and the <b>Map</b> view shows the target the way a bug hunter draws it.`,
         cta1: "Start with Foundations" };
   const firstDef = LABS.find(l => l.defense);
 
   el("home").innerHTML = `
   <header class="homebar">
-    <div class="brand"><b>STREXCA</b><span class="v">v0.3 · open source</span></div>
+    <div class="brand"><b>Casing</b><span class="v">v0.3 · open source</span></div>
     <span class="hsep"></span>
     <span class="callout htag">web security, in cross-section</span>
     <div class="push">
@@ -7242,7 +7242,7 @@ function buildHome(){
       <button class="labcard addlab" id="addLabBtn" type="button">
         <div class="lc-top"><span class="lc-code">＋</span></div>
         <div class="lc-title">Load a lab file</div>
-        <div class="lc-blurb">Drop or pick a <code>…lab.js</code> written in the STREXCA lab format. It's validated (and smoke-run) on load. Written for humans and AI authors alike: see <a href="docs/AUTHORING.md">the authoring guide</a>.</div>
+        <div class="lc-blurb">Drop or pick a <code>…lab.js</code> written in the Casing lab format. It's validated (and smoke-run) on load. Written for humans and AI authors alike: see <a href="docs/AUTHORING.md">the authoring guide</a>.</div>
         <div class="lc-strip"><span class="lc-go">Authoring docs ›</span></div>
       </button>
     </div></section>
@@ -7250,19 +7250,19 @@ function buildHome(){
       <button class="labcard addlab" id="shelfBtn" type="button">
         <div class="lc-top"><span class="lc-code">☁</span></div>
         <div class="lc-title">Browse a community catalog</div>
-        <div class="lc-blurb">Fetch a published <code>catalog.json</code>, verify each lab file's SHA-256 against its entry, and run it inside a sandboxed worker, no DOM, no storage, sanitized output. The only network STREXCA ever does, and only when you ask.</div>
+        <div class="lc-blurb">Fetch a published <code>catalog.json</code>, verify each lab file's SHA-256 against its entry, and run it inside a sandboxed worker, no DOM, no storage, sanitized output. The only network Casing ever does, and only when you ask.</div>
         <div class="lc-strip"><span class="lc-go">Open the shelf ›</span></div>
       </button>
     </div></section>
 ${defending ? "" : `    <section class="notes" id="track-how">
-  <h2>How STREXCA works</h2>
-  <p class="lede">STREXCA turns a vulnerable app into a cross-section you fly through: seven planes stacked in depth, all rendering the same request at once. Seventeen labs ship in this file, Foundations, the OWASP Top 10, the injection set, and the access-control set, and the catalog takes any number more: a lab file is a plain <code>.js</code> away (see the authoring guide). The same instrument teaches every bug class without changing its rules.</p>
+  <h2>How Casing works</h2>
+  <p class="lede">Casing turns a vulnerable app into a cross-section you fly through: seven planes stacked in depth, all rendering the same request at once. Seventeen labs ship in this file, Foundations, the OWASP Top 10, the injection set, and the access-control set, and the catalog takes any number more: a lab file is a plain <code>.js</code> away (see the authoring guide). The same instrument teaches every bug class without changing its rules.</p>
 
   <h3>These are real labs you can break</h3>
   <p>Every attack lab carries <b>objectives</b> in the side rail. Phases of the actual attack, from “break the literal” to “exfiltrate the table.” You complete them by making the engine say so, which means <em>typing the payload yourself</em> (or editing the raw request. More on that below). Hints reveal progressively, rung by rung, and the final rung shows the payload, but a solve earned that way is labeled. The preset that completes the final objective stays locked until you've solved the lab. Progress persists in your browser.</p>
 
   <h3>Now in two directions</h3>
-  <p>The <b>Attacker</b> tab is the classic STREXCA: type the payload, watch it cross. The <b>Defender</b> tab flips every lab that carries defense data: deploy a candidate patch, parameterize the query, escape the output, check the owner, verify the signature, and it is <em>actually applied</em>: honest traffic keeps flowing through every real fix, attacks die at their layer (the surface stays live so you can keep probing), and if a payload still burns through, the verdict says <b>bypassed</b>. The engine also runs the full attack battery against your choice. A patch only counts when every vector dies, and the tempting non-fixes (hide the errors, add LIMIT 1, put quotes around it) fail on screen, with the reason.</p>
+  <p>The <b>Attacker</b> tab is the classic Casing: type the payload, watch it cross. The <b>Defender</b> tab flips every lab that carries defense data: deploy a candidate patch, parameterize the query, escape the output, check the owner, verify the signature, and it is <em>actually applied</em>: honest traffic keeps flowing through every real fix, attacks die at their layer (the surface stays live so you can keep probing), and if a payload still burns through, the verdict says <b>bypassed</b>. The engine also runs the full attack battery against your choice. A patch only counts when every vector dies, and the tempting non-fixes (hide the errors, add LIMIT 1, put quotes around it) fail on screen, with the reason.</p>
 
   <h3>The one rule that makes it teach</h3>
   <p>Every byte that originated from the student is drawn in <b style="color:var(--taint)">amber</b>, at every layer, without exception. Nothing else in the interface is warm. You track your own payload from keystroke to query string to parser to DOM without being told where to look, and the moment amber stops being <em>data</em> and becomes <em>syntax</em> (SQL) or <em>markup</em> (HTML) is visible on screen.</p>
@@ -7287,10 +7287,10 @@ ${defending ? "" : `    <section class="notes" id="track-how">
   </ul>
 
   <h3>The engine is honest</h3>
-  <p>Under the surface, each lab runs a real analysis of what you typed. The XSS engine tokenizes the payload and distinguishes what auto-fires when server-reflected versus when written through <code>innerHTML</code>. The SQL lexer computes quote balance and comment offsets. The crypto lab runs a genuine MD5 (RFC 1321) against a wordlist hashed at load. The SSRF lab canonicalizes IPs, decimal, hex, octal-dropped, IPv6-mapped, before classifying them. The command-injection scanner tracks quote state the way the shell does; the traversal lab resolves paths with real <code>..</code> semantics; the CSRF lab parses your attack page for form, action, auto-submit and amount. And the <b>intercept</b> toggle pauses the lab's <em>virtual</em> request so you can edit the raw bytes Burp-style. Nothing actually executes. The <code>alert()</code> on the surface is a simulated dialog once the engine has proven the vector would fire. Same philosophy everywhere: real reasoning, simulated effect. STREXCA itself makes zero network requests.</p>
+  <p>Under the surface, each lab runs a real analysis of what you typed. The XSS engine tokenizes the payload and distinguishes what auto-fires when server-reflected versus when written through <code>innerHTML</code>. The SQL lexer computes quote balance and comment offsets. The crypto lab runs a genuine MD5 (RFC 1321) against a wordlist hashed at load. The SSRF lab canonicalizes IPs, decimal, hex, octal-dropped, IPv6-mapped, before classifying them. The command-injection scanner tracks quote state the way the shell does; the traversal lab resolves paths with real <code>..</code> semantics; the CSRF lab parses your attack page for form, action, auto-submit and amount. And the <b>intercept</b> toggle pauses the lab's <em>virtual</em> request so you can edit the raw bytes Burp-style. Nothing actually executes. The <code>alert()</code> on the surface is a simulated dialog once the engine has proven the vector would fire. Same philosophy everywhere: real reasoning, simulated effect. Casing itself makes zero network requests.</p>
 
   <h3>Infinite labs, humans and AI alike</h3>
-  <p>A lab is data: layers, presets, a pure <code>analyze()</code>, per-layer renderers, objectives, hints. One contract, validated and smoke-run on load. <code>STREXCA.registerLab()</code> (exposed to lab files, documented in <code>docs/AUTHORING.md</code>) is the seam: drop a lab file onto the catalog to add it, or pull one from a community catalog (hash-verified, sandboxed). That makes every workflow real, “build me a lab from this HackerOne report,” “harder XSS please,” “show me how this code gets exploited”, because the format, the validator, and the golden examples are all a person or an AI needs to author in this style.</p>
+  <p>A lab is data: layers, presets, a pure <code>analyze()</code>, per-layer renderers, objectives, hints. One contract, validated and smoke-run on load. <code>CASING.registerLab()</code> (exposed to lab files, documented in <code>docs/AUTHORING.md</code>) is the seam: drop a lab file onto the catalog to add it, or pull one from a community catalog (hash-verified, sandboxed). That makes every workflow real, “build me a lab from this HackerOne report,” “harder XSS please,” “show me how this code gets exploited”, because the format, the validator, and the golden examples are all a person or an AI needs to author in this style.</p>
 </section>`}
 
     <footer class="home-foot">Runs entirely in your browser. Payloads are analyzed, never executed · progress lives in localStorage</footer>
@@ -7353,7 +7353,7 @@ addEventListener("drop", e => {
 
 
 /* ══ COMMUNITY SHELF + SANDBOX ═══════════════════════════════════════
-   The only intentional network feature in STREXCA: an OPT-IN shelf that
+   The only intentional network feature in Casing: an OPT-IN shelf that
    fetches a published catalog.json, verifies each lab file's SHA-256
    against its catalog entry, and runs the file inside a Web Worker
    no DOM, no localStorage, no same-origin access. Everything a lab
@@ -7406,7 +7406,7 @@ const LABS = WLABS;                    // validateLab's id-uniqueness check read
 const validateLab = (${validateSrc});
 const CACHE = new Map();
 const post = m => self.postMessage(m);
-self.STREXCA = {
+self.CASING = {
   registerLab(lab){
     try {
       if (BUILTIN_IDS.has(lab && lab.id)){ REG_ERR = ['id "' + (lab && lab.id) + '" is reserved by a built-in lab']; return false; }
@@ -7436,7 +7436,7 @@ self.onmessage = (e) => {
       REG_ERR = null; LAB = null; WLABS.length = 0; CACHE.clear();
       try { (0, eval)(m.code + "\\n//# sourceURL=" + (m.name || "sandboxed-lab.js")); }
       catch (err){ post({ type:"fatal", error:"lab file threw while evaluating: " + (err && err.message) }); return; }
-      if (!LAB){ post({ type:"fatal", error: REG_ERR ? "validation failed: " + REG_ERR.join(" · ") : "the file ran but never called STREXCA.registerLab(lab)" }); return; }
+      if (!LAB){ post({ type:"fatal", error: REG_ERR ? "validation failed: " + REG_ERR.join(" · ") : "the file ran but never called CASING.registerLab(lab)" }); return; }
       if (LAB.domMode){ post({ type:"fatal", error:"domMode labs need a live DOM. A sandboxed lab can't use it (see AUTHORING.md)" }); return; }
       const D = LAB.defense;
       const snapshot = {
@@ -7579,15 +7579,15 @@ function loadLabSandboxed(code, name, verified){
 }
 
 /* ── the shelf modal ── */
-const DEFAULT_CATALOG = "https://fakih-hamid.github.io/Strexca/labs/catalog.json";
+const DEFAULT_CATALOG = "https://fakih-hamid.github.io/Casing/labs/catalog.json";
 function openShelf(){
   const w = document.createElement("div");
   w.className = "modalwrap";
   w.innerHTML = `<div class="modalbox shelfbox">
     <h3>Community shelf</h3>
-    <p class="shelfnote">Loading from here is the <b>only network STREXCA ever does</b>, and only because you asked. Every entry is <b>SHA-256 verified</b> against its catalog entry and runs inside a <b>sandboxed worker</b>, no DOM, no storage, sanitized output. Files without a published hash are refused.</p>
+    <p class="shelfnote">Loading from here is the <b>only network Casing ever does</b>, and only because you asked. Every entry is <b>SHA-256 verified</b> against its catalog entry and runs inside a <b>sandboxed worker</b>, no DOM, no storage, sanitized output. Files without a published hash are refused.</p>
     <label class="shelflbl" for="shelfUrl">Catalog URL. A published catalog.json</label>
-    <input class="shelfurl" id="shelfUrl" spellcheck="false" value="${esc(localStorage.getItem("strexca.catalog.url") || DEFAULT_CATALOG)}">
+    <input class="shelfurl" id="shelfUrl" spellcheck="false" value="${esc(localStorage.getItem("casing.catalog.url") || DEFAULT_CATALOG)}">
     <div class="shelfrow">
       <button class="mok" id="shelfGo">Fetch catalog</button>
       <button class="mghost" id="shelfClose">Close</button>
@@ -7608,8 +7608,8 @@ async function fetchCatalog(url, listEl){
     const res = await fetch(url, { cache:"no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status + " " + res.statusText);
     const cat = await res.json();
-    if (!Array.isArray(cat.labs)) throw new Error("that JSON has no labs[] array. Is it a STREXCA catalog?");
-    localStorage.setItem("strexca.catalog.url", url);
+    if (!Array.isArray(cat.labs)) throw new Error("that JSON has no labs[] array. Is it a Casing catalog?");
+    localStorage.setItem("casing.catalog.url", url);
     listEl.innerHTML = cat.labs.map((e, i) => `<div class="shelfitem">
       <div class="si-top"><b>${esc(e.title || e.id || "?")}</b><span class="si-diff">${esc(e.difficulty || "")}</span></div>
       <div class="si-blurb">${esc(e.blurb || "")}</div>
@@ -7620,7 +7620,7 @@ async function fetchCatalog(url, listEl){
     listEl.querySelectorAll("button[data-i]").forEach(b =>
       b.addEventListener("click", () => loadFromShelf(cat.labs[+b.dataset.i], url, b)));
   } catch (err){
-    listEl.innerHTML = `<div class="shelfempty bad">Couldn't load the catalog: ${esc(err.message)}<br><span class="shelfsub">(over file:// most origins refuse fetches; serve STREXCA over http, or drag the lab file in yourself)</span></div>`;
+    listEl.innerHTML = `<div class="shelfempty bad">Couldn't load the catalog: ${esc(err.message)}<br><span class="shelfsub">(over file:// most origins refuse fetches; serve Casing over http, or drag the lab file in yourself)</span></div>`;
   }
 }
 async function loadFromShelf(entry, catUrl, btn){

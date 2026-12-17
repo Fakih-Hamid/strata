@@ -1,14 +1,14 @@
-# Authoring STREXCA labs
+# Authoring Casing labs
 
 This guide is for two authors at once: a human writing a lab by hand, and
 an AI asked to produce one ("build me a lab from this HackerOne report",
 "give me a harder XSS lab"). Both work from the same contract, the same
-helpers, the same validator. If you can make `STREXCA.registerLab()` accept
+helpers, the same validator. If you can make `CASING.registerLab()` accept
 your object, your lab is done. It appears in the catalog, runs in the
 7-plane instrument, carries objectives and hints, and works with
 intercept mode.
 
-A lab file is **a plain `.js` file that calls `STREXCA.registerLab({...})`**.
+A lab file is **a plain `.js` file that calls `CASING.registerLab({...})`**.
 Load it by dropping it onto the catalog page (or *Your labs → Load a lab
 file*). The validator smoke-runs your engine before the lab is accepted.
 
@@ -19,7 +19,7 @@ file*). The validator smoke-runs your engine before the lab is accepted.
 > built-in shelf: the shelf hash-verifies and sandboxes. A file you drop
 > in by hand does neither.
 
-The best documentation is the source: `strexca.html` contains 17 golden-reference
+The best documentation is the source: `casing.html` contains 17 golden-reference
 labs. Read `LAB_SQLI` (the canonical attack lab), `LAB_FOUNDATIONS` (a guided
 tour, not an attack), and `LAB_SSRF` (free-typed engine with real parsing).
 
@@ -50,7 +50,7 @@ the dashed **trust boundary** membrane floats by convention.
 ## 2. The contract
 
 ```js
-STREXCA.registerLab({
+CASING.registerLab({
   // ── identity (required) ─────────────────────────────────────────
   id: "my-lab",              // lowercase slug, unique, 2–32 chars
   code: "A01",               // short badge (OWASP id, "LAB 07", …)
@@ -161,7 +161,7 @@ tells the bug's story at a glance.
 ### `render[i](a)`: building layer content
 
 Return an HTML string. Helpers are available as globals (also exported on
-`STREXCA.helpers`): `esc`, `taint`, `taintMarkup`, `codeLines`, `note`,
+`CASING.helpers`): `esc`, `taint`, `taintMarkup`, `codeLines`, `note`,
 `explain`, `kv`, `field`, `siteFrame`, `productCard`, `safeRender`,
 `buildDomTree`, `intendedVsParsed`, `vectorList`, `alertSim`, `scanVectors`,
 `wafScan`, `md5`, `clip`, `plural`.
@@ -213,7 +213,7 @@ student nothing to click). Convention: `defaultQ` equals the first
 objectives complete when the *engine* says so, whichever way the input
 arrived. A full set of objectives counts as a **clean solve** only if the
 completing run was typed or intercepted; presets/hints yield "Solved ·
-hints". Progress persists in `localStorage` (`strexca.progress.v1`).
+hints". Progress persists in `localStorage` (`casing.progress.v1`).
 
 Write 2–4 steps that mirror the real attack: recon → first effect →
 impact. Hints escalate: nudge toward a layer → describe the technique →
@@ -298,7 +298,7 @@ map: {
   intro:  "One or two sentences on what this board shows.",
   nodes: [
     { id:"org",  kind:"org",       label:"Aperture" },
-    { id:"shop", kind:"subdomain", label:"shop.strexca.lab", layer:0 },
+    { id:"shop", kind:"subdomain", label:"shop.casing.lab", layer:0 },
     { id:"api",  kind:"endpoint",  label:"GET /api/search?q=", sub:"called by search.js",
       layer:4, mark:"weak", note:"Why this box matters, for a beginner." },
     { id:"db",   kind:"data",      label:"shop.db", sub:"products · users", layer:6, mark:"goal" }
@@ -344,7 +344,7 @@ map: {
 ## 3. Validation & the dev loop
 
 1. Copy `templates/lab-template.js`, fill it in.
-2. Open `strexca.html`, drop your file on the catalog (or *Load a lab file*).
+2. Open `casing.html`, drop your file on the catalog (or *Load a lab file*).
 3. The validator checks structure AND smoke-runs the whole engine, not
    just on `defaultQ`, but on **every preset and a battery of hostile
    probes** (`""`, `<`, `'`, `"`, `//`, a long string). For each probe it
@@ -370,20 +370,20 @@ inside a **sandboxed worker**, no DOM, no `localStorage`, no network from
 the lab, and everything it renders is sanitized on the way back in. For
 sandbox compatibility: no `domMode`, and custom `wire.build`/`parse`
 disable intercept (the standard wire types work). The worker ships the
-helper surface of `STREXCA.helpers` plus the engine internals labs sometimes reach for (`shellScan`, `csrfScan`, `parseIPv4`, `classifyHost`, `hostOf`, `normalizePath`, `resolveUnder`, …).
+helper surface of `CASING.helpers` plus the engine internals labs sometimes reach for (`shellScan`, `csrfScan`, `parseIPv4`, `classifyHost`, `hostOf`, `normalizePath`, `resolveUnder`, …).
 
 **Optional CLI** (the app itself never needs it):
 
 ```sh
-node scripts/strexca.mjs new my-lab       # scaffold from the template
-node scripts/strexca.mjs validate labs/my-lab.lab.js
-node scripts/strexca.mjs catalog          # refresh labs/catalog.json hashes
+node scripts/casing.mjs new my-lab       # scaffold from the template
+node scripts/casing.mjs validate labs/my-lab.lab.js
+node scripts/casing.mjs catalog          # refresh labs/catalog.json hashes
 ```
 
 Add `?perf` to the URL for the timing HUD if you want to see what your
 `analyze`/renders cost.
 
-## 4. Style guide (the STREXCA voice)
+## 4. Style guide (the Casing voice)
 
 - **Terse, concrete, second person.** "Your `'` closed the literal the
   developer opened." Not: "In this section we will explore…"
@@ -400,7 +400,7 @@ Add `?perf` to the URL for the timing HUD if you want to see what your
 
 ## 5. AI authoring recipe
 
-You are an AI writing a STREXCA lab. Work like this:
+You are an AI writing a Casing lab. Work like this:
 
 1. **Read the references first**: this file, `templates/lab-template.js`,
    one golden lab that matches your bug class (`LAB_SQLI` for injection,
@@ -413,7 +413,7 @@ You are an AI writing a STREXCA lab. Work like this:
    the input. Then `layerState`, then the seven renders, then trace,
    verdict, challenge, wire. Presets last (and mark the answer
    `spoiler:true`).
-4. **Validate in a loop**: write the file, load it in `strexca.html`,
+4. **Validate in a loop**: write the file, load it in `casing.html`,
    fix every validator error, then *play the lab end to end* and fix
    every objective whose `test` doesn't fire when it should.
 5. **Self-review against the checklist** below before handing it over.
@@ -427,7 +427,7 @@ of prose with no engine, and forgetting to name the fix.
 ### Worked prompts
 
 - *From a report:* "Here is a vulnerability report: ⟨paste⟩. Build a
-  STREXCA lab that reproduces what the reporter did, layer by layer, with
+  Casing lab that reproduces what the reporter did, layer by layer, with
   objectives matching the report's reproduction steps."
 - *Harder variant:* "Here is lab X. Build a harder version: keep the
   same bug class and instrument, add ⟨a defense to bypass / a constraint
@@ -446,4 +446,4 @@ of prose with no engine, and forgetting to name the fix.
 - [ ] Taint signature tells the story in cross-section view
 - [ ] The one-line fix is named on the right layer
 - [ ] Intercept mode works (or is deliberately `fragment`/`offline`)
-- [ ] Trace, verdict and notes read in the STREXCA voice
+- [ ] Trace, verdict and notes read in the Casing voice

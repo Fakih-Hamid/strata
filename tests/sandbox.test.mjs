@@ -5,7 +5,7 @@
 import { readFileSync } from "node:fs";
 import * as vm from "node:vm";
 
-const html = readFileSync(new URL("../strexca.html", import.meta.url).pathname, "utf8");
+const html = readFileSync(new URL("../casing.html", import.meta.url).pathname, "utf8");
 const script = html.match(/<script>\n([\s\S]*)<\/script>/)[1];
 const shellAt = script.lastIndexOf("/*", script.indexOf("SHELL. Lab-agnostic"));
 globalThis.window = globalThis;
@@ -64,7 +64,7 @@ for (const file of ["labs/xss-waf-plus.lab.js", "labs/open-redirect.lab.js"]){
 /* 3. built-in id hijack refused */
 {
   const h = mkWorker();
-  h.onmessage({ data: { cmd: "init", code: "STREXCA.registerLab({id:'sqli'})", name: "evil", builtinIds: ["sqli"] } });
+  h.onmessage({ data: { cmd: "init", code: "CASING.registerLab({id:'sqli'})", name: "evil", builtinIds: ["sqli"] } });
   ok(h.messages.some(m => m.type === "fatal" && /reserved/.test(m.error)), "builtin-id hijack refused");
 }
 
@@ -75,7 +75,7 @@ for (const file of ["labs/xss-waf-plus.lab.js", "labs/open-redirect.lab.js"]){
     try { document.title = "x"; leaked.push("document"); } catch(e){}
     try { localStorage.setItem("x","1"); leaked.push("localStorage"); } catch(e){}
     try { fetch("https://evil.example").catch(()=>{}); leaked.push("fetch"); } catch(e){}
-    STREXCA.registerLab({ id:"snooper", code:"S", cat:"x", title:"t", difficulty:"Beginner",
+    CASING.registerLab({ id:"snooper", code:"S", cat:"x", title:"t", difficulty:"Beginner",
       goal:"g", layers: [...Array(4)].map((_,i)=>({code:"L"+i,title:"a",meta:"b"})), boundary:0,
       presets:[{q:"a",label:"a"}], defaultQ:"a",
       analyze:() => ({ leaked }), layerState:() => "present",
@@ -96,7 +96,7 @@ for (const file of ["labs/xss-waf-plus.lab.js", "labs/open-redirect.lab.js"]){
    the two severity-less reference labs above would never catch. */
 {
   const s = mkWorker();
-  const sevLab = `STREXCA.registerLab({ id:"sevcheck", code:"A0", cat:"x", title:"t",
+  const sevLab = `CASING.registerLab({ id:"sevcheck", code:"A0", cat:"x", title:"t",
     difficulty:"Beginner", goal:"g", severity:["CRIT","9.8"],
     layers:[...Array(4)].map((_,i)=>({code:"L"+i,title:"a",meta:"b"})), boundary:0,
     presets:[{q:"a",label:"a"}], defaultQ:"a",

@@ -1,13 +1,13 @@
 /* ════════════════════════════════════════════════════════════════════
-   STREXCA COMMUNITY LAB, Reflected XSS behind a tag blocklist, v2.
+   CASING COMMUNITY LAB, Reflected XSS behind a tag blocklist, v2.
    The "harder XSS" variant: the obvious tags are all gone. Written as
    community-format reference: sandbox-safe (no domMode, string helpers
    only), with a defender edition. See docs/AUTHORING.md.
    ════════════════════════════════════════════════════════════════════ */
 
-const HOSTX = "hard.strexca.lab";
+const HOSTX = "hard.casing.lab";
 
-STREXCA.registerLab({
+CASING.registerLab({
   id: "xss-waf-plus",
   code: "X-01",
   cat: "Injection",

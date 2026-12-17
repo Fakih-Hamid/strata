@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* STREXCA lab CLI. Optional developer tooling, zero dependencies.
+/* Casing lab CLI. Optional developer tooling, zero dependencies.
    new       <id>          scaffold labs/<id>.lab.js from the template
    validate  <file>…       run the REAL page validator against lab files
    hash      <file>…       print SHA-256 (for catalog.json entries)
@@ -12,7 +12,7 @@ import { dirname, join, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const HTML = join(ROOT, "strexca.html");
+const HTML = join(ROOT, "casing.html");
 const [,, cmd, ...args] = process.argv;
 
 function loadEngine(){
@@ -36,25 +36,25 @@ function loadEngine(){
 if (cmd === "new"){
   const id = args[0];
   if (!id || !/^[a-z0-9][a-z0-9-]{1,31}$/.test(id)){
-    console.error("usage: strexca new <id>   (lowercase slug: letters, digits, dashes)"); process.exit(1);
+    console.error("usage: casing new <id>   (lowercase slug: letters, digits, dashes)"); process.exit(1);
   }
   const out = join(ROOT, "labs", `${id}.lab.js`);
   if (existsSync(out)){ console.error(`exists: ${out}`); process.exit(1); }
   const tpl = readFileSync(join(ROOT, "templates", "lab-template.js"), "utf8");
   writeFileSync(out, tpl.replaceAll("__LAB_ID__", id));
-  console.log(`scaffolded ${out}. Now fill in the engine; validate with: node scripts/strexca.mjs validate ${out}`);
+  console.log(`scaffolded ${out}. Now fill in the engine; validate with: node scripts/casing.mjs validate ${out}`);
 }
 
 else if (cmd === "validate"){
-  if (!args.length){ console.error("usage: strexca validate <lab-file>…"); process.exit(1); }
+  if (!args.length){ console.error("usage: casing validate <lab-file>…"); process.exit(1); }
   const T = loadEngine();
   let bad = 0;
   for (const f of args.map(p => join(process.cwd(), p))){
     const code = readFileSync(f, "utf8");
     const captured = [];
-    const STREXCA = { registerLab(lab){ captured.push(lab); } };
-    new Function("STREXCA", code)(STREXCA);
-    if (!captured.length){ console.error(`✗ ${f}: file never called STREXCA.registerLab(lab)`); bad++; continue; }
+    const Casing = { registerLab(lab){ captured.push(lab); } };
+    new Function("Casing", code)(Casing);
+    if (!captured.length){ console.error(`✗ ${f}: file never called CASING.registerLab(lab)`); bad++; continue; }
     for (const lab of captured){
       const v = T.validateLab(lab, { allowReplace:true });
       if (v.ok) console.log(`✓ ${f}: ${lab.id} (${lab.layers.length} layers${lab.defense ? ", defender edition" : ""})`);
@@ -90,7 +90,7 @@ else if (cmd === "catalog"){
 else if (cmd === "check"){
   const html = readFileSync(HTML, "utf8");
   const script = html.match(/<script>\n([\s\S]*)<\/script>/)[1];
-  const tmp = join(process.env.TMPDIR || "/tmp", "strexca-engine-check.js");
+  const tmp = join(process.env.TMPDIR || "/tmp", "casing-engine-check.js");
   writeFileSync(tmp, script);
   try { execFileSync(process.execPath, ["--check", tmp], { stdio: "inherit" }); }
   finally { try { unlinkSync(tmp); } catch(_){} }
@@ -98,7 +98,7 @@ else if (cmd === "check"){
 }
 
 else {
-  console.log(`STREXCA lab CLI (optional tooling)
+  console.log(`Casing lab CLI (optional tooling)
 
   new <id>        scaffold labs/<id>.lab.js from the template
   validate <f>…   run the real page validator against lab files

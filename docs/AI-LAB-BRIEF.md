@@ -1,7 +1,7 @@
-# Build a STREXCA lab with an AI
+# Build a Casing lab with an AI
 
 **This file is the brief you hand to an AI.** It is written *to the AI*, not
-about it. Everything needed to produce a working STREXCA lab is here: what to
+about it. Everything needed to produce a working Casing lab is here: what to
 build, what to deliver, the exact contract the validator enforces, the house
 voice, and how to check the result before handing it over.
 
@@ -23,18 +23,18 @@ claude "Read docs/AI-LAB-BRIEF.md, then build me a lab that teaches
 
 **With a chat assistant and no repo**. Paste this file, plus
 `templates/lab-template.js` and one golden lab from `labs/`, then ask. You
-lose the automatic validation loop, so run `node scripts/strexca.mjs validate`
-yourself, or just drop the file on `strexca.html` and read the error box.
+lose the automatic validation loop, so run `node scripts/casing.mjs validate`
+yourself, or just drop the file on `casing.html` and read the error box.
 
 **Ground truth.** Where this brief and the code disagree, the code wins:
-`validateLab()` in `strexca.html` is the contract, and `docs/AUTHORING.md` is
+`validateLab()` in `casing.html` is the contract, and `docs/AUTHORING.md` is
 the same contract written for a human reading it start to finish.
 
 ---
 
 ## 0. What you are building
 
-STREXCA renders a vulnerable app as a **cross-section**: seven layers stacked
+Casing renders a vulnerable app as a **cross-section**: seven layers stacked
 in depth, all rendering the same student input at once.
 
 | plane | what lives there |
@@ -77,7 +77,7 @@ The request is a syllabus, not a spec; you choose the scenario. Pick the
 *smallest realistic app* where the bug is inevitable, not a toy. Decide which
 **one** thing this lab teaches: "reflected XSS" is a topic, "your bytes leave
 the server already inside an attribute, so quotes are the whole game" is a
-lab. Check `strexca.html` for what already exists (17 built-ins) and do not
+lab. Check `casing.html` for what already exists (17 built-ins) and do not
 rebuild one; if the class is covered, either pick a different *context* for
 the same class (a different sink, a different encoder in the way) or say so
 and propose the variant.
@@ -100,7 +100,7 @@ Extract, in order:
 5. **The reproduction steps**. These become your `challenge.steps`, in order.
 
 Reproduce the *mechanism*, never the target. Rename the affected company to
-the house fiction (`aperture.lab`, `shop.strexca.lab`), drop real hostnames,
+the house fiction (`aperture.lab`, `shop.casing.lab`), drop real hostnames,
 tokens and PII, and keep anything that is genuinely technical: the encoding
 trick, the parser disagreement, the ordering bug. If the report is thin on a
 layer, say what you inferred rather than inventing detail that reads as fact.
@@ -158,7 +158,7 @@ understand the bug well enough to teach it yet.
 labs/<id>.lab.js
 ```
 
-A plain `.js` file that calls `STREXCA.registerLab({ ... })` exactly once.
+A plain `.js` file that calls `CASING.registerLab({ ... })` exactly once.
 No imports, no exports, no module wrapper, no build step. Naming:
 
 - The filename stem **must** match the lab's `id`: `labs/blind-sqli.lab.js`
@@ -174,7 +174,7 @@ That file is the whole deliverable for a lab someone loads by hand.
 ### When the lab is published on a shelf
 
 ```
-labs/catalog.json     # refresh, never hand-edit:  node scripts/strexca.mjs catalog
+labs/catalog.json     # refresh, never hand-edit:  node scripts/casing.mjs catalog
 ```
 
 The catalog pins each lab's SHA-256. Shelf labs are fetched, hash-verified and
@@ -183,13 +183,13 @@ file or CI fails on a stale hash.
 
 ### What you must NOT do
 
-- **Never edit `strexca.html`.** A lab is data; if you find yourself wanting to
+- **Never edit `casing.html`.** A lab is data; if you find yourself wanting to
   add a helper to the engine, you are solving the wrong problem. (The one
   exception is a genuine engine bug. Raise it separately, do not smuggle it
   into a lab.)
 - Do not add dependencies, a `package.json`, a bundler, or a test framework.
 - Do not add your lab to `README.md`'s built-in table, that table is the 17
-  labs inside `strexca.html`.
+  labs inside `casing.html`.
 - Do not write a separate test file. `tests/labs.test.mjs` discovers every
   `labs/*.lab.js` automatically and runs the real validator against it.
 
@@ -208,7 +208,7 @@ Every field the validator checks, in the order it checks them. Copy
 `templates/lab-template.js` rather than typing this from scratch.
 
 ```js
-STREXCA.registerLab({
+CASING.registerLab({
 
   /* ── identity ─────────────────────────────────── REQUIRED ── */
   id: "my-lab",                 // lowercase slug, 2–32 chars, unique
@@ -391,7 +391,7 @@ signature yet.
 
 ## 6. The helper library
 
-Available as globals inside a lab file (also exported on `STREXCA.helpers`).
+Available as globals inside a lab file (also exported on `CASING.helpers`).
 Use them: they carry the house look, and they are what the sandbox ships.
 
 ```js
@@ -511,7 +511,7 @@ With a `wire`, the student can toggle **Intercept**, pause the lab's virtual
 request and edit the raw HTTP bytes Burp-style before sending. The shell
 builds the request, URL-encodes the payload, and re-derives every layer from
 the edited bytes. Your `analyze()` receives the decoded parameter exactly as
-an origin would. STREXCA makes no network calls; the request is virtual.
+an origin would. Casing makes no network calls; the request is virtual.
 
 | `type` | use for | needs |
 |---|---|---|
@@ -529,7 +529,7 @@ sandbox.
 
 ---
 
-## 10. The STREXCA voice
+## 10. The Casing voice
 
 The interface reads like a drafting annotation: terse, concrete, second
 person, lowercase prose under short uppercase labels. Match it.
@@ -561,19 +561,19 @@ person, lowercase prose under short uppercase labels. Match it.
 Do not present a lab you have not run. From the repo root:
 
 ```sh
-node scripts/strexca.mjs validate labs/my-lab.lab.js   # the REAL page validator
+node scripts/casing.mjs validate labs/my-lab.lab.js   # the REAL page validator
 node tests/labs.test.mjs                              # every disk lab + catalog hashes
-node scripts/strexca.mjs catalog                       # only if publishing on a shelf
+node scripts/casing.mjs catalog                       # only if publishing on a shelf
 ```
 
 `validate` checks the shape **and smoke-runs the whole engine** against
 `defaultQ`, every preset and a hostile battery. Fix every error; there are no
 acceptable warnings.
 
-Then play it, in `strexca.html`:
+Then play it, in `casing.html`:
 
 ```sh
-python3 -m http.server 8641     # then open http://127.0.0.1:8641/strexca.html
+python3 -m http.server 8641     # then open http://127.0.0.1:8641/casing.html
 ```
 
 Drag the file onto the catalog (or *Your labs → Load a lab file*), and check:
@@ -621,7 +621,7 @@ looking for each one.
 ## 13. Hand-over checklist
 
 - [ ] `labs/<id>.lab.js`, filename stem == `id`, registers exactly once
-- [ ] `node scripts/strexca.mjs validate` passes with zero errors
+- [ ] `node scripts/casing.mjs validate` passes with zero errors
 - [ ] `node tests/labs.test.mjs` passes (catalog re-hashed if publishing)
 - [ ] `analyze()` is pure and genuinely parses free-typed input
 - [ ] The live box echoes exactly what was typed
@@ -633,5 +633,5 @@ looking for each one.
 - [ ] Intercept works, or is deliberately `fragment` / `offline`
 - [ ] Defender edition (if any): vectors breach, ≥1 patch holds, ≥1 fails,
       benign traffic flows through every real fix
-- [ ] Trace, verdict and notes read in the STREXCA voice
+- [ ] Trace, verdict and notes read in the Casing voice
 - [ ] You state, in your hand-over, what you chose and what you inferred

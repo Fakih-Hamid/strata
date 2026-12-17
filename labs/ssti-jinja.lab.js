@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════
-   STREXCA COMMUNITY LAB, Server-Side Template Injection (Jinja2 → RCE).
+   CASING COMMUNITY LAB, Server-Side Template Injection (Jinja2 → RCE).
    Written by following docs/AI-LAB-BRIEF.md end to end, as the worked
    proof that the brief produces a valid lab. Sandbox-safe (string helpers
    only, no domMode), free-typed engine (a real arithmetic parser proves
@@ -7,7 +7,7 @@
    edition. See docs/AUTHORING.md for the contract.
    ════════════════════════════════════════════════════════════════════ */
 
-const SSTI_HOST = "app.strexca.lab";
+const SSTI_HOST = "app.casing.lab";
 const SSTI_SECRET = "s3cr3t-prod-key-9f2c4b71a0";
 
 /* Recursive-descent arithmetic over + - * / and parens on non-negative
@@ -60,7 +60,7 @@ function sstiAnalyze(q){
            solved: rce };
 }
 
-STREXCA.registerLab({
+CASING.registerLab({
   id: "ssti-jinja",
   code: "A03",
   cat: "Injection",

@@ -1,11 +1,11 @@
 {
-  "name": "STREXCA community labs",
-  "description": "Extra labs in the STREXCA format — hash-verified, loaded through the in-app shelf into a sandboxed worker.",
+  "name": "CASING community labs",
+  "description": "Extra labs in the CASING format — hash-verified, loaded through the in-app shelf into a sandboxed worker.",
   "labs": [
     {
       "id": "open-redirect",
       "file": "open-redirect.lab.js",
-      "sha256": "c6df74bce1ce809b4b5aea51a156f49d986241cc2b6275c16dc1f7d1395ccb66",
+      "sha256": "2c61940a572009a3eef8876fd8b66364c9cf906d8f94a07af92f8cab1534167e",
       "title": "Unvalidated redirect after login",
       "difficulty": "Apprentice",
       "blurb": "The login page sends users wherever returnTo says. //host is protocol-relative; javascript: is worse."
@@ -13,7 +13,7 @@
     {
       "id": "xss-waf-plus",
       "file": "xss-waf-plus.lab.js",
-      "sha256": "45b59cfe2cb0bb13aced24c92e7bee8f1dd51896a6d9ca0b76e4ef347556a8b1",
+      "sha256": "58afbadb16b9f135dead9effd0b15ca66d9487a67a8ca0bfa02170b57c5497b2",
       "title": "Reflected XSS when every obvious tag is blocked",
       "difficulty": "Practitioner",
       "blurb": "script, img, svg and iframe are all banned. The HTML grammar has 110+ elements — details open ontoggle never read the list. Ships with a defender edition."
@@ -21,7 +21,7 @@
     {
       "id": "ssti-jinja",
       "file": "ssti-jinja.lab.js",
-      "sha256": "8fcd9341db3317a3a05a28ca299919af2bb62c9d6b022c8da3721eb090c6d69a",
+      "sha256": "704bb1a30791ffbefdf2354a3e0838a42c9b7fda2bffc45551d4d19b9323ab04",
       "title": "A display name rendered as a template — {{7*7}} becomes 49",
       "difficulty": "Practitioner",
       "blurb": "The profile greeting compiles user input as a Jinja template. {{7*7}} proves it, {{ config }} leaks the secret, a gadget reaches os.popen. Ships with a defender edition."
@@ -29,7 +29,7 @@
     {
       "id": "blind-sqli",
       "file": "blind-sqli.lab.js",
-      "sha256": "26e4ca8a9af923888a25691aba9ec3083caf8d85ad2be66af9e093eee66917c7",
+      "sha256": "7bc603cab53064f1589b3b03fae3551bb90fe5c9a06b3de2389110f1c962754d",
       "title": "Blind SQL injection in a gift-card lookup",
       "difficulty": "Practitioner",
       "blurb": "The page tells you one bit — found or not — and you read a password out of it, one character per request. Ships with a defender edition."
@@ -37,7 +37,7 @@
     {
       "id": "prototype-pollution",
       "file": "prototype-pollution.lab.js",
-      "sha256": "e5f014e7ca6483236961bff2e9f6c68ed56bb014e551cbecd962747dda08b139",
+      "sha256": "0c578d94cd9714d001363b5fecc996ad348ad214aae0fd3853574d3cc0df288c",
       "title": "A preferences merge that writes to every object in the app",
       "difficulty": "Practitioner",
       "blurb": "A deep merge walks your JSON into a fresh object — but __proto__ isn't a slot, it's what every object inherits. Blocking that one word falls to constructor.prototype. Ships with a defender edition."
