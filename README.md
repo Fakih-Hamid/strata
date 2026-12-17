@@ -18,7 +18,7 @@ One HTML file. No server, no install, nothing leaves your browser.
 ![owasp](https://img.shields.io/badge/covers-OWASP%20Top%2010-e5484d)
 ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 
-<a href="https://fakih-hamid.github.io/strexca/strexca.html"><img src="https://img.shields.io/badge/%E2%96%B6%20%20Open%20STREXCA-in%20your%20browser-f5b301?style=for-the-badge" alt="Open STREXCA in your browser" height="42"></a>
+<a href="https://fakih-hamid.github.io/Strexca/strexca.html"><img src="https://img.shields.io/badge/%E2%96%B6%20%20Open%20STREXCA-in%20your%20browser-f5b301?style=for-the-badge" alt="Open STREXCA in your browser" height="42"></a>
 
 <img src="docs/img/demo.gif" alt="A STREXCA lab: opening the SQL injection lab, typing a UNION payload, and watching it travel across all seven layers into a cross-section view that leaks the users table." width="820">
 
@@ -31,7 +31,7 @@ One HTML file. No server, no install, nothing leaves your browser.
 Click **Open STREXCA** at the top, or open `strexca.html` in any modern browser. That is the whole app.
 
 ```sh
-git clone https://github.com/Fakih-Hamid/strexca.git
+git clone https://github.com/Fakih-Hamid/Strexca.git
 cd strexca
 
 # just open the file
