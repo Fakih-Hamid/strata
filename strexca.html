@@ -1572,70 +1572,113 @@ select.labsel option{background:var(--strexca); color:var(--ink)}
 .h1foot a{color:var(--signal); font-size:12.5px; text-decoration:none}
 .h1foot a:hover{text-decoration:underline}
 
+
 /* ────────────────────────────────────────────────────────────
-   PRO THEME
-   A plain tool look, in the spirit of browser devtools and proxy
-   consoles: neutral greys, one blue accent, no glow, no gradient,
-   sentence-case labels. Taint stays orange: it is the lesson.
+   DRAWING THEME
+   Light is an engineering sheet: cream paper, a faint grid, navy ink.
+   Dark is a blueprint: the same sheet printed white on blue. Square
+   corners, thin rules, serif titles, small-caps lettering for callouts,
+   a title block on every lab, and hatching where the bug lives.
+   Orange stays the colour of your input.
    ──────────────────────────────────────────────────────────── */
 :root{
-  --void:#0d1117; --strexca:#161b22; --raise:#1c2128; --rule:#30363d; --rule-2:#3d444d;
-  --ink:#e6edf3; --ice:#b1bac4; --dim:#8b949e;
-  --signal:#4493f8; --signal-deep:#1f6feb; --signal-wash:rgba(56,139,253,.10);
-  --taint:#f0883e; --taint-wash:rgba(240,136,62,.14); --taint-edge:rgba(240,136,62,.45);
-  --breach:#f85149; --breach-wash:rgba(248,81,73,.12); --ok:#3fb950;
+  --void:#12305a; --strexca:#15365f; --raise:#1a3f6d; --rule:#3a6295; --rule-2:#7196c6;
+  --ink:#f1f6fc; --ice:#cddcef; --dim:#94afd2;
+  --signal:#a8d8ff; --signal-deep:#5f8fc4; --signal-wash:rgba(168,216,255,.10);
+  --taint:#ffad66; --taint-wash:rgba(255,173,102,.16); --taint-edge:rgba(255,173,102,.55);
+  --breach:#ff8f85; --breach-wash:rgba(255,143,133,.14); --ok:#9fe3ae;
+  --grid:rgba(255,255,255,.055);
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
 }
 @media (prefers-color-scheme: light){
   :root{
-    --void:#f6f8fa; --strexca:#ffffff; --raise:#ffffff; --rule:#d1d9e0; --rule-2:#b7c0c9;
-    --ink:#1f2328; --ice:#3d444d; --dim:#59636e;
-    --signal:#0969da; --signal-deep:#54aeff; --signal-wash:rgba(9,105,218,.07);
-    --taint:#bc4c00; --taint-wash:rgba(188,76,0,.09); --taint-edge:rgba(188,76,0,.40);
-    --breach:#cf222e; --breach-wash:rgba(207,34,46,.08); --ok:#1a7f37;
+    --void:#f3eee2; --strexca:#faf7ef; --raise:#fffdf7; --rule:#d3c9b2; --rule-2:#9e937a;
+    --ink:#1b2a41; --ice:#3d4a5f; --dim:#6c6f77;
+    --signal:#1d4f91; --signal-deep:#8eaed6; --signal-wash:rgba(29,79,145,.07);
+    --taint:#c2410c; --taint-wash:rgba(194,65,12,.10); --taint-edge:rgba(194,65,12,.45);
+    --breach:#a3211d; --breach-wash:rgba(163,33,29,.08); --ok:#2e6a39;
+    --grid:rgba(27,42,65,.055);
   }
 }
 :root[data-theme="dark"]{
-  --void:#0d1117; --strexca:#161b22; --raise:#1c2128; --rule:#30363d; --rule-2:#3d444d;
-  --ink:#e6edf3; --ice:#b1bac4; --dim:#8b949e;
-  --signal:#4493f8; --signal-deep:#1f6feb; --signal-wash:rgba(56,139,253,.10);
-  --taint:#f0883e; --taint-wash:rgba(240,136,62,.14); --taint-edge:rgba(240,136,62,.45);
-  --breach:#f85149; --breach-wash:rgba(248,81,73,.12); --ok:#3fb950;
+  --void:#12305a; --strexca:#15365f; --raise:#1a3f6d; --rule:#3a6295; --rule-2:#7196c6;
+  --ink:#f1f6fc; --ice:#cddcef; --dim:#94afd2;
+  --signal:#a8d8ff; --signal-deep:#5f8fc4; --signal-wash:rgba(168,216,255,.10);
+  --taint:#ffad66; --taint-wash:rgba(255,173,102,.16); --taint-edge:rgba(255,173,102,.55);
+  --breach:#ff8f85; --breach-wash:rgba(255,143,133,.14); --ok:#9fe3ae; --grid:rgba(255,255,255,.055);
 }
 :root[data-theme="light"]{
-  --void:#f6f8fa; --strexca:#ffffff; --raise:#ffffff; --rule:#d1d9e0; --rule-2:#b7c0c9;
-  --ink:#1f2328; --ice:#3d444d; --dim:#59636e;
-  --signal:#0969da; --signal-deep:#54aeff; --signal-wash:rgba(9,105,218,.07);
-  --taint:#bc4c00; --taint-wash:rgba(188,76,0,.09); --taint-edge:rgba(188,76,0,.40);
-  --breach:#cf222e; --breach-wash:rgba(207,34,46,.08); --ok:#1a7f37;
+  --void:#f3eee2; --strexca:#faf7ef; --raise:#fffdf7; --rule:#d3c9b2; --rule-2:#9e937a;
+  --ink:#1b2a41; --ice:#3d4a5f; --dim:#6c6f77;
+  --signal:#1d4f91; --signal-deep:#8eaed6; --signal-wash:rgba(29,79,145,.07);
+  --taint:#c2410c; --taint-wash:rgba(194,65,12,.10); --taint-edge:rgba(194,65,12,.45);
+  --breach:#a3211d; --breach-wash:rgba(163,33,29,.08); --ok:#2e6a39; --grid:rgba(27,42,65,.055);
 }
 
-/* labels: sentence case, no tracking, outside the simulated websites */
-body :not([class^="s-"]):not([class*=" s-"]){letter-spacing:normal; text-transform:none}
-.callout{font-family:var(--sans); font-size:12px; font-weight:600; color:var(--dim)}
+/* the sheet: paper, grid, no glow, square corners */
 body{font-family:var(--sans); font-size:13.5px}
-
-/* no glow, no gradient, small radii */
-.app, .home{background:var(--void) !important}
-.grid-floor{opacity:.12}
-.labcard, .fab, .explainbox, .mapbox, .cta, .pill, .stat, .homebtn, .labsel, .lvl, .solve, .tier, .shelfitem{box-shadow:none !important}
+body :not([class^="s-"]):not([class*=" s-"]){letter-spacing:normal; text-transform:none}
+.app, .home{
+  background-color:var(--void) !important;
+  background-image:linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px) !important;
+  background-size:24px 24px !important;
+}
+.grid-floor{display:none}
+.labcard, .fab, .explainbox, .mapbox, .cta, .pill, .stat, .homebtn, .labsel, .lvl, .solve, .tier, .shelfitem, .plane, .pcall, .stepcard, .assetcard, .h1card{box-shadow:none !important}
 .labcard:hover{transform:none; box-shadow:none}
-.pill, .stat, .cta, .fab, .solve, .lvl, .homebtn, .labsel, .maptabs button, .sdot{border-radius:6px !important}
+.pill, .stat, .cta, .fab, .solve, .lvl, .homebtn, .labsel, .maptabs button, .labcard, .stepcard, .assetcard, .h1card,
+.explainbox, .mapbox, .plane, .chip, .sev, .startchip, .tier, .pre, .hint, .tab, .tnav a, .tnav button{border-radius:0 !important}
 .sdot{border-radius:50% !important}
-.labcard, .stepcard, .assetcard, .h1card, .explainbox, .mapbox{border-radius:8px}
-.top, .homebar{background:var(--strexca) !important; backdrop-filter:none !important}
-.rail, .side, .console{background:var(--strexca)}
-.top .brand b, .homebar .brand b{font-family:var(--sans); font-size:15px; font-weight:700; letter-spacing:0}
-.hero-mark{font-family:var(--sans); font-size:13px; font-weight:600; color:var(--dim)}
-.hero-h{font-size:clamp(24px,3.4vw,34px); line-height:1.2; letter-spacing:-.01em}
-.hero-h em{color:var(--ink); text-decoration:underline; text-decoration-color:var(--taint); text-decoration-thickness:2px; text-underline-offset:4px}
-.track-h{font-family:var(--sans); font-size:14px; font-weight:600; color:var(--ink)}
-.cta{font-family:var(--sans); font-size:13px; font-weight:600}
-.pill{font-family:var(--sans); font-size:12px; font-weight:500}
-.pill .dot{display:none}
-.fab{font-family:var(--sans); font-size:12.5px; font-weight:600; background:var(--strexca)}
+.top, .homebar{background:var(--strexca) !important; backdrop-filter:none !important; border-bottom:3px double var(--ink) !important}
+.rail{background:var(--strexca); border-right:1px solid var(--ink)}
+.side{background:var(--strexca); border-left:1px solid var(--ink)}
+.console{background:var(--strexca); border-top:1px solid var(--ink)}
 .mapwrap, .exwrap{backdrop-filter:none}
+
+/* lettering: serif titles, small-caps callouts, mono for anything technical */
+.callout{font-family:var(--mono); font-size:11px; font-weight:600; font-variant-caps:all-small-caps; letter-spacing:.04em !important; color:var(--dim)}
+.top .brand b, .homebar .brand b{font-family:var(--serif); font-size:18px; font-weight:700; font-style:italic; letter-spacing:0}
+.hero-mark{font-family:var(--mono); font-size:12px; font-weight:600; font-variant-caps:all-small-caps; letter-spacing:.06em !important; color:var(--dim); border-bottom:1px solid var(--ink); display:inline-block; padding-bottom:4px}
+.hero-h{font-family:var(--serif); font-size:clamp(28px,3.6vw,40px); line-height:1.15; font-weight:600}
+.hero-h em{font-style:italic; color:var(--taint); text-decoration:none}
+.hero-sub{font-size:15px}
+.stats{display:none}
+.track-h{font-family:var(--serif); font-size:18px; font-weight:600; font-style:italic; color:var(--ink); border-bottom:1px solid var(--ink) !important}
+.track-h .tcount{font-family:var(--mono); font-style:normal; font-size:11px}
+.cta{font-family:var(--mono); font-size:12.5px; font-weight:600; background:var(--ink) !important; color:var(--void) !important; border:1px solid var(--ink) !important}
+.cta.ghost{background:transparent !important; color:var(--ink) !important}
+.pill, .homebtn{font-family:var(--mono); font-size:12px; font-weight:500; background:transparent; border:1px solid var(--rule-2)}
+.pill:hover, .homebtn:hover{border-color:var(--ink)}
+.pill[aria-pressed="true"]{background:var(--ink); color:var(--void); border-color:var(--ink)}
+.pill .dot{display:none}
+.fab{font-family:var(--mono); font-size:12px; font-weight:600; background:var(--strexca); border:1px solid var(--ink)}
+
+/* catalog cards as drawing items: a balloon number, ink frame */
+.labcard{background:var(--raise); border:1px solid var(--ink) !important}
+.labcard:hover{outline:2px solid var(--taint); outline-offset:-1px}
+.lc-code{display:inline-grid; place-items:center; min-width:34px; height:34px; padding:0 4px; border:1.2px solid var(--ink); border-radius:50%;
+  font-family:var(--mono); font-size:10.5px; font-weight:700; color:var(--ink)}
+.lc-title{font-family:var(--serif); font-size:18px; font-weight:600}
+.lc-diff, .chip, .sev, .startchip{font-family:var(--mono); font-weight:600}
+
+/* the 3D stack: paper planes with ink edges, a hatched trust boundary */
+.plane{background:var(--raise); border:1px solid var(--ink)}
+.membrane{border-radius:0 !important; background:repeating-linear-gradient(45deg, var(--taint-wash) 0 2px, transparent 2px 9px) !important; border-color:var(--taint) !important}
+
+/* the title block every engineering sheet carries */
+.htab, .hometabs > *, .catnav > *, .catnav a{border-radius:0 !important}
+.htab[aria-pressed="true"]{background:var(--ink) !important; color:var(--void) !important; border-color:var(--ink) !important}
+.titleblock{position:absolute; right:14px; bottom:14px; z-index:4; display:grid; grid-template-columns:auto auto auto;
+  border:1.5px solid var(--ink); background:var(--raise); font-family:var(--mono); font-size:10.5px; color:var(--ink); pointer-events:none}
+.titleblock > div{border:0.5px solid var(--ink); padding:3px 7px; line-height:1.3}
+.titleblock .k{display:block; font-size:8.5px; color:var(--dim); font-variant-caps:all-small-caps; letter-spacing:.06em}
+.titleblock .wide{grid-column:1 / -1; font-family:var(--serif); font-size:13px; font-style:italic; max-width:330px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.titleblock .brandc{font-family:var(--serif); font-style:italic; font-weight:700; font-size:13px}
+.stage.is-live .titleblock{display:none}
+.app.live-on{grid-template-columns:0 minmax(0,1fr) 316px}
+.app.live-on .rail{visibility:hidden; overflow:hidden; min-width:0; padding:0; border:0}
 /* clean network-diagram look for the boards */
 .mapsvg .gridln{fill:var(--rule); stroke:none; opacity:.9}
 .mapsvg .colh{font-family:var(--sans); font-size:11px; font-weight:600; fill:var(--dim); text-anchor:middle}
@@ -1694,8 +1737,30 @@ body{font-family:var(--sans); font-size:13.5px}
 .mapsvg .off{opacity:.3 !important}
 .stepcard code, .assetcard code, .casehead code{color:var(--taint)}
 .livehead .callout{color:var(--ink)}
-.app.live-on{grid-template-columns:0 minmax(0,1fr) 316px}
-.app.live-on .rail{visibility:hidden; overflow:hidden; min-width:0; padding:0; border:0}
+/* boards drawn like an architecture sheet */
+.mapsvg rect{rx:0; ry:0}
+.mapsvg .gridln{fill:var(--rule); opacity:.7}
+.mapsvg .zone.pub{fill:transparent; stroke:var(--ink); stroke-dasharray:8 4 2 4; stroke-width:1}
+.mapsvg .zone.in{fill:url(#hatchIn); stroke:var(--breach); stroke-dasharray:8 4 2 4; stroke-width:1}
+.mapsvg .hatchln{stroke:var(--breach); stroke-width:1; opacity:.18}
+.mapsvg .hatchbug{stroke:var(--taint); stroke-width:1.2; opacity:.55}
+.mapsvg .zonet, .mapsvg .colh, .mapsvg .mapboundt, .mapsvg .noteh, .mapsvg .kind{font-family:var(--mono); font-variant-caps:all-small-caps; letter-spacing:.05em}
+.mapsvg .colh{font-size:12px; fill:var(--ink)}
+.mapsvg .box{fill:var(--raise); stroke:var(--ink); stroke-width:1.1}
+.mapsvg .rail{fill:transparent; stroke:var(--ink); stroke-width:.6}
+.mapsvg .icon{stroke:var(--ink)}
+.mapsvg .m-weak .rail{fill:url(#hatchBug)}
+.mapsvg .m-weak .box{stroke:var(--taint); stroke-width:1.8}
+.mapsvg .m-goal .box{stroke:var(--breach); stroke-width:1.6; stroke-dasharray:none}
+.mapsvg .lbl{font-family:var(--mono)}
+.mapsvg .sub, .notetxt{font-family:var(--serif); font-style:italic}
+.mapsvg .lnk{stroke:var(--ink); opacity:.75}
+.mapsvg .arr{fill:var(--ink)}
+.mapsvg .lnkt{fill:var(--ice); stroke:var(--void); font-family:var(--mono)}
+.mapsvg .note rect{fill:var(--raise); stroke:var(--ink)}
+.mapsvg .badge rect{rx:0}
+.mapsvg .badge text{font-family:var(--mono); font-variant-caps:all-small-caps; letter-spacing:.05em; font-size:10.5px}
+.mapsvg .badge.goal rect, .mapsvg .badge.dead rect{fill:var(--raise)}
 </style>
 
 <section class="home" id="home"></section>
@@ -1741,6 +1806,7 @@ body{font-family:var(--sans); font-size:13.5px}
       <div class="membrane" id="membrane"><span>Trust boundary</span></div>
       <div class="packet" id="packet"></div>
     </div>
+    <div class="titleblock" id="titleBlock" aria-hidden="true"></div>
     <div class="livemap" id="liveMap" hidden>
       <div class="livehead">
         <span class="callout">Live map</span>
@@ -6244,6 +6310,12 @@ buildPicker();
 function buildLab(id, mode){
   LAB = LABS.find(l => l.id === id) || LABS[0];
   el("mapBtn").hidden = !LAB.map;
+  {
+    const sv = sevOf(LAB), sheet = LABS.indexOf(LAB);
+    el("titleBlock").innerHTML = `<div class="brandc">STREXCA</div><div><span class="k">sheet</span>${esc(LAB.code)}</div><div><span class="k">no.</span>${String(sheet < 0 ? 0 : sheet).padStart(2, "0")} / ${String(LABS.length - 1).padStart(2, "0")}</div>
+      <div class="wide"><span class="k">title</span>${esc(LAB.title)}</div>
+      <div><span class="k">category</span>${esc(LAB.cat)}</div><div><span class="k">severity</span>${sv ? esc(sv[0] + " " + sv[1]) : "n/a"}</div><div><span class="k">level</span>${esc(LAB.difficulty)}</div>`;
+  }
   if (!el("mapwrap").hidden) el("mapwrap").hidden = true;
   if (!LAB.map && state.live) setLive(false);
   state.mode = mode || "attack";   // async registerLab/shelf entries carry no mode. Never inherit
@@ -7110,11 +7182,11 @@ function buildHome(){
   </div>`;
 
   const hero = defending
-    ? { mark:"STREXCA · Defender",
+    ? { mark:"Sheet 00 · Defender index",
         h:`Break it, then <em>fix</em> it, and watch the wrong fixes fail.`,
         sub:`Same labs, flipped. You have seen the payload cross the boundary; now pick the patch that stops it. A patch only counts when <b>every attack vector dies</b>. The popular fixes that do not hold fail on screen, with the reason.`,
         cta1: "Patch the SQL injection" }
-    : { mark:"STREXCA",
+    : { mark:"Sheet 00 · Index of labs",
         h:`See <em>why</em> a vulnerability works, layer by layer.`,
         sub:`Every lab is a small working app cut into seven layers: the page, the browser code, the network, the server, the database. Each layer shows your input as you type. Type the payload yourself or intercept the request. Hints and an explanation come with every lab, and the <b>Map</b> view shows the target the way a bug hunter draws it.`,
         cta1: "Start with Foundations" };
@@ -7661,6 +7733,8 @@ function boardSVG(M, opts = {}){
     <marker id="mapArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arr"/></marker>
     <marker id="mapArrHot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arr hot"/></marker>
     <pattern id="mapGrid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" class="gridln"/></pattern>
+    <pattern id="hatchIn" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" class="hatchln"/></pattern>
+    <pattern id="hatchBug" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" class="hatchbug"/></pattern>
   </defs>
   <rect width="${W}" height="${H}" fill="url(#mapGrid)" class="paper"/>`;
   // network zones: the public side and what sits behind the trust boundary
