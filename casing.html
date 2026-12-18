@@ -1976,9 +1976,10 @@ body :not([class^="s-"]):not([class*=" s-"]){letter-spacing:normal; text-transfo
     <h2 class="callout">Stackup</h2>
     <ul class="stackup" id="stackup"></ul>
     <div class="foot">
-      <div class="key"><kbd class="altkey">Alt</kbd> + <kbd>↑</kbd> <kbd>↓</kbd> move through layers</div>
-      <div class="key"><kbd class="altkey">Alt</kbd> + <kbd>0</kbd> to <kbd>6</kbd> jump to a layer</div>
-      <div class="key"><kbd class="altkey">Alt</kbd> + <kbd>Space</kbd> see every layer at once</div>
+      <div class="key"><kbd>↑</kbd> <kbd>↓</kbd> move through layers</div>
+      <div class="key"><kbd>0</kbd> to <kbd>6</kbd> jump to a layer</div>
+      <div class="key"><kbd>C</kbd> see every layer at once</div>
+      <div class="key"><kbd>M</kbd> open the map</div>
       <div class="key"><kbd>Enter</kbd> send the payload</div>
     </div>
   </nav>
@@ -3329,7 +3330,7 @@ const LAB_FOUNDATIONS = {
       const body = `<h1 class="s-h">${n} ${n === 1 ? "result" : "results"} for “${esc(a.q)}”</h1>
         <p class="s-sub">Aperture Store · a normal, working shop</p>
         ${n ? `<div class="s-grid">${a.rows.map(productCard).join("")}</div>` : `<p class="s-empty">No products matched. Try “lens”, “tripod”, or “drone”.</p>`}`;
-      return `<div class="tourbar">Layer 0: <b>the page.</b> This is all a normal visitor ever sees. Everything under it is hidden. Scroll or press <kbd class="altkey">Alt</kbd><kbd>↓</kbd> to go one layer deeper.</div>
+      return `<div class="tourbar">Layer 0: <b>the page.</b> This is all a normal visitor ever sees. Everything under it is hidden. Scroll or press <kbd>↓</kbd> to go one layer deeper.</div>
         <div class="applayer">${siteFrame({ path, q: a.q, body })}</div>`;
     },
     1: a => explain("What is the DOM?",
@@ -7259,8 +7260,9 @@ addEventListener("keydown", e => {
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "");
   if (e.key === "Escape"){ if (!typing && !e.isComposing) goHome(); return; }
   if ((e.key === "m" || e.key === "M") && !typing && !e.altKey && !e.metaKey && !e.ctrlKey && LAB.map){ e.preventDefault(); setLive(!state.live); return; }
-  if (e.altKey && e.code === "Space"){ e.preventDefault(); state.cross = !state.cross; layout(); return; }
-  if (e.altKey && /^Digit[0-9]$/.test(e.code)){ e.preventDefault(); if (state.live) setLive(false); go(+e.code.slice(5)); return; }
+  const plain = !typing && !e.altKey && !e.metaKey && !e.ctrlKey && !e.isComposing;
+  if ((e.altKey && e.code === "Space") || (plain && (e.key === "c" || e.key === "C"))){ e.preventDefault(); if (state.live) setLive(false); state.cross = !state.cross; if (state.cross) coachState().cross = true; layout(); return; }
+  if ((e.altKey || plain) && /^Digit[0-9]$/.test(e.code)){ e.preventDefault(); if (state.live) setLive(false); go(+e.code.slice(5)); return; }
   const up = e.key === "ArrowUp" || e.key === "k", down = e.key === "ArrowDown" || e.key === "j";
   if ((up || down) && (e.altKey || !typing)){ e.preventDefault(); if (state.live) setLive(false); go(state.active + (down ? 1 : -1)); }
 });
@@ -7468,7 +7470,7 @@ ${defending ? "" : `    <section class="notes" id="track-how">
   </div>
 
   <h3>Each lab has a different taint signature</h3>
-  <p>The reason the same seven planes teach so many bugs is that the payload takes a <b>different path</b> through them each time. Fly to cross-section view (<kbd class="altkey">Alt</kbd><kbd>space</kbd>) and the shape is legible at a glance:</p>
+  <p>The reason the same seven planes teach so many bugs is that the payload takes a <b>different path</b> through them each time. Fly to cross-section view (press <kbd>C</kbd>) and the shape is legible at a glance:</p>
   <ul>
     <li><b>SQL injection</b>. Taint present at every layer; it crosses the <em>trust boundary</em> at the server's f-string and is promoted from string data to SQL syntax at the parser. A hand-written lexer computes quote balance and comment position, so a lone <code>'</code> produces a real unterminated-literal error at a real offset.</li>
     <li><b>Reflected XSS</b>. The server reflects it unescaped into the response, and the HTML tokenizer promotes it from text to markup. Because it is parsed at page load, even a bare <code>&lt;script&gt;</code> runs.</li>

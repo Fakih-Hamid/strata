@@ -79,7 +79,7 @@ The community labs [`ssti-jinja`](labs/ssti-jinja.lab.js), [`blind-sqli`](labs/b
 
 ### Attacker
 
-Pick a lab and you get a working vulnerable app sliced into seven planes. Fly through them in focus mode, or see them edge-on in cross-section (<kbd>Alt</kbd> + <kbd>Space</kbd>, or <kbd>⌥ Option</kbd> + <kbd>Space</kbd> on a Mac). Type the payload, or toggle **Intercept** to pause the lab's virtual request and edit the raw HTTP bytes, URL-encoding included, before sending. Every layer re-derives from those bytes exactly as an origin would decode them.
+Pick a lab and you get a working vulnerable app sliced into seven planes. Fly through them in focus mode, or see them edge-on in cross-section (press <kbd>C</kbd>). Type the payload, or toggle **Intercept** to pause the lab's virtual request and edit the raw HTTP bytes, URL-encoding included, before sending. Every layer re-derives from those bytes exactly as an origin would decode them.
 
 Each lab carries objectives, the phases of the real attack: break the literal, read withheld rows, exfiltrate the table. They complete only when the engine says so. Hints reveal rung by rung. The last rung shows the payload, and a solve earned that way is labelled.
 
@@ -212,15 +212,15 @@ The community shelf is the only network request Casing ever makes, and only when
 
 ## Keys
 
-On a Mac, Alt is the <kbd>⌥ Option</kbd> key.
+Single keys work whenever you are not typing in a field, so no browser shortcut gets in the way.
 
 | Keys | Action |
 |:--|:--|
-| <kbd>Alt</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd>, or <kbd>j</kbd> / <kbd>k</kbd> | move through layers |
-| <kbd>Alt</kbd> + <kbd>0</kbd> to <kbd>9</kbd> | jump to a layer |
-| <kbd>Alt</kbd> + <kbd>Space</kbd> | cross-section view, every layer at once |
-| <kbd>Enter</kbd> | fire the payload |
+| <kbd>↑</kbd> / <kbd>↓</kbd>, or <kbd>J</kbd> / <kbd>K</kbd> | move through layers |
+| <kbd>0</kbd> to <kbd>9</kbd> | jump to a layer |
+| <kbd>C</kbd> | cross-section view, every layer at once |
 | <kbd>M</kbd> | switch between Case it (the live map) and Break in (the stack) |
+| <kbd>Enter</kbd> | send the payload |
 | <kbd>Esc</kbd> | close popup, then intercept, then back to the catalogue |
 
 Scrolling inside a layer scrolls its content. The wheel only changes layers when there is nothing left to scroll. Add `?perf` to the URL for a timing HUD.
