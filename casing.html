@@ -1783,6 +1783,66 @@ body :not([class^="s-"]):not([class*=" s-"]){letter-spacing:normal; text-transfo
 .livehead .liveq{display:none}
 @media (max-width:1320px){ .goalstrip{display:none} .steps button{padding:6px 10px} }
 @media (max-width:1150px){ .top .brand{display:none} .labsel{max-width:220px} }
+/* workflow-canvas look for every board: dark dotted canvas, square nodes
+   with a centred icon, round sub-nodes for details, curved wires */
+.board, .liveboard{background:#26272b}
+.mapsvg.graph{--g-bg:#26272b; --g-dot:#3d3f45; --g-node:#3a3b41; --g-edge:#5c5f68; --g-ink:#ececf0; --g-dim:#9b9ea8;
+  --g-hot:#ff8a3d; --g-red:#ff5f6d; --g-blue:#6ea8ff; --g-ok:#4ade80}
+.mapsvg.graph .canvas{fill:var(--g-bg)}
+.mapsvg.graph .gdot{fill:var(--g-dot)}
+.mapsvg.graph .zone{rx:14px; ry:14px; stroke-width:1; stroke-dasharray:none}
+.mapsvg.graph .zone.pub{fill:rgba(110,168,255,.035); stroke:rgba(110,168,255,.22)}
+.mapsvg.graph .zone.in{fill:rgba(255,95,109,.05); stroke:rgba(255,95,109,.35)}
+.mapsvg.graph .zonet{font-family:var(--sans); font-variant-caps:normal; letter-spacing:0; font-size:11px; font-weight:600; fill:#8fb4ee}
+.mapsvg.graph .zonet.in{fill:#ff8f99} .mapsvg.graph .zonet.zsub{font-weight:400; opacity:.85; text-anchor:start}
+.mapsvg.graph .colh{font-family:var(--sans); font-variant-caps:normal; letter-spacing:0; font-size:11px; font-weight:600; fill:var(--g-dim)}
+.mapsvg.graph .box{fill:var(--g-node); stroke:#5a5c64; stroke-width:1.5; rx:12px; ry:12px}
+.mapsvg.graph .rail{display:none}
+.mapsvg.graph .port{fill:#8d9099; stroke:var(--g-bg); stroke-width:1.5}
+.mapsvg.graph .icon{fill:none; stroke:var(--g-ink); stroke-width:1.25; stroke-linecap:round; stroke-linejoin:round}
+.mapsvg.graph .lbl{font-family:var(--sans); font-weight:600; fill:var(--g-ink); text-anchor:middle}
+.mapsvg.graph .sub{font-family:var(--sans); font-style:normal; fill:var(--g-dim); text-anchor:middle}
+.mapsvg.graph .kind{display:none}
+.mapsvg.graph .subwire{fill:none; stroke:#6b6e77; stroke-width:1.2; stroke-dasharray:4 4}
+.mapsvg.graph .subnode{fill:var(--g-node); stroke:#5a5c64; stroke-width:1.4}
+.mapsvg.graph .subicon{fill:none; stroke:var(--g-ink); stroke-width:1.3; stroke-linecap:round; stroke-linejoin:round}
+.mapsvg.graph .subk{font-family:var(--sans); font-size:9px; fill:var(--g-dim); text-anchor:middle}
+.mapsvg.graph .subl{font-family:var(--sans); fill:var(--g-ink); text-anchor:middle}
+.mapsvg.graph .lnk{fill:none; stroke:var(--g-edge); stroke-width:2; opacity:1}
+.mapsvg.graph .lnk.hot{stroke:var(--g-hot); stroke-width:2.2; stroke-dasharray:none; animation:none}
+.mapsvg.graph .lnk.lit{stroke-width:3}
+.mapsvg.graph.live .lnk.quiet{stroke:var(--g-edge); stroke-dasharray:5 5; opacity:.7}
+.mapsvg.graph .arr{fill:var(--g-edge)} .mapsvg.graph .arr.hot{fill:var(--g-hot)}
+.mapsvg.graph .lnkt{font-family:var(--sans); font-size:10px; fill:var(--g-dim); paint-order:stroke; stroke:var(--g-bg); stroke-width:4px}
+.mapsvg.graph .lnkt.hot{fill:var(--g-hot)}
+.mapsvg.graph .pkt{fill:var(--g-hot)}
+.mapsvg.graph .mnode{cursor:pointer}
+.mapsvg.graph .mnode:hover .box, .mapsvg.graph .mnode.sel .box, .mapsvg.graph .mnode.on .box{stroke:var(--g-blue); stroke-width:2.2}
+.mapsvg.graph .m-weak .box{stroke:var(--g-hot); stroke-width:2.4}
+.mapsvg.graph .m-weak .icon{stroke:var(--g-hot)}
+.mapsvg.graph .m-goal .box{stroke:var(--g-red); stroke-width:2.2}
+.mapsvg.graph .m-goal .icon{stroke:var(--g-red)}
+.mapsvg.graph .m-dead{opacity:.45}
+.mapsvg.graph .m-dead .box{stroke-dasharray:5 4; fill:transparent}
+.mapsvg.graph .m-dead .lbl{fill:var(--g-dim); text-decoration:none}
+.mapsvg.graph .badge rect{rx:8px; ry:8px}
+.mapsvg.graph .badge text{font-family:var(--sans); font-variant-caps:normal; letter-spacing:0; font-size:10px; font-weight:700}
+.mapsvg.graph .badge.weak rect{fill:var(--g-hot)} .mapsvg.graph .badge.weak text{fill:#1b1b1d}
+.mapsvg.graph .badge.goal rect{fill:transparent; stroke:var(--g-red)} .mapsvg.graph .badge.goal text{fill:var(--g-red)}
+.mapsvg.graph .badge.breached rect{fill:var(--g-red)} .mapsvg.graph .badge.breached text{fill:#fff}
+.mapsvg.graph .badge.dead rect{fill:transparent; stroke:#6b6e77} .mapsvg.graph .badge.dead text{fill:var(--g-dim)}
+.mapsvg.graph .badge.stopped rect{fill:var(--g-blue)} .mapsvg.graph .badge.stopped text{fill:#0d1420}
+.mapsvg.graph .lv-taint .box{stroke:var(--g-hot); stroke-width:2.4; fill:#4a3b30; filter:drop-shadow(0 0 6px rgba(255,138,61,.45))}
+.mapsvg.graph .lv-sink .box, .mapsvg.graph .lv-cross .box{stroke:var(--g-red); stroke-width:2.6; fill:#4a2f34; filter:drop-shadow(0 0 8px rgba(255,95,109,.5))}
+.mapsvg.graph .lv-sink .lbl, .mapsvg.graph .lv-cross .lbl{fill:#ffb3ba}
+.mapsvg.graph .lv-blocked .box{stroke:var(--g-blue); stroke-width:2.6; stroke-dasharray:6 4}
+.mapsvg.graph .note rect{fill:#34353b; stroke:#55575f; rx:8px; ry:8px}
+.mapsvg.graph .note.logic rect{fill:#3b3326; stroke:#7a5a2c}
+.mapsvg.graph .noteh{font-family:var(--sans); font-variant-caps:normal; letter-spacing:0; font-size:10.5px; font-weight:700; fill:var(--g-dim)}
+.mapsvg.graph .note.logic .noteh{fill:#f0b36a}
+.mapsvg.graph .notetxt, .mapsvg.graph .note .notetxt{font-family:var(--sans); font-style:normal; font-size:11.5px; line-height:1.4; color:#e3e3e8}
+.mapsvg.graph .leader{display:none}
+.mapsvg.graph .off{opacity:.25 !important}
 </style>
 
 <section class="home" id="home"></section>
@@ -7715,27 +7775,43 @@ function mapText(s){
 }
 
 function mapLayout(M){
-  const padX = 16, top = 74, rowH = M.nodes.some(n => n.tags) ? 150 : 118;
+  const padX = 20, top = 86, S = 60;
+  const hasTags = M.nodes.some(n => n.tags && n.tags.length);
+  const rowH = hasTags ? 205 : 140;
   const colOf = n => (Number.isInteger(n.col) ? n.col : MAP_KIND[n.kind].col);
   const used = [...new Set(M.nodes.map(colOf))].sort((a, b) => a - b);
-  const W = Math.max(820, used.length * 178);
+  const W = Math.max(900, used.length * 205);
   const colW = (W - padX * 2) / used.length;
   const cx = c => padX + (used.indexOf(c) + .5) * colW;
-  const w = Math.min(196, colW - 14), h = 62;
   const maxN = Math.max(...used.map(c => M.nodes.filter(n => colOf(n) === c).length));
-  const nodesH = maxN * rowH, notesY = top + nodesH + 22;
-  const H = notesY + ((M.notes || []).length || (M.logic || []).length ? 100 : 14);
+  const nodesH = maxN * rowH, notesY = top + nodesH + 10;
+  const H = notesY + ((M.notes || []).length || (M.logic || []).length ? 116 : 16);
   const pos = {};
   for (const c of used){
     const list = M.nodes.filter(n => colOf(n) === c);
     const y0 = top + (nodesH - rowH * list.length) / 2;
-    list.forEach((n, i) => { pos[n.id] = { x:cx(c), y:y0 + (i + .5) * rowH, col:c }; });
+    list.forEach((n, i) => { pos[n.id] = { x:cx(c), y:y0 + i * rowH + S / 2 + 10, col:c }; });
   }
-  return { W, H, w, h, used, colW, cx, pos, colOf, notesY };
+  return { W, H, w:S, h:S, S, used, colW, cx, pos, colOf, notesY, rowH };
 }
 
-/* shrink a line of text until it fits its box (mono ≈ .61em per char) */
-const fitPx = (text, room, base, per) => Math.max(8, Math.min(base, room / (Math.max(1, text.length) * per)));
+/* shrink a line of text until it fits its room (mono ≈ .61em per char) */
+const fitPx = (text, room, base, per) => Math.max(7.5, Math.min(base, room / (Math.max(1, text.length) * per)));
+/* a detail under a node: what it is, which icon it gets */
+function tagKind(t){
+  if (/^(AS\d|rDNS|edge|ip|10\.|203\.|198\.|192\.|link-local|server:)/i.test(t)) return ["Network", "server"];
+  if (/(TLS|nginx|Werkzeug|Flask|gunicorn|OpenSSH|SQLite|PostgreSQL|Python|marked|CDN|WAF)/i.test(t)) return ["Software", "port"];
+  if (/(GET|POST|JSON|fetch|q=|=|\{)/.test(t)) return ["Request", "endpoint"];
+  if (/(cookie|token|session|role|key|password|admin|credential|signature)/i.test(t)) return ["Secret", "key"];
+  if (/(log|retention|rule|alert)/i.test(t)) return ["Log", "log"];
+  return ["Detail", "file"];
+}
+function twoLines(t){
+  if (t.length <= 14) return [t];
+  const cut = t.indexOf(" · ") > 0 ? t.indexOf(" · ") : t.lastIndexOf(" ", Math.ceil(t.length / 2));
+  if (cut <= 0) return [t];
+  return [t.slice(0, cut).trim(), t.slice(cut).replace(/^ · /, "").trim()];
+}
 function drawMap(){
   const M = LAB.map, steps = mapUI.tab === "case" && M.case ? M.case.steps : M.steps;
   const focus = mapUI.tab === "case" && mapUI.h1 && M.h1 ? M.h1.focus : (mapUI.tab === "case" && !M.case ? [] : (steps[mapUI.step] || {}).focus || []);
@@ -7749,108 +7825,105 @@ const LIVE_CLS = { present:"taint", promoted:"taint", sink:"sink", boundary:"cro
 const liveHot = c => c === "taint" || c === "sink" || c === "cross";
 
 function boardSVG(M, opts = {}){
-  const Lay = mapLayout(M), { W, H, w, h, pos } = Lay;
+  const Lay = mapLayout(M), { W, H, S, pos } = Lay;
   const focus = opts.focus || new Set(), live = opts.live || null;
   const dimmed = id => !live && focus.size && !focus.has(id);
   const lv = id => (live ? live.st[id] : undefined);
+  const r = S / 2;
   const badge = (x, y, text, cls) => {
-    const bw = text.length * 6.1 + 12;
-    return `<g class="badge ${cls}"><rect x="${x}" y="${y}" width="${bw}" height="15" rx="3"/><text x="${x + 6}" y="${y + 11}">${esc(text)}</text></g>`;
+    const bw = text.length * 6.2 + 14;
+    return `<g class="badge ${cls}"><rect x="${x - bw / 2}" y="${y}" width="${bw}" height="16" rx="8"/><text x="${x}" y="${y + 11.5}" text-anchor="middle">${esc(text)}</text></g>`;
   };
-  let s = `<svg viewBox="0 0 ${W} ${H}" class="mapsvg${live ? " live" : ""}" role="img" aria-label="${live ? "Live map" : "Recon map"} of ${esc(M.target)}">
+  let s = `<svg viewBox="0 0 ${W} ${H}" class="mapsvg graph${live ? " live" : ""}" role="img" aria-label="${live ? "Live map" : "Recon map"} of ${esc(M.target)}">
   <defs>
-    <marker id="mapArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arr"/></marker>
-    <marker id="mapArrHot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arr hot"/></marker>
-    <pattern id="mapGrid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" class="gridln"/></pattern>
-    <pattern id="hatchIn" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" class="hatchln"/></pattern>
-    <pattern id="hatchBug" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" class="hatchbug"/></pattern>
+    <pattern id="gDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r="1.2" class="gdot"/></pattern>
+    <marker id="mapArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="arr"/></marker>
+    <marker id="mapArrHot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="arr hot"/></marker>
   </defs>
-  <rect width="${W}" height="${H}" fill="url(#mapGrid)" class="paper"/>`;
-  // network zones: the public side and what sits behind the trust boundary
+  <rect width="${W}" height="${H}" class="canvas"/><rect width="${W}" height="${H}" fill="url(#gDots)"/>`;
+  // zones as soft frames, like sticky groups on a workflow canvas
   const ca = Number.isInteger(M.boundary) ? Lay.used.filter(c => c <= M.boundary).pop() : undefined;
   const cb = Number.isInteger(M.boundary) ? Lay.used.find(c => c > M.boundary) : undefined;
   const bx = ca !== undefined && cb !== undefined ? (Lay.cx(ca) + Lay.cx(cb)) / 2 : null;
   {
-    const right = bx === null ? W - 8 : bx - 6, y0 = 52, y1 = Lay.notesY - 6, net = M.net || {};
-    s += `<rect x="8" y="${y0}" width="${right - 8}" height="${y1 - y0}" rx="6" class="zone pub"/>
-      <text x="18" y="${y1 - 9}" class="zonet">Public internet${net.edge ? " · edge " + esc(net.edge) : ""}</text>`;
+    const y0 = 42, y1 = Lay.notesY - 4, net = M.net || {};
+    const right = bx === null ? W - 10 : bx - 8;
+    s += `<rect x="10" y="${y0}" width="${right - 10}" height="${y1 - y0}" rx="14" class="zone pub"/>
+      <text x="26" y="${y0 + 20}" class="zonet">Public internet${net.edge ? " · " + esc(net.edge) : ""}</text>`;
     if (bx !== null){
-      const room = W - bx - 32;
-      s += `<rect x="${bx + 6}" y="${y0}" width="${W - bx - 14}" height="${y1 - y0}" rx="6" class="zone in"/>
-      <text x="${bx + 16}" y="${y1 - (net.inside ? 22 : 9)}" class="zonet in" style="font-size:${fitPx("Inside Aperture", room, 11, .58).toFixed(1)}px">Inside Aperture</text>`;
-      if (net.inside) s += `<text x="${bx + 16}" y="${y1 - 9}" class="zonet in" style="font-size:${fitPx(net.inside, room, 11, .58).toFixed(1)}px">${esc(net.inside)}</text>`;
-      s += `<line x1="${bx}" y1="56" x2="${bx}" y2="${y1 - 4}" class="mapbound"/>
-        <text x="${bx}" y="47" class="mapboundt">Trust boundary</text>`;
+      s += `<rect x="${bx + 8}" y="${y0}" width="${W - bx - 18}" height="${y1 - y0}" rx="14" class="zone in"/>
+      <text x="${bx + 22}" y="${y0 + 20}" class="zonet in" style="font-size:${fitPx("Inside Aperture", W - bx - 40, 11, .55).toFixed(1)}px">Inside Aperture</text>`;
+      if (net.inside) s += `<text x="${bx + 22}" y="${y0 + 34}" class="zonet in zsub" style="font-size:${fitPx(net.inside, W - bx - 40, 10, .55).toFixed(1)}px">${esc(net.inside)}</text>`;
     }
   }
-  // column headings
+  // column captions
   for (const c of Lay.used.filter(c => M.nodes.some(n => Lay.colOf(n) === c && MAP_KIND[n.kind].col === c)))
-    s += `<text x="${Lay.cx(c)}" y="30" class="colh">${esc(MAP_COLS[c])}</text>`;
-  // annotations under the board, tied to their asset by a dashed elbow
+    s += `<text x="${Lay.cx(c)}" y="28" class="colh">${esc(MAP_COLS[c])}</text>`;
+  // sticky notes under the canvas
   {
-    const nw = 196, placed = [];
+    const nw = 200, placed = [];
     const strip = [...(M.logic || []).map(t => ({ ...t, logic:true })), ...(live ? [] : M.notes || [])];
     strip.forEach(nt => {
       const p = pos[nt.near]; if (!p) return;
-      let x = Math.max(6, Math.min(W - nw - 6, p.x - nw / 2 + (nt.dx || 0)));
+      let x = Math.max(8, Math.min(W - nw - 8, p.x - nw / 2 + (nt.dx || 0)));
       while (placed.some(q => Math.abs(q - x) < nw + 8)) x += nw + 10;
-      if (x > W - nw - 6) x = Math.max(6, Math.min(...placed) - nw - 10);
+      if (x > W - nw - 8) x = Math.max(8, Math.min(...placed) - nw - 10);
       placed.push(x);
-      const y = Lay.notesY + 4, nh = 80, off = focus.size && !focus.has(nt.near) ? " off" : "";
-      s += `<path d="M${p.x},${p.y + h / 2} V${y - 10} H${x + nw / 2} V${y}" class="leader${off}"/>
-      <g class="note${nt.logic ? " logic" : ""}${off}">
-        <rect x="${x}" y="${y}" width="${nw}" height="${nh}" rx="4"/>
-        <text x="${x + 9}" y="${y + 15}" class="noteh">${nt.logic ? "Business logic" : "Hunter note"}</text>
-        <foreignObject x="${x + 8}" y="${y + 20}" width="${nw - 16}" height="${nh - 24}"><div xmlns="http://www.w3.org/1999/xhtml" class="notetxt">${esc(nt.text)}</div></foreignObject>
+      const y = Lay.notesY + 8, nh = 96, off = focus.size && !focus.has(nt.near) ? " off" : "";
+      s += `<g class="note${nt.logic ? " logic" : ""}${off}">
+        <rect x="${x}" y="${y}" width="${nw}" height="${nh}" rx="8"/>
+        <text x="${x + 12}" y="${y + 18}" class="noteh">${nt.logic ? "Business logic" : "Hunter note"}</text>
+        <foreignObject x="${x + 10}" y="${y + 24}" width="${nw - 20}" height="${nh - 28}"><div xmlns="http://www.w3.org/1999/xhtml" class="notetxt">${esc(nt.text)}</div></foreignObject>
       </g>`;
     });
   }
-  // links: orthogonal connectors, like a network diagram
+  // connections: smooth curves from port to port
   for (const k of M.links){
     const a = pos[k.from], b = pos[k.to];
-    let x1, y1, x2, y2, d, lx, ly, anchor = "middle";
-    if (a.col === b.col){
-      const dn = b.y > a.y ? 1 : -1;
-      x1 = a.x; y1 = a.y + dn * h / 2; x2 = b.x; y2 = b.y - dn * h / 2;
-      d = `M${x1},${y1} V${y2}`;
-    } else {
-      const dir = b.x > a.x ? 1 : -1;
-      x1 = a.x + dir * w / 2; y1 = a.y; x2 = b.x - dir * w / 2; y2 = b.y;
-      const mx = Math.round((x1 + x2) / 2);
-      d = Math.abs(y1 - y2) < 2 ? `M${x1},${y1} H${x2}` : `M${x1},${y1} H${mx} V${y2} H${x2}`;
-      if (Math.abs(y1 - y2) < 2){ lx = (x1 + x2) / 2; ly = y1 - 6; }
-      else { lx = mx + 5; ly = (y1 + y2) / 2 + 3; anchor = "start"; }
-    }
+    const fwd = b.x >= a.x;
+    const x1 = a.x + (fwd ? r : -r), y1 = a.y, x2 = b.x + (fwd ? -r : r), y2 = b.y;
+    const bend = Math.max(40, Math.abs(x2 - x1) / 2);
+    const d = a.col === b.col
+      ? `M${a.x + r},${y1} C${a.x + r + 70},${y1} ${b.x - r - 70},${y2} ${b.x - r},${y2}`
+      : `M${x1},${y1} C${x1 + (fwd ? bend : -bend)},${y1} ${x2 - (fwd ? bend : -bend)},${y2} ${x2},${y2}`;
     const off = dimmed(k.from) || dimmed(k.to);
     const fs = lv(k.from), ts = lv(k.to);
     const lit = live && k.attack && (liveHot(fs) || liveHot(ts)) && (fs === undefined || liveHot(fs)) && (ts === undefined || liveHot(ts) || ts === "blocked");
     const quiet = live && k.attack && !lit;
-    const side = a.col === b.col;
     s += `<path d="${d}" class="lnk${k.attack ? " hot" : ""}${off ? " off" : ""}${quiet ? " quiet" : ""}${lit ? " lit" : ""}" marker-end="url(#${k.attack && !quiet ? "mapArrHot" : "mapArr"})">${k.label ? `<title>${esc(k.label)}</title>` : ""}</path>`;
-    if (lit) s += `<circle r="3.5" class="pkt"><animateMotion dur="1.6s" repeatCount="indefinite" path="${d}"/></circle>
-      <circle r="3.5" class="pkt"><animateMotion dur="1.6s" begin="-0.8s" repeatCount="indefinite" path="${d}"/></circle>`;
-    if (k.label && !side)
-      s += `<text x="${lx}" y="${ly}" text-anchor="${anchor}" class="lnkt${k.attack ? " hot" : ""}${off ? " off" : ""}">${esc(k.label)}</text>`;
+    if (lit) s += `<circle r="4" class="pkt"><animateMotion dur="1.6s" repeatCount="indefinite" path="${d}"/></circle>
+      <circle r="4" class="pkt"><animateMotion dur="1.6s" begin="-0.8s" repeatCount="indefinite" path="${d}"/></circle>`;
+    if (k.label && a.col !== b.col)
+      s += `<text x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2 - 7}" text-anchor="middle" class="lnkt${k.attack ? " hot" : ""}${off ? " off" : ""}">${esc(k.label)}</text>`;
   }
-  // nodes: icon on the left, kind, name, detail; tags underneath
+  // nodes: a square with its icon, the name under it, details as small round sub-nodes
   for (const n of M.nodes){
-    const p = pos[n.id], x = p.x - w / 2, y = p.y - h / 2, tx = x + 31, room = w - 37;
+    const p = pos[n.id], x = p.x - r, y = p.y - r;
     const cls = ["mnode", "k-" + n.kind, n.mark ? "m-" + n.mark : "", dimmed(n.id) ? "off" : "", focus.has(n.id) ? "on" : "",
                  opts.sel === n.id ? "sel" : "", lv(n.id) ? "lv-" + lv(n.id) : ""].join(" ");
     s += `<g class="${cls}" data-node="${esc(n.id)}" tabindex="0" role="button" aria-label="${esc(MAP_KIND[n.kind].label + ": " + n.label)}">`;
-    if (n.mark === "weak") s += badge(x, y - 18, "Vulnerable", "weak");
-    if (n.mark === "dead") s += badge(x, y - 18, "Dead end", "dead");
-    if (n.mark === "goal") s += live && live.solved ? badge(x, y - 18, "Breached", "breached") : badge(x, y - 18, "Target", "goal");
-    if (lv(n.id) === "blocked") s += badge(x + w - 86, y - 18, "Stopped here", "stopped");
-    s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" class="box"/>
-      <rect x="${x}" y="${y}" width="25" height="${h}" rx="4" class="rail"/>
-      <g class="icon" transform="translate(${x + 4.5} ${p.y - 8})">${MAP_ICON[n.icon || KIND_ICON[n.kind]] || ""}</g>
-      <text x="${tx}" y="${y + 17}" class="kind">${esc(MAP_KIND[n.kind].label)}</text>
-      <text x="${tx}" y="${y + (n.sub ? 35 : 40)}" class="lbl" style="font-size:${fitPx(n.label, room, 12.5, .61).toFixed(1)}px">${esc(n.label)}</text>`;
-    if (n.sub) s += `<text x="${tx}" y="${y + 51}" class="sub" style="font-size:${fitPx(n.sub, room, 10.5, .52).toFixed(1)}px">${esc(n.sub)}</text>`;
-    (n.tags || []).slice(0, 3).forEach((t, k) => {
-      s += `<text x="${x + 2}" y="${y + h + 13 + k * 12}" class="chip" style="font-size:${fitPx(t, w + 6, 9.5, .6).toFixed(1)}px">${esc(t)}</text>`;
+    // sub-nodes first, so their dashed wires sit under the square
+    const tags = (n.tags || []).slice(0, 3), k = tags.length;
+    const gap = Math.min(78, (Lay.colW - 8) / Math.max(1, k));
+    tags.forEach((t, i) => {
+      const tx = p.x + (i - (k - 1) / 2) * gap, ty = p.y + r + 72, [kind, ic] = tagKind(t);
+      s += `<path d="M${p.x + (i - (k - 1) / 2) * 12},${p.y + r} C${p.x + (i - (k - 1) / 2) * 12},${p.y + r + 30} ${tx},${ty - 46} ${tx},${ty - 17}" class="subwire"/>
+        <text x="${tx}" y="${ty - 24}" class="subk">${kind}</text>
+        <circle cx="${tx}" cy="${ty}" r="16" class="subnode"/>
+        <g class="subicon" transform="translate(${tx - 7.2} ${ty - 7.2}) scale(.9)">${MAP_ICON[ic]}</g>`;
+      twoLines(t).forEach((line, j) => {
+        s += `<text x="${tx}" y="${ty + 29 + j * 11}" class="subl" style="font-size:${fitPx(line, gap - 4, 9.5, .56).toFixed(1)}px">${esc(line)}</text>`;
+      });
     });
+    if (n.mark === "weak") s += badge(p.x, y - 22, "vulnerable", "weak");
+    if (n.mark === "dead") s += badge(p.x, y - 22, "dead end", "dead");
+    if (n.mark === "goal") s += live && live.solved ? badge(p.x, y - 22, "breached", "breached") : badge(p.x, y - 22, "target", "goal");
+    if (lv(n.id) === "blocked") s += badge(p.x, y - 22, "stopped here", "stopped");
+    s += `<rect x="${x}" y="${y}" width="${S}" height="${S}" rx="12" class="box"/>
+      <circle cx="${x}" cy="${p.y}" r="4" class="port"/><circle cx="${x + S}" cy="${p.y}" r="4" class="port"/>
+      <g class="icon" transform="translate(${p.x - 14.4} ${p.y - 14.4}) scale(1.8)">${MAP_ICON[n.icon || KIND_ICON[n.kind]] || ""}</g>
+      <text x="${p.x}" y="${y + S + 17}" class="lbl" style="font-size:${fitPx(n.label, Lay.colW - 12, 12.5, .56).toFixed(1)}px">${esc(n.label)}</text>`;
+    if (n.sub) s += `<text x="${p.x}" y="${y + S + 31}" class="sub" style="font-size:${fitPx(n.sub, Lay.colW - 12, 10.5, .52).toFixed(1)}px">${esc(n.sub)}</text>`;
     s += `</g>`;
   }
   s += `</svg>`;
