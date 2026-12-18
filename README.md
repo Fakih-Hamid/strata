@@ -79,7 +79,7 @@ The community labs [`ssti-jinja`](labs/ssti-jinja.lab.js), [`blind-sqli`](labs/b
 
 ### Attacker
 
-Pick a lab and you get a working vulnerable app sliced into seven planes. Fly through them in focus mode, or see them edge-on in cross-section (<kbd>⌥</kbd><kbd>Space</kbd>). Type the payload, or toggle **Intercept** to pause the lab's virtual request and edit the raw HTTP bytes, URL-encoding included, before sending. Every layer re-derives from those bytes exactly as an origin would decode them.
+Pick a lab and you get a working vulnerable app sliced into seven planes. Fly through them in focus mode, or see them edge-on in cross-section (<kbd>Alt</kbd> + <kbd>Space</kbd>, or <kbd>⌥ Option</kbd> + <kbd>Space</kbd> on a Mac). Type the payload, or toggle **Intercept** to pause the lab's virtual request and edit the raw HTTP bytes, URL-encoding included, before sending. Every layer re-derives from those bytes exactly as an origin would decode them.
 
 Each lab carries objectives, the phases of the real attack: break the literal, read withheld rows, exfiltrate the table. They complete only when the engine says so. Hints reveal rung by rung. The last rung shows the payload, and a solve earned that way is labelled.
 
@@ -212,11 +212,13 @@ The community shelf is the only network request Casing ever makes, and only when
 
 ## Keys
 
+On a Mac, Alt is the <kbd>⌥ Option</kbd> key.
+
 | Keys | Action |
 |:--|:--|
-| <kbd>⌥</kbd><kbd>↑</kbd> / <kbd>⌥</kbd><kbd>↓</kbd>, or <kbd>j</kbd> / <kbd>k</kbd> | move through layers |
-| <kbd>⌥</kbd><kbd>0</kbd>…<kbd>9</kbd> | jump to a layer |
-| <kbd>⌥</kbd><kbd>Space</kbd> | cross-section view, every layer at once |
+| <kbd>Alt</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd>, or <kbd>j</kbd> / <kbd>k</kbd> | move through layers |
+| <kbd>Alt</kbd> + <kbd>0</kbd> to <kbd>9</kbd> | jump to a layer |
+| <kbd>Alt</kbd> + <kbd>Space</kbd> | cross-section view, every layer at once |
 | <kbd>Enter</kbd> | fire the payload |
 | <kbd>M</kbd> | switch between Case it (the live map) and Break in (the stack) |
 | <kbd>Esc</kbd> | close popup, then intercept, then back to the catalogue |

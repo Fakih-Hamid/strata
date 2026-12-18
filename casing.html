@@ -1976,10 +1976,10 @@ body :not([class^="s-"]):not([class*=" s-"]){letter-spacing:normal; text-transfo
     <h2 class="callout">Stackup</h2>
     <ul class="stackup" id="stackup"></ul>
     <div class="foot">
-      <div class="key"><kbd>⌥</kbd><kbd>↑</kbd><kbd>↓</kbd> move through layers</div>
-      <div class="key"><kbd>⌥</kbd><kbd>0</kbd>–<kbd>6</kbd> jump to layer</div>
-      <div class="key"><kbd>⌥</kbd><kbd>space</kbd> cross-section view</div>
-      <div class="key"><kbd>↵</kbd> fire the payload</div>
+      <div class="key"><kbd class="altkey">Alt</kbd> + <kbd>↑</kbd> <kbd>↓</kbd> move through layers</div>
+      <div class="key"><kbd class="altkey">Alt</kbd> + <kbd>0</kbd> to <kbd>6</kbd> jump to a layer</div>
+      <div class="key"><kbd class="altkey">Alt</kbd> + <kbd>Space</kbd> see every layer at once</div>
+      <div class="key"><kbd>Enter</kbd> send the payload</div>
     </div>
   </nav>
 
@@ -3329,7 +3329,7 @@ const LAB_FOUNDATIONS = {
       const body = `<h1 class="s-h">${n} ${n === 1 ? "result" : "results"} for “${esc(a.q)}”</h1>
         <p class="s-sub">Aperture Store · a normal, working shop</p>
         ${n ? `<div class="s-grid">${a.rows.map(productCard).join("")}</div>` : `<p class="s-empty">No products matched. Try “lens”, “tripod”, or “drone”.</p>`}`;
-      return `<div class="tourbar">Layer 0: <b>the page.</b> This is all a normal visitor ever sees. Everything under it is hidden. Scroll or press <kbd>⌥</kbd><kbd>↓</kbd> to go one layer deeper.</div>
+      return `<div class="tourbar">Layer 0: <b>the page.</b> This is all a normal visitor ever sees. Everything under it is hidden. Scroll or press <kbd class="altkey">Alt</kbd><kbd>↓</kbd> to go one layer deeper.</div>
         <div class="applayer">${siteFrame({ path, q: a.q, body })}</div>`;
     },
     1: a => explain("What is the DOM?",
@@ -7468,7 +7468,7 @@ ${defending ? "" : `    <section class="notes" id="track-how">
   </div>
 
   <h3>Each lab has a different taint signature</h3>
-  <p>The reason the same seven planes teach so many bugs is that the payload takes a <b>different path</b> through them each time. Fly to cross-section view (<kbd>⌥</kbd><kbd>space</kbd>) and the shape is legible at a glance:</p>
+  <p>The reason the same seven planes teach so many bugs is that the payload takes a <b>different path</b> through them each time. Fly to cross-section view (<kbd class="altkey">Alt</kbd><kbd>space</kbd>) and the shape is legible at a glance:</p>
   <ul>
     <li><b>SQL injection</b>. Taint present at every layer; it crosses the <em>trust boundary</em> at the server's f-string and is promoted from string data to SQL syntax at the parser. A hand-written lexer computes quote balance and comment position, so a lone <code>'</code> produces a real unterminated-literal error at a real offset.</li>
     <li><b>Reflected XSS</b>. The server reflects it unescaped into the response, and the HTML tokenizer promotes it from text to markup. Because it is parsed at page load, even a bare <code>&lt;script&gt;</code> runs.</li>
@@ -8502,6 +8502,10 @@ el("coach").addEventListener("click", e => {
 });
 
 el("homeBtn").addEventListener("click", goHome);
+/* name the modifier the way the keyboard prints it */
+const IS_MAC = /Mac|iPhone|iPad/.test((navigator.platform || "") + " " + (navigator.userAgent || ""));
+function nameAltKeys(root = document){ root.querySelectorAll("kbd.altkey").forEach(k => { if (k.textContent !== "⌥ Option") k.textContent = "⌥ Option"; }); }
+if (IS_MAC){ nameAltKeys(); new MutationObserver(() => nameAltKeys()).observe(document.body, { childList:true, subtree:true }); }
 el("brandLab").addEventListener("click", goHome);
 el("brandLab").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); goHome(); } });
 document.addEventListener("click", e => { if (e.target.closest("#brandHome")) window.scrollTo({ top:0, behavior:"smooth" }); });
