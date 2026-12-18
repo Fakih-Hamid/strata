@@ -1574,111 +1574,108 @@ select.labsel option{background:var(--casing); color:var(--ink)}
 
 
 /* ────────────────────────────────────────────────────────────
-   DRAWING THEME
-   Light is an engineering sheet: cream paper, a faint grid, navy ink.
-   Dark is a blueprint: the same sheet printed white on blue. Square
-   corners, thin rules, serif titles, small-caps lettering for callouts,
-   a title block on every lab, and hatching where the bug lives.
-   Orange stays the colour of your input.
+   CANVAS THEME
+   One look for the whole app, taken from the map canvas: a calm dark
+   workspace (or a light one), rounded panels, one sans-serif, orange
+   for your input and the attack path, blue for selection.
    ──────────────────────────────────────────────────────────── */
 :root{
-  --void:#12305a; --casing:#15365f; --raise:#1a3f6d; --rule:#3a6295; --rule-2:#7196c6;
-  --ink:#f1f6fc; --ice:#cddcef; --dim:#94afd2;
-  --signal:#a8d8ff; --signal-deep:#5f8fc4; --signal-wash:rgba(168,216,255,.10);
-  --taint:#ffad66; --taint-wash:rgba(255,173,102,.16); --taint-edge:rgba(255,173,102,.55);
-  --breach:#ff8f85; --breach-wash:rgba(255,143,133,.14); --ok:#9fe3ae;
-  --grid:rgba(255,255,255,.055);
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  --void:#17181b; --casing:#1e1f23; --raise:#26272c; --rule:#2f3137; --rule-2:#454851;
+  --ink:#ececf1; --ice:#bcc0ca; --dim:#8b8f9a;
+  --signal:#6ea8ff; --signal-deep:#3d7be0; --signal-wash:rgba(110,168,255,.12);
+  --taint:#ff8a3d; --taint-wash:rgba(255,138,61,.14); --taint-edge:rgba(255,138,61,.5);
+  --breach:#ff5f6d; --breach-wash:rgba(255,95,109,.12); --ok:#4ade80;
+  --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --serif: var(--sans);
+  --grid: transparent;
 }
 @media (prefers-color-scheme: light){
   :root{
-    --void:#f5f7fa; --casing:#ffffff; --raise:#ffffff; --rule:#d5dbe3; --rule-2:#9aa6b5;
-    --ink:#1b2a41; --ice:#3d4a5f; --dim:#6c6f77;
-    --signal:#1d4f91; --signal-deep:#8eaed6; --signal-wash:rgba(29,79,145,.07);
-    --taint:#c2410c; --taint-wash:rgba(194,65,12,.10); --taint-edge:rgba(194,65,12,.45);
-    --breach:#a3211d; --breach-wash:rgba(163,33,29,.08); --ok:#2e6a39;
-    --grid:rgba(29,79,145,.06);
+    --void:#f3f4f6; --casing:#ffffff; --raise:#ffffff; --rule:#e2e4e9; --rule-2:#c8ccd4;
+    --ink:#1b1c20; --ice:#464953; --dim:#6e7280;
+    --signal:#2f6fe4; --signal-deep:#9bbcf5; --signal-wash:rgba(47,111,228,.08);
+    --taint:#e5641a; --taint-wash:rgba(229,100,26,.10); --taint-edge:rgba(229,100,26,.45);
+    --breach:#d63445; --breach-wash:rgba(214,52,69,.08); --ok:#16a34a;
   }
 }
 :root[data-theme="dark"]{
-  --void:#12305a; --casing:#15365f; --raise:#1a3f6d; --rule:#3a6295; --rule-2:#7196c6;
-  --ink:#f1f6fc; --ice:#cddcef; --dim:#94afd2;
-  --signal:#a8d8ff; --signal-deep:#5f8fc4; --signal-wash:rgba(168,216,255,.10);
-  --taint:#ffad66; --taint-wash:rgba(255,173,102,.16); --taint-edge:rgba(255,173,102,.55);
-  --breach:#ff8f85; --breach-wash:rgba(255,143,133,.14); --ok:#9fe3ae; --grid:rgba(255,255,255,.055);
+  --void:#17181b; --casing:#1e1f23; --raise:#26272c; --rule:#2f3137; --rule-2:#454851;
+  --ink:#ececf1; --ice:#bcc0ca; --dim:#8b8f9a;
+  --signal:#6ea8ff; --signal-deep:#3d7be0; --signal-wash:rgba(110,168,255,.12);
+  --taint:#ff8a3d; --taint-wash:rgba(255,138,61,.14); --taint-edge:rgba(255,138,61,.5);
+  --breach:#ff5f6d; --breach-wash:rgba(255,95,109,.12); --ok:#4ade80;
 }
 :root[data-theme="light"]{
-  --void:#f5f7fa; --casing:#ffffff; --raise:#ffffff; --rule:#d5dbe3; --rule-2:#9aa6b5;
-  --ink:#1b2a41; --ice:#3d4a5f; --dim:#6c6f77;
-  --signal:#1d4f91; --signal-deep:#8eaed6; --signal-wash:rgba(29,79,145,.07);
-  --taint:#c2410c; --taint-wash:rgba(194,65,12,.10); --taint-edge:rgba(194,65,12,.45);
-  --breach:#a3211d; --breach-wash:rgba(163,33,29,.08); --ok:#2e6a39; --grid:rgba(29,79,145,.06);
+  --void:#f3f4f6; --casing:#ffffff; --raise:#ffffff; --rule:#e2e4e9; --rule-2:#c8ccd4;
+  --ink:#1b1c20; --ice:#464953; --dim:#6e7280;
+  --signal:#2f6fe4; --signal-deep:#9bbcf5; --signal-wash:rgba(47,111,228,.08);
+  --taint:#e5641a; --taint-wash:rgba(229,100,26,.10); --taint-edge:rgba(229,100,26,.45);
+  --breach:#d63445; --breach-wash:rgba(214,52,69,.08); --ok:#16a34a;
 }
 
-/* the sheet: paper, grid, no glow, square corners */
 body{font-family:var(--sans); font-size:13.5px}
 body :not([class^="s-"]):not([class*=" s-"]){letter-spacing:normal; text-transform:none}
-.app, .home{
-  background-color:var(--void) !important;
-  background-image:linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px) !important;
-  background-size:24px 24px !important;
-}
+.app, .home{background:var(--void) !important; background-image:none !important}
 .grid-floor{display:none}
+.titleblock{display:none !important}
+.mapwrap, .exwrap{backdrop-filter:blur(2px)}
+
+/* shapes: soft corners everywhere, no hard shadows */
 .labcard, .fab, .explainbox, .mapbox, .cta, .pill, .stat, .homebtn, .labsel, .lvl, .solve, .tier, .shelfitem, .plane, .pcall, .stepcard, .assetcard, .h1card{box-shadow:none !important}
-.labcard:hover{transform:none; box-shadow:none}
-.pill, .stat, .cta, .fab, .solve, .lvl, .homebtn, .labsel, .maptabs button, .labcard, .stepcard, .assetcard, .h1card,
-.explainbox, .mapbox, .plane, .chip, .sev, .startchip, .tier, .pre, .hint, .tab, .tnav a, .tnav button{border-radius:0 !important}
-.sdot{border-radius:50% !important}
-.top, .homebar{background:var(--casing) !important; backdrop-filter:none !important; border-bottom:3px double var(--ink) !important}
-.rail{background:var(--casing); border-right:1px solid var(--ink)}
-.side{background:var(--casing); border-left:1px solid var(--ink)}
-.console{background:var(--casing); border-top:1px solid var(--ink)}
-.mapwrap, .exwrap{backdrop-filter:none}
+.pill, .cta, .fab, .homebtn, .labsel, .maptabs button, .pre, .hint, .htab, .catnav > *, .catnav a{border-radius:8px !important}
+.lvl, .chip, .sev, .startchip, .solve, .stat{border-radius:999px !important}
+.labcard, .stepcard, .assetcard, .h1card, .explainbox, .mapbox{border-radius:12px !important}
+.plane{border-radius:12px !important}
+.tier{border-radius:8px !important}
 
-/* lettering: serif titles, small-caps callouts, mono for anything technical */
-.callout{font-family:var(--mono); font-size:11px; font-weight:600; font-variant-caps:all-small-caps; letter-spacing:.04em !important; color:var(--dim)}
-.top .brand b, .homebar .brand b{font-family:var(--serif); font-size:18px; font-weight:700; font-style:italic; letter-spacing:0}
-.hero-mark{font-family:var(--mono); font-size:12px; font-weight:600; font-variant-caps:all-small-caps; letter-spacing:.06em !important; color:var(--dim); border-bottom:1px solid var(--ink); display:inline-block; padding-bottom:4px}
-.hero-h{font-family:var(--serif); font-size:clamp(28px,3.6vw,40px); line-height:1.15; font-weight:600}
-.hero-h em{font-style:italic; color:var(--taint); text-decoration:none}
-.hero-sub{font-size:15px}
+/* bars */
+.top, .homebar{background:var(--casing) !important; backdrop-filter:none !important; border-bottom:1px solid var(--rule) !important}
+.rail{background:var(--casing); border-right:1px solid var(--rule)}
+.side{background:var(--casing); border-left:1px solid var(--rule)}
+.console{background:var(--casing); border-top:1px solid var(--rule)}
+
+/* type */
+.callout{font-family:var(--sans); font-size:12px; font-weight:600; font-variant-caps:normal; letter-spacing:0 !important; color:var(--dim)}
+.brand{cursor:pointer; display:flex; align-items:center; gap:8px}
+.brand .mark{width:26px; height:26px; flex:none}
+.top .brand b, .homebar .brand b{font-family:var(--sans); font-size:17px; font-weight:800; font-style:normal; letter-spacing:-.01em; color:var(--ink)}
+.homebar .brand .v{font-family:var(--sans); font-size:11px; color:var(--dim)}
+.homebar .htag{font-family:var(--sans); font-size:12px; color:var(--dim)}
+.hero-mark{font-family:var(--sans); font-size:12.5px; font-weight:600; color:var(--taint); border:0; padding:0; display:inline-block}
+.hero-h{font-family:var(--sans); font-size:clamp(30px,4vw,46px); line-height:1.08; font-weight:800; letter-spacing:-.02em}
+.hero-h em{font-style:normal; color:var(--taint); text-decoration:none}
+.hero-sub{font-size:15.5px; color:var(--ice)}
 .stats{display:none}
-.track-h{font-family:var(--serif); font-size:18px; font-weight:600; font-style:italic; color:var(--ink); border-bottom:1px solid var(--ink) !important}
-.track-h .tcount{font-family:var(--mono); font-style:normal; font-size:11px}
-.cta{font-family:var(--mono); font-size:12.5px; font-weight:600; background:var(--ink) !important; color:var(--void) !important; border:1px solid var(--ink) !important}
-.cta.ghost{background:transparent !important; color:var(--ink) !important}
-.pill, .homebtn{font-family:var(--mono); font-size:12px; font-weight:500; background:transparent; border:1px solid var(--rule-2)}
-.pill:hover, .homebtn:hover{border-color:var(--ink)}
-.pill[aria-pressed="true"]{background:var(--ink); color:var(--void); border-color:var(--ink)}
+.track-h{font-family:var(--sans); font-size:16px; font-weight:700; font-style:normal; color:var(--ink); border-bottom:1px solid var(--rule) !important}
+.track-h .tcount{font-family:var(--sans); font-size:12px}
+
+/* buttons */
+.cta{font-family:var(--sans); font-size:14px; font-weight:700; background:var(--taint) !important; color:#16171a !important; border:1px solid var(--taint) !important; padding:11px 20px}
+.cta:hover{filter:brightness(1.08)}
+.cta.ghost{background:transparent !important; color:var(--ink) !important; border-color:var(--rule-2) !important}
+.pill, .homebtn{font-family:var(--sans); font-size:12.5px; font-weight:600; background:var(--raise); border:1px solid var(--rule-2); color:var(--ice)}
+.pill:hover, .homebtn:hover{border-color:var(--signal); color:var(--ink)}
+.pill[aria-pressed="true"]{background:var(--signal-wash); color:var(--ink); border-color:var(--signal)}
 .pill .dot{display:none}
-.fab{font-family:var(--mono); font-size:12px; font-weight:600; background:var(--casing); border:1px solid var(--ink)}
-
-/* catalog cards as drawing items: a balloon number, ink frame */
-.labcard{background:var(--raise); border:1px solid var(--ink) !important}
-.labcard:hover{outline:2px solid var(--taint); outline-offset:-1px}
-.lc-code{display:inline-grid; place-items:center; min-width:34px; height:34px; padding:0 4px; border:1.2px solid var(--ink); border-radius:50%;
-  font-family:var(--mono); font-size:10.5px; font-weight:700; color:var(--ink)}
-.lc-title{font-family:var(--serif); font-size:18px; font-weight:600}
-.lc-diff, .chip, .sev, .startchip{font-family:var(--mono); font-weight:600}
-
-/* the 3D stack: paper planes with ink edges, a hatched trust boundary */
-.plane{background:var(--raise); border:1px solid var(--ink)}
-.membrane{border-radius:0 !important; background:repeating-linear-gradient(45deg, var(--taint-wash) 0 2px, transparent 2px 9px) !important; border-color:var(--taint) !important}
-
-/* the title block every engineering sheet carries */
-.htab, .hometabs > *, .catnav > *, .catnav a{border-radius:0 !important}
+.fab{font-family:var(--sans); font-size:13px; font-weight:600; background:var(--raise); border:1px solid var(--rule-2)}
+.htab{font-family:var(--sans); font-weight:600}
 .htab[aria-pressed="true"]{background:var(--ink) !important; color:var(--void) !important; border-color:var(--ink) !important}
-.titleblock{position:absolute; right:14px; bottom:14px; z-index:4; display:grid; grid-template-columns:auto auto auto;
-  border:1.5px solid var(--ink); background:var(--raise); font-family:var(--mono); font-size:10.5px; color:var(--ink); pointer-events:none}
-.titleblock > div{border:0.5px solid var(--ink); padding:3px 7px; line-height:1.3}
-.titleblock .k{display:block; font-size:8.5px; color:var(--dim); font-variant-caps:all-small-caps; letter-spacing:.06em}
-.titleblock .wide{grid-column:1 / -1; font-family:var(--serif); font-size:13px; font-style:italic; max-width:330px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.titleblock .brandc{font-family:var(--serif); font-style:italic; font-weight:700; font-size:13px}
-.stage.is-live .titleblock{display:none}
+
+/* catalog cards */
+.labcard{background:var(--raise); border:1px solid var(--rule) !important; transition:border-color .15s, transform .15s}
+.labcard:hover{border-color:var(--signal) !important; transform:translateY(-2px); outline:none}
+.lc-code{display:inline-grid; place-items:center; min-width:40px; height:24px; padding:0 8px; border:0; border-radius:999px;
+  background:var(--signal-wash); font-family:var(--mono); font-size:11px; font-weight:700; color:var(--signal)}
+.lc-title{font-family:var(--sans); font-size:16.5px; font-weight:700}
+.lc-diff, .chip, .sev, .startchip{font-family:var(--sans); font-weight:600}
+
+/* the 3D stack */
+.plane{background:var(--raise); border:1px solid var(--rule-2)}
+.membrane{border-radius:12px !important; background:repeating-linear-gradient(45deg, var(--taint-wash) 0 2px, transparent 2px 10px) !important; border-color:var(--taint) !important}
 .app.live-on{grid-template-columns:0 minmax(0,1fr) 316px}
 .app.live-on .rail{visibility:hidden; overflow:hidden; min-width:0; padding:0; border:0}
+
 /* clean network-diagram look for the boards */
 .mapsvg .gridln{fill:var(--rule); stroke:none; opacity:.9}
 .mapsvg .colh{font-family:var(--sans); font-size:11px; font-weight:600; fill:var(--dim); text-anchor:middle}
@@ -1763,26 +1760,28 @@ body :not([class^="s-"]):not([class*=" s-"]){letter-spacing:normal; text-transfo
 .mapsvg .badge.goal rect, .mapsvg .badge.dead rect{fill:var(--raise)}
 
 /* steps and command bar */
-.steps{display:flex; border:1px solid var(--ink)}
-.steps button{all:unset; cursor:pointer; white-space:nowrap; padding:6px 14px; font-family:var(--mono); font-size:12.5px; color:var(--ice); border-left:1px solid var(--ink)}
-.steps button:first-child{border-left:0}
-.steps button b{font-family:var(--serif); font-style:italic; font-size:15px; margin-right:5px; color:var(--dim)}
-.steps button.on{background:var(--ink); color:var(--void)} .steps button.on b{color:var(--taint)}
+.steps{display:flex; gap:4px; padding:3px; border:1px solid var(--rule); border-radius:10px; background:var(--void)}
+.steps button{all:unset; cursor:pointer; white-space:nowrap; padding:5px 12px 5px 6px; border-radius:7px; font-family:var(--sans); font-size:12.5px; font-weight:600; color:var(--dim); display:flex; align-items:center; gap:7px}
+.steps button b{display:inline-grid; place-items:center; width:20px; height:20px; border-radius:50%; background:var(--rule); color:var(--ice); font-size:11px; font-weight:800}
+.steps button:hover{color:var(--ink)}
+.steps button.on{background:var(--raise); color:var(--ink); box-shadow:0 0 0 1px var(--rule-2)}
+.steps button.on b{background:var(--taint); color:#16171a}
 .steps button:disabled{opacity:.35; cursor:default}
-.steps button:focus-visible{outline:2px solid var(--taint); outline-offset:-2px}
+.steps button:focus-visible{outline:2px solid var(--taint); outline-offset:1px}
 #mapBtn{display:none !important}
-.goalstrip .g{display:none}
+.goalstrip{display:none !important}
 .cmdq{display:flex; align-items:center; gap:10px; flex:1 1 460px; min-width:320px; margin-right:12px}
 .cmdq span{font-family:var(--mono); font-size:13px; color:var(--taint); white-space:nowrap}
-.cmdq input{flex:1; min-width:0; height:38px; font-family:var(--mono); font-size:14.5px; color:var(--taint); background:var(--raise);
-  border:1.5px solid var(--ink); padding:0 12px; border-radius:0}
-.cmdq input:focus{outline:2px solid var(--taint); outline-offset:1px}
-.cmdq button{all:unset; cursor:pointer; height:38px; padding:0 18px; display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px;
-  background:var(--ink); color:var(--void)}
-.cmdq button:hover{background:var(--taint)}
+.cmdq input{flex:1; min-width:0; height:40px; font-family:var(--mono); font-size:14.5px; color:var(--taint); background:var(--raise);
+  border:1px solid var(--rule-2); padding:0 14px; border-radius:10px}
+.cmdq input:focus{outline:none; border-color:var(--taint); box-shadow:0 0 0 3px var(--taint-wash)}
+.cmdq button{all:unset; cursor:pointer; height:40px; padding:0 20px; display:grid; place-items:center; font-family:var(--sans); font-weight:700; font-size:13.5px;
+  background:var(--taint); color:#16171a; border-radius:10px}
+.cmdq button:hover{filter:brightness(1.08)}
 .livehead .liveq{display:none}
-@media (max-width:1320px){ .goalstrip{display:none} .steps button{padding:6px 10px} }
-@media (max-width:1150px){ .top .brand{display:none} .labsel{max-width:220px} }
+@media (max-width:1320px){ .goalstrip{display:none} .steps button{padding:5px 9px 5px 5px} }
+@media (max-width:1150px){ .top .brand b{display:none} .labsel{max-width:220px} }
+
 /* workflow-canvas look for every board: dark dotted canvas, square nodes
    with a centred icon, round sub-nodes for details, curved wires */
 .board, .liveboard{background:#26272b}
@@ -1843,17 +1842,91 @@ body :not([class^="s-"]):not([class*=" s-"]){letter-spacing:normal; text-transfo
 .mapsvg.graph .notetxt, .mapsvg.graph .note .notetxt{font-family:var(--sans); font-style:normal; font-size:11.5px; line-height:1.4; color:#e3e3e8}
 .mapsvg.graph .leader{display:none}
 .mapsvg.graph .off{opacity:.25 !important}
+/* board interaction */
+.boardwrap{position:relative; min-height:0; min-width:0; display:grid}
+.boardwrap > .board, .boardwrap > .liveboard{min-height:0}
+.board, .liveboard{cursor:grab; touch-action:none; position:relative}
+.board.dragging, .liveboard.dragging{cursor:grabbing}
+.mapsvg.graph .mnode{cursor:grab}
+.boardtools{position:absolute; right:14px; top:12px; z-index:3; display:flex; gap:6px; align-items:center}
+.boardtools button{all:unset; cursor:pointer; min-width:30px; height:30px; padding:0 8px; display:grid; place-items:center; border-radius:8px;
+  background:#34353b; color:#ececf0; font:600 14px var(--sans); border:1px solid #4a4c54}
+.boardtools button:hover{border-color:#6ea8ff}
+.mapbox .boardhint{display:none}
+.boardhint{font:12px var(--sans); color:#9b9ea8; background:rgba(38,39,43,.85); padding:6px 10px; border-radius:8px; margin-left:6px}
+.mapsvg.graph .lbl, .mapsvg.graph .sub, .mapsvg.graph .subl, .mapsvg.graph .subk, .mapsvg.graph .colh, .mapsvg.graph .zonet{
+  paint-order:stroke; stroke:#26272b; stroke-width:3.5px; stroke-linejoin:round}
+.livecard{position:absolute; left:16px; bottom:16px; z-index:4; width:min(360px,calc(100% - 32px)); max-height:calc(100% - 32px); overflow:auto;
+  background:#2e2f35; color:#ececf0; border:1px solid #4a4c54; border-radius:12px; padding:14px 16px; font:13px/1.55 var(--sans)}
+.livecard[hidden]{display:none}
+.livecard h4{margin:2px 0 2px; font:700 15px var(--mono)}
+.livecard .lck{font-size:11.5px; font-weight:700; color:#ff8a3d}
+.livecard .lcs{color:#9b9ea8; font-size:12px}
+.livecard p{margin:8px 0; color:#d4d6dd}
+.livecard .lcw{color:#a9acb6; font-size:12.5px}
+.livecard .lcw b, .livecard p b{color:#fff}
+.livecard code{font-family:var(--mono); font-size:12px; color:#ff8a3d}
+.livecard .term{all:unset; cursor:pointer; border-bottom:1.5px dotted #6ea8ff; color:inherit}
+.livecard .lct{list-style:none; padding:0; margin:8px 0; display:grid; gap:4px}
+.livecard .lct li{font:12px var(--mono); color:#ececf0} .livecard .lct li span{display:inline-block; min-width:64px; color:#9b9ea8; font-family:var(--sans)}
+.livecard .lcb{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.livecard .lcx{all:unset; cursor:pointer; position:absolute; right:12px; top:10px; color:#9b9ea8}
+.livecard .lcterm{margin-top:8px; padding:8px 10px; border-radius:8px; background:#3a3b41; color:#e3e3e8; font-size:12.5px}
+/* guide and heist progress */
+.guide{position:fixed; inset:0; z-index:90; display:grid; place-items:center; background:rgba(10,11,13,.6); backdrop-filter:blur(3px)}
+.guide[hidden]{display:none}
+.guidebox{display:grid; grid-template-columns:150px minmax(0,1fr); gap:18px; align-items:center; width:min(640px,94vw);
+  background:var(--casing); border:1px solid var(--rule-2); border-radius:16px; padding:22px 24px}
+.gav .rocco{width:150px; height:150px; animation:rocco 3.2s ease-in-out infinite}
+@keyframes rocco{0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-6px) rotate(2deg)}}
+@media (prefers-reduced-motion: reduce){ .gav .rocco{animation:none} }
+.gbub{position:relative; background:var(--raise); border:1px solid var(--rule-2); border-radius:14px; padding:16px 18px}
+.gbub::before{content:""; position:absolute; left:-9px; top:44px; width:16px; height:16px; background:var(--raise); border-left:1px solid var(--rule-2); border-bottom:1px solid var(--rule-2); transform:rotate(45deg)}
+.gstep{font-size:12px; font-weight:700; color:var(--taint)}
+.gbub h3{margin:4px 0 6px; font-size:22px; font-weight:800; color:var(--ink)}
+.gbub p{margin:0; font-size:14.5px; line-height:1.6; color:var(--ice); min-height:92px}
+.gnav{display:flex; align-items:center; gap:8px; margin-top:14px}
+.gnav .cta{padding:8px 16px; font-size:13px}
+.glink{all:unset; cursor:pointer; color:var(--dim); font-size:12.5px; margin-right:auto}
+.glink:hover{color:var(--ink)}
+.gdots{display:flex; gap:5px; margin-right:8px} .gdots i{width:7px; height:7px; border-radius:50%; background:var(--rule-2)} .gdots i.on{background:var(--taint)}
+@media (max-width:640px){ .guidebox{grid-template-columns:1fr} .gav{display:grid; place-items:center} .gav .rocco{width:100px; height:100px} .gbub::before{display:none} }
+.rankcard{display:flex; align-items:center; gap:14px; margin-top:18px; padding:12px 14px; max-width:520px; border:1px solid var(--rule); border-radius:14px; background:var(--casing)}
+.rankcard .rocco{width:54px; height:54px; flex:none}
+.rankcard .rkb{flex:1; min-width:0}
+.rankcard .rkl{font-size:11.5px; color:var(--dim); font-weight:600}
+.rankcard .rkn{font-size:18px; font-weight:800; color:var(--ink)}
+.rankcard .rkbar{height:7px; border-radius:999px; background:var(--rule); overflow:hidden; margin:6px 0 5px} .rankcard .rkbar i{display:block; height:100%; background:var(--taint); border-radius:999px}
+.rankcard .rks{font-size:12px; color:var(--dim)}
+.rankchip{font:12px var(--sans); color:var(--dim); white-space:nowrap; padding:4px 10px; border:1px solid var(--rule); border-radius:999px}
+.rankchip b{color:var(--taint)}
+.labcard{position:relative}
+.labcard.solved::after{content:"CRACKED"; position:absolute; right:78px; bottom:7px; transform:rotate(-6deg); font:800 11px var(--sans); letter-spacing:.12em;
+  color:var(--ok); border:2px solid var(--ok); border-radius:6px; padding:2px 8px; opacity:.85; pointer-events:none}
 </style>
 
 <section class="home" id="home"></section>
 <div id="toasts"></div>
+<div class="guide" id="guide" hidden role="dialog" aria-modal="true" aria-labelledby="gTitle">
+  <div class="guidebox">
+    <div class="gav"><svg class="rocco" viewBox="0 0 120 120" aria-hidden="true"><path d="M20 44 L28 12 L50 32 Z" fill="#6f727c"/><path d="M100 44 L92 12 L70 32 Z" fill="#6f727c"/><path d="M27 36 L31 20 L42 32 Z" fill="#2a2b30"/><path d="M93 36 L89 20 L78 32 Z" fill="#2a2b30"/><ellipse cx="60" cy="64" rx="45" ry="39" fill="#8b8e98"/><path d="M60 26 L55 46 L65 46 Z" fill="#5c5f69"/><path d="M23 68 C29 52 45 46 60 46 C75 46 91 52 97 68 C91 86 77 98 60 98 C43 98 29 86 23 68Z" fill="#ececf1"/><path d="M16 60 C29 47 46 47 60 57 C74 47 91 47 104 60 C98 72 85 77 74 72 C68 69 64 64 60 64 C56 64 52 69 46 72 C35 77 22 72 16 60Z" fill="#1d1e22"/><circle cx="44" cy="61" r="6.2" fill="#fff"/><circle cx="45" cy="61.4" r="3.6" fill="#1d1e22"/><circle cx="46.4" cy="59.8" r="1.3" fill="#ff8a3d"/><circle cx="76" cy="61" r="6.2" fill="#fff"/><circle cx="77" cy="61.4" r="3.6" fill="#1d1e22"/><circle cx="78.4" cy="59.8" r="1.3" fill="#ff8a3d"/><ellipse cx="60" cy="78" rx="6.4" ry="4.6" fill="#1d1e22"/><path d="M53 86 Q60 92 67 86" stroke="#1d1e22" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="gbub">
+      <div class="gstep" id="gStep"></div>
+      <h3 id="gTitle"></h3>
+      <p id="gText"></p>
+      <div class="gnav"><button type="button" class="glink" id="gSkip">Skip</button><span class="gdots" id="gDots"></span>
+        <button type="button" class="cta ghost" id="gBack">Back</button><button type="button" class="cta" id="gNext">Next</button></div>
+    </div>
+  </div>
+</div>
+
 
 <div id="labview" hidden>
 <div class="app">
 
   <header class="top">
     <button class="homebtn" id="homeBtn" title="Back to all labs">‹ Labs</button>
-    <div class="brand"><b>Casing</b></div>
+    <div class="brand" id="brandLab" role="link" tabindex="0" title="Back to all labs"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="13" fill="var(--raise)" stroke="var(--rule-2)"/><path d="M4.5 15c3-4 7-5 11.5-5s8.5 1 11.5 5c-2 3-5 4-7.5 3.2-1.6-.5-2.4-1.9-4-1.9s-2.4 1.4-4 1.9C9.5 19 6.5 18 4.5 15z" fill="var(--ink)"/><circle cx="11.2" cy="15" r="1.7" fill="var(--taint)"/><circle cx="20.8" cy="15" r="1.7" fill="var(--taint)"/><path d="M14 22.5c1.2.9 2.8.9 4 0" stroke="var(--ink)" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg><b>Casing</b></div>
     <div class="sep"></div>
     <div class="labwrap"><select class="labsel" id="labsel" aria-label="Choose a lab"></select></div>
     <div class="goalstrip">
@@ -1864,6 +1937,8 @@ body :not([class^="s-"]):not([class*=" s-"]){letter-spacing:normal; text-transfo
     </div>
     <div class="push">
       <span class="solve" id="solvePill"><span class="dot"></span><span id="solveTxt">Not solved</span></span>
+      <span class="rankchip" id="rankChip"></span>
+      <button class="pill" type="button" data-guide="1" title="How Casing works">Guide</button>
       <nav class="steps" id="steps" aria-label="Lab steps">
         <button type="button" data-step="case"><b>1</b> Case it</button>
         <button type="button" data-step="break"><b>2</b> Break in</button>
@@ -1901,7 +1976,8 @@ body :not([class^="s-"]):not([class*=" s-"]){letter-spacing:normal; text-transfo
         <button type="button" class="pill" id="liveWalk">Walkthrough · real case</button>
         <span class="livestatus" id="liveStatus"></span>
       </div>
-      <div class="liveboard" id="liveBoard"></div>
+      <div class="boardwrap"><div class="liveboard" id="liveBoard"></div></div>
+      <div class="livecard" id="liveCard" hidden></div>
     </div>
   </main>
 
@@ -1944,7 +2020,7 @@ body :not([class^="s-"]):not([class*=" s-"]){letter-spacing:normal; text-transfo
       <p class="mapintro" id="mapIntro"></p>
     </header>
     <div class="mapmain">
-      <div class="board" id="mapBoard"></div>
+      <div class="boardwrap"><div class="board" id="mapBoard"></div></div>
       <aside class="mappanel">
         <div class="maptabs" role="tablist">
           <button type="button" id="mapTabHunt" class="on">How a hunter maps it</button>
@@ -6398,6 +6474,7 @@ buildPicker();
 function buildLab(id, mode){
   LAB = LABS.find(l => l.id === id) || LABS[0];
   el("mapBtn").hidden = !LAB.map;
+  if (typeof paintRank === "function") paintRank();
   {
     const sv = sevOf(LAB), sheet = LABS.indexOf(LAB);
     el("titleBlock").innerHTML = `<div class="brandc">Casing</div><div><span class="k">sheet</span>${esc(LAB.code)}</div><div><span class="k">no.</span>${String(sheet < 0 ? 0 : sheet).padStart(2, "0")} / ${String(LABS.length - 1).padStart(2, "0")}</div>
@@ -6406,6 +6483,7 @@ function buildLab(id, mode){
   }
   if (!el("mapwrap").hidden) el("mapwrap").hidden = true;
   if (!LAB.map && state.live) setLive(false);
+  if (el("liveCard")) el("liveCard").hidden = true;
   state.mode = mode || "attack";   // async registerLab/shelf entries carry no mode. Never inherit
   if (state.mode === "defend" && !LAB.defense) state.mode = "attack";   // the picker can land anywhere
   state.deployedPatch = null; state.patched = null;
@@ -6786,9 +6864,11 @@ function refreshObjectives(a){
     toast(wasHelp
       ? "Clean solve. The hint-run is wiped from the record."
       : "Lab solved, and you supplied the payload yourself.");
+    xpToast(wasHelp ? 40 : 100);
   } else if (all && !p.solved && !p.solvedWithHelp){
     p.solvedWithHelp = true; newly = true;
     toast("All objectives done. Via preset or hint. Type the payload yourself for a clean solve.");
+    xpToast(60);
   }
   if (newly){ saveProg(); if (consoleKey !== LAB.id + ":" + labUnlocked(LAB)) rebuildConsole(); }
 
@@ -7271,11 +7351,11 @@ function buildHome(){
   </div>`;
 
   const hero = defending
-    ? { mark:"Sheet 00 · Defender index",
+    ? { mark:"Defender mode",
         h:`Break it, then <em>fix</em> it, and watch the wrong fixes fail.`,
         sub:`Same labs, flipped. You have seen the payload cross the boundary; now pick the patch that stops it. A patch only counts when <b>every attack vector dies</b>. The popular fixes that do not hold fail on screen, with the reason.`,
         cta1: "Patch the SQL injection" }
-    : { mark:"Sheet 00 · Index of labs",
+    : { mark:"A heist game for web security",
         h:`Case the target, then watch your payload <em>break in</em>, layer by layer.`,
         sub:`Casing is what a burglar does before a job: walk the building, find the door that does not lock. Here the building is a web app. Every lab is a small working app cut into seven layers: the page, the browser code, the network, the server, the database. Each layer shows your input as you type. Type the payload yourself or intercept the request. Every lab runs in three steps: <b>case it</b> on a map of the target, <b>break in</b> through the layers, then <b>fix it</b>.`,
         cta1: "Start with Foundations" };
@@ -7283,10 +7363,11 @@ function buildHome(){
 
   el("home").innerHTML = `
   <header class="homebar">
-    <div class="brand"><b>Casing</b><span class="v">v0.3 · open source</span></div>
+    <div class="brand" id="brandHome" role="link" tabindex="0" title="Top of the page"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="13" fill="var(--raise)" stroke="var(--rule-2)"/><path d="M4.5 15c3-4 7-5 11.5-5s8.5 1 11.5 5c-2 3-5 4-7.5 3.2-1.6-.5-2.4-1.9-4-1.9s-2.4 1.4-4 1.9C9.5 19 6.5 18 4.5 15z" fill="var(--ink)"/><circle cx="11.2" cy="15" r="1.7" fill="var(--taint)"/><circle cx="20.8" cy="15" r="1.7" fill="var(--taint)"/><path d="M14 22.5c1.2.9 2.8.9 4 0" stroke="var(--ink)" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg><b>Casing</b><span class="v">v0.3 · open source</span></div>
     <span class="hsep"></span>
     <span class="callout htag">web security, in cross-section</span>
     <div class="push">
+      <button class="pill" type="button" data-guide="1">Guide</button>
       <button class="pill" id="homeThemeBtn">Theme</button>
       <a class="pill" href="docs/AUTHORING.md">Authoring</a>
     </div>
@@ -7311,6 +7392,7 @@ function buildHome(){
           <button class="cta" id="ctaStart">${hero.cta1}</button>
           <button class="cta ghost" id="ctaBrowse">${defending ? "Browse the defenses ↓" : "Browse the labs ↓"}</button>
         </div>
+        ${rankCard()}
         <div class="stats">
           ${defending
             ? `<span class="stat"><b>${shown.length}</b> defender editions</span>
@@ -7792,6 +7874,8 @@ function mapLayout(M){
     const y0 = top + (nodesH - rowH * list.length) / 2;
     list.forEach((n, i) => { pos[n.id] = { x:cx(c), y:y0 + i * rowH + S / 2 + 10, col:c }; });
   }
+  const moves = typeof MAP_MOVES !== "undefined" && MAP_MOVES.get(M);
+  if (moves) for (const id in moves) if (pos[id]) Object.assign(pos[id], moves[id]);
   return { W, H, w:S, h:S, S, used, colW, cx, pos, colOf, notesY, rowH };
 }
 
@@ -7816,6 +7900,7 @@ function drawMap(){
   const M = LAB.map, steps = mapUI.tab === "case" && M.case ? M.case.steps : M.steps;
   const focus = mapUI.tab === "case" && mapUI.h1 && M.h1 ? M.h1.focus : (mapUI.tab === "case" && !M.case ? [] : (steps[mapUI.step] || {}).focus || []);
   el("mapBoard").innerHTML = boardSVG(M, { focus:new Set(focus), sel:mapUI.sel });
+  applyView(el("mapBoard"));
 }
 
 /* LIVE: each box tied to a layer takes that layer's taint state, recomputed
@@ -7884,7 +7969,7 @@ function boardSVG(M, opts = {}){
     const x1 = a.x + (fwd ? r : -r), y1 = a.y, x2 = b.x + (fwd ? -r : r), y2 = b.y;
     const bend = Math.max(40, Math.abs(x2 - x1) / 2);
     const d = a.col === b.col
-      ? `M${a.x + r},${y1} C${a.x + r + 70},${y1} ${b.x - r - 70},${y2} ${b.x - r},${y2}`
+      ? `M${a.x + r},${y1} C${a.x + r + 64},${y1} ${b.x + r + 64},${y2} ${b.x + r + 6},${y2}`
       : `M${x1},${y1} C${x1 + (fwd ? bend : -bend)},${y1} ${x2 - (fwd ? bend : -bend)},${y2} ${x2},${y2}`;
     const off = dimmed(k.from) || dimmed(k.to);
     const fs = lv(k.from), ts = lv(k.to);
@@ -8008,9 +8093,8 @@ el("mapClose").addEventListener("click", closeMap);
 el("mapwrap").addEventListener("click", e => { if (e.target === el("mapwrap")) closeMap(); });
 el("mapTabHunt").addEventListener("click", () => { mapUI.tab = "hunt"; mapUI.step = 0; mapUI.h1 = false; drawMap(); drawMapPanel(); });
 el("mapTabCase").addEventListener("click", () => { mapUI.tab = "case"; mapUI.step = 0; mapUI.h1 = false; drawMap(); drawMapPanel(); });
-el("mapBoard").addEventListener("click", e => {
-  const g = e.target.closest("[data-node]"); if (!g) return;
-  mapUI.sel = mapUI.sel === g.dataset.node ? null : g.dataset.node; mapUI.term = null;
+el("mapBoard").addEventListener("board-node", e => {
+  mapUI.sel = mapUI.sel === e.detail ? null : e.detail; mapUI.term = null;
   drawMap(); drawMapAsset();
 });
 el("mapBoard").addEventListener("keydown", e => {
@@ -8070,6 +8154,7 @@ function drawLive(force){
   if (!force && sig === liveSig) return;
   liveSig = sig;
   el("liveBoard").innerHTML = boardSVG(LAB.map, { live:{ st, solved } });
+  applyView(el("liveBoard"));
   const sum = liveSummary(st, solved), ls = el("liveStatus");
   ls.textContent = sum.txt; ls.className = "livestatus " + sum.cls;
 }
@@ -8084,11 +8169,123 @@ function setLive(on){
 el("liveQ").addEventListener("input", e => { state.q = e.target.value; scheduleLive(); });
 el("liveQ").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing){ e.preventDefault(); fire(state.q, "typed"); } });
 el("liveWalk").addEventListener("click", () => openMap());
-el("liveBoard").addEventListener("click", e => {
-  const g = e.target.closest("[data-node]"); if (!g) return;
-  const n = LAB.map.nodes.find(x => x.id === g.dataset.node); if (!n) return;
-  if (Number.isInteger(n.layer)){ setLive(false); state.cross = false; go(n.layer); }
-  else openMap(n.id);
+/* ── BOARD INTERACTION: pan, zoom, drag, inspect ─────────────
+   Every board can be moved like a workflow canvas: drag the
+   background to pan, scroll or use the buttons to zoom, drag a box
+   to rearrange it. Moves are kept per board until the page reloads. */
+const MAP_MOVES = new WeakMap();
+const BOARD_VIEW = {};
+function boardBase(svg){ const v = svg.viewBox.baseVal; return { W: v.width, H: v.height }; }
+function applyView(host){
+  const svg = host.querySelector("svg.mapsvg"); if (!svg) return;
+  const v = BOARD_VIEW[host.id];
+  if (v && v.lab === LAB.id) svg.setAttribute("viewBox", `${v.x} ${v.y} ${v.w} ${v.h}`);
+  else { const { W, H } = boardBase(svg); BOARD_VIEW[host.id] = { lab:LAB.id, x:0, y:0, w:W, h:H }; }
+}
+function svgPoint(svg, e){
+  const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+  return pt.matrixTransform(svg.getScreenCTM().inverse());
+}
+function zoomBoard(host, f, cx, cy){
+  const v = BOARD_VIEW[host.id]; if (!v) return;
+  const nw = Math.max(240, Math.min(v.w * f, v.w0 || 4000));
+  const k = nw / v.w, px = cx ?? v.x + v.w / 2, py = cy ?? v.y + v.h / 2;
+  v.x = px - (px - v.x) * k; v.y = py - (py - v.y) * k; v.w = nw; v.h *= k;
+  applyView(host);
+}
+function fitBoard(host){
+  const svg = host.querySelector("svg.mapsvg"); if (!svg) return;
+  delete BOARD_VIEW[host.id]; svg.removeAttribute("viewBox");
+  host.dispatchEvent(new CustomEvent("board-redraw"));
+}
+function attachBoard(host, redraw){
+  if (host.dataset.pz) return; host.dataset.pz = "1";
+  const tools = document.createElement("div");
+  tools.className = "boardtools";
+  tools.innerHTML = `<button type="button" data-z="in" title="Zoom in">+</button><button type="button" data-z="out" title="Zoom out">−</button><button type="button" data-z="fit" title="Fit the whole board">Fit</button><span class="boardhint">Drag to move · scroll to zoom · click a box to learn what it is</span>`;
+  host.parentElement.style.position = "relative";
+  host.parentElement.appendChild(tools);
+  tools.addEventListener("click", e => {
+    const b = e.target.closest("[data-z]"); if (!b) return;
+    if (b.dataset.z === "in") zoomBoard(host, 0.8);
+    if (b.dataset.z === "out") zoomBoard(host, 1.25);
+    if (b.dataset.z === "fit") fitBoard(host);
+  });
+  host.addEventListener("board-redraw", redraw);
+  host.addEventListener("wheel", e => {
+    const svg = host.querySelector("svg.mapsvg"); if (!svg) return;
+    e.preventDefault();
+    const p = svgPoint(svg, e);
+    zoomBoard(host, e.deltaY > 0 ? 1.12 : 0.89, p.x, p.y);
+  }, { passive:false });
+  let drag = null;
+  host.addEventListener("pointerdown", e => {
+    const svg = host.querySelector("svg.mapsvg"); if (!svg || e.button !== 0) return;
+    const g = e.target.closest("[data-node]");
+    const p = svgPoint(svg, e);
+    drag = { node: g ? g.dataset.node : null, sx:e.clientX, sy:e.clientY, p0:p, moved:false, v: { ...BOARD_VIEW[host.id] } };
+    if (drag.node){
+      const lay = mapLayout(LAB.map), pos = lay.pos[drag.node];
+      drag.n0 = { x:pos.x, y:pos.y };
+    }
+    host.setPointerCapture(e.pointerId);
+  });
+  host.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const svg = host.querySelector("svg.mapsvg"); if (!svg) return;
+    if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 4) return;
+    drag.moved = true; host.classList.add("dragging");
+    const scale = BOARD_VIEW[host.id].w / svg.clientWidth;
+    const dx = (e.clientX - drag.sx) * scale, dy = (e.clientY - drag.sy) * scale;
+    if (drag.node){
+      const moves = MAP_MOVES.get(LAB.map) || {};
+      moves[drag.node] = { x: drag.n0.x + dx, y: drag.n0.y + dy };
+      MAP_MOVES.set(LAB.map, moves);
+      if (!drag.raf) drag.raf = requestAnimationFrame(() => { if (drag) drag.raf = 0; redraw(true); });
+    } else {
+      const v = BOARD_VIEW[host.id];
+      v.x = drag.v.x - dx; v.y = drag.v.y - dy;
+      applyView(host);
+    }
+  });
+  const end = e => {
+    if (!drag) return;
+    if (!drag.moved) host.dispatchEvent(new CustomEvent(drag.node ? "board-node" : "board-bg", { detail: drag.node }));
+    host.classList.remove("dragging");
+    drag = null;
+  };
+  host.addEventListener("pointerup", end);
+  host.addEventListener("pointercancel", end);
+}
+
+/* the info card a beginner gets when clicking a box on the live map */
+function showLiveCard(id){
+  const n = LAB.map.nodes.find(x => x.id === id); if (!n) return;
+  const K = MAP_KIND[n.kind], ly = Number.isInteger(n.layer) ? LAB.layers[n.layer] : null;
+  const tags = (n.tags || []).map(t => { const [k] = tagKind(t); return `<li><span>${esc(k)}</span>${esc(t)}</li>`; }).join("");
+  const card = el("liveCard");
+  card.innerHTML = `<button type="button" class="lcx" aria-label="Close">✕</button>
+    <div class="lck">${esc(K.label)}${n.mark === "weak" ? " · where the bug lives" : n.mark === "goal" ? " · what the attacker wants" : n.mark === "dead" ? " · a dead end" : ""}</div>
+    <h4>${esc(n.label)}</h4>${n.sub ? `<div class="lcs">${esc(n.sub)}</div>` : ""}
+    ${n.note ? `<p>${mapText(n.note)}</p>` : ""}
+    <p class="lcw"><b>What is ${/^[aeiou]/i.test(K.label) ? "an" : "a"} ${esc(K.label.toLowerCase())}?</b> ${esc(K.what)}</p>
+    ${tags ? `<ul class="lct">${tags}</ul>` : ""}
+    <div class="lcb">${ly ? `<button type="button" class="pill" data-layer="${n.layer}">See it in the stack · ${esc(ly.code)} ${esc(ly.title)}</button>` : ""}
+    <button type="button" class="pill" data-open="${esc(n.id)}">Open the walkthrough</button></div>
+    <div class="lcterm" hidden></div>`;
+  card.hidden = false;
+}
+
+attachBoard(el("liveBoard"), () => { liveSig = ""; drawLive(true); });
+attachBoard(el("mapBoard"), () => drawMap());
+el("liveBoard").addEventListener("board-node", e => showLiveCard(e.detail));
+el("liveBoard").addEventListener("board-bg", () => { el("liveCard").hidden = true; });
+el("liveCard").addEventListener("click", e => {
+  const t = e.target.closest(".lcx, [data-layer], [data-open], .term"); if (!t) return;
+  if (t.classList.contains("lcx")){ el("liveCard").hidden = true; return; }
+  if (t.classList.contains("term")){ const box = el("liveCard").querySelector(".lcterm"); box.hidden = false; box.innerHTML = `<b>${esc(t.dataset.term)}</b>: ${esc(GLOSSARY[t.dataset.term])}`; return; }
+  if (t.dataset.layer){ el("liveCard").hidden = true; setLive(false); state.cross = false; go(+t.dataset.layer); return; }
+  if (t.dataset.open){ openMap(t.dataset.open); }
 });
 
 
@@ -8121,9 +8318,81 @@ el("cmdQ").addEventListener("input", e => { state.q = e.target.value; scheduleLi
 el("cmdQ").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing){ e.preventDefault(); fire(state.q, "typed"); } });
 el("cmdSend").addEventListener("click", () => fire(state.q, "typed"));
 
+
+/* ── GUIDE + HEIST PROGRESS ──────────────────────────────────
+   Rocco, a raccoon who cases buildings for a living, explains the
+   three steps on the first visit and whenever "Guide" is pressed.
+   Progress turns into XP and a heist rank. */
+const ROCCO = `<svg class="rocco" viewBox="0 0 120 120" aria-hidden="true"><path d="M20 44 L28 12 L50 32 Z" fill="#6f727c"/><path d="M100 44 L92 12 L70 32 Z" fill="#6f727c"/><path d="M27 36 L31 20 L42 32 Z" fill="#2a2b30"/><path d="M93 36 L89 20 L78 32 Z" fill="#2a2b30"/><ellipse cx="60" cy="64" rx="45" ry="39" fill="#8b8e98"/><path d="M60 26 L55 46 L65 46 Z" fill="#5c5f69"/><path d="M23 68 C29 52 45 46 60 46 C75 46 91 52 97 68 C91 86 77 98 60 98 C43 98 29 86 23 68Z" fill="#ececf1"/><path d="M16 60 C29 47 46 47 60 57 C74 47 91 47 104 60 C98 72 85 77 74 72 C68 69 64 64 60 64 C56 64 52 69 46 72 C35 77 22 72 16 60Z" fill="#1d1e22"/><circle cx="44" cy="61" r="6.2" fill="#fff"/><circle cx="45" cy="61.4" r="3.6" fill="#1d1e22"/><circle cx="46.4" cy="59.8" r="1.3" fill="#ff8a3d"/><circle cx="76" cy="61" r="6.2" fill="#fff"/><circle cx="77" cy="61.4" r="3.6" fill="#1d1e22"/><circle cx="78.4" cy="59.8" r="1.3" fill="#ff8a3d"/><ellipse cx="60" cy="78" rx="6.4" ry="4.6" fill="#1d1e22"/><path d="M53 86 Q60 92 67 86" stroke="#1d1e22" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`;
+const GUIDE = [
+  { t:"Hey, I'm Rocco.", x:"Before any break-in, a burglar cases the building: the doors, the windows, the guard's rounds. In Casing you do the same to web apps. Every company here is fiction, so nothing real gets hurt." },
+  { s:"Step 1", t:"Case it", x:"The map shows the target the way a hunter draws it: the company, its domains, the addresses, the open doors, the pages. Drag it, zoom it, and click any box to learn what it is." },
+  { s:"Step 2", t:"Break in", x:"Type a payload in the bar at the bottom. Watch it travel through seven layers, from the page down to the database, until your text turns into code." },
+  { s:"Step 3", t:"Fix it", x:"Switch sides. Pick the patch that really stops the attack. The tempting fixes that do not hold fail on screen, with the reason." },
+  { t:"Earn your rank", x:"Every lab you crack pays XP. Lookout, Picklock, Safecracker, Inside man, Mastermind: how far can you go? Start with Foundations, the tour with no bug to find." }
+];
+let guideAt = 0;
+function paintGuide(){
+  const g = GUIDE[guideAt];
+  el("gStep").textContent = g.s || "Casing";
+  el("gTitle").textContent = g.t;
+  el("gText").textContent = g.x;
+  el("gDots").innerHTML = GUIDE.map((_, i) => `<i class="${i === guideAt ? "on" : ""}"></i>`).join("");
+  el("gBack").hidden = guideAt === 0;
+  el("gNext").textContent = guideAt === GUIDE.length - 1 ? "Let's case it" : "Next";
+}
+function openGuide(){ guideAt = 0; paintGuide(); el("guide").hidden = false; el("gNext").focus(); }
+function closeGuide(){ el("guide").hidden = true; try { localStorage.setItem("casing.guide.v1", "seen"); } catch (_){} }
+el("gNext").addEventListener("click", () => { if (guideAt < GUIDE.length - 1){ guideAt++; paintGuide(); } else closeGuide(); });
+el("gBack").addEventListener("click", () => { if (guideAt > 0){ guideAt--; paintGuide(); } });
+el("gSkip").addEventListener("click", closeGuide);
+el("guide").addEventListener("keydown", e => {
+  if (e.key === "Escape"){ e.stopPropagation(); closeGuide(); }
+  if (e.key === "ArrowRight") el("gNext").click();
+  if (e.key === "ArrowLeft") el("gBack").click();
+});
+document.addEventListener("click", e => { if (e.target.closest("[data-guide]")) openGuide(); });
+
+const RANKS = [ { xp:0, name:"Lookout" }, { xp:200, name:"Picklock" }, { xp:500, name:"Safecracker" }, { xp:900, name:"Inside man" }, { xp:1400, name:"Mastermind" } ];
+function heistXP(){
+  let xp = 0, cracked = 0, total = 0;
+  for (const l of LABS){
+    if (l.tour) continue; total++;
+    const p = PROGRESS[l.id]; if (!p) continue;
+    if (p.solved){ xp += 100; cracked++; } else if (p.solvedWithHelp){ xp += 60; cracked++; }
+    try { if (l.defense && defendedP(l)) xp += 50; } catch (_){}
+  }
+  return { xp, cracked, total };
+}
+function rankOf(xp){ let i = 0; RANKS.forEach((r, k) => { if (xp >= r.xp) i = k; }); return { i, r:RANKS[i], next:RANKS[i + 1] }; }
+function paintRank(){
+  const h = heistXP(), k = rankOf(h.xp), chip = el("rankChip");
+  if (chip) chip.innerHTML = `<b>${esc(k.r.name)}</b> · ${h.xp} XP`;
+}
+function xpToast(gain){
+  const after = heistXP().xp, before = rankOf(after - gain), now = rankOf(after);
+  setTimeout(() => toast(`+${gain} XP · cracked`), 900);
+  if (now.i > before.i) setTimeout(() => toast(`Rank up: you are now a ${now.r.name}`), 2000);
+  paintRank();
+}
+function rankCard(){
+  const h = heistXP(), k = rankOf(h.xp);
+  const lo = k.r.xp, hi = k.next ? k.next.xp : Math.max(h.xp, 1);
+  const pct = k.next ? Math.round(100 * (h.xp - lo) / (hi - lo)) : 100;
+  return `<div class="rankcard">${ROCCO}<div class="rkb"><div class="rkl">Your rank</div><div class="rkn">${esc(k.r.name)}</div>
+    <div class="rkbar"><i style="width:${pct}%"></i></div>
+    <div class="rks">${h.cracked} of ${h.total} labs cracked · ${h.xp} XP${k.next ? ` · ${k.next.name} at ${k.next.xp}` : " · top rank"}</div></div>
+    <button type="button" class="pill" data-guide="1">Guide</button></div>`;
+}
+
 el("homeBtn").addEventListener("click", goHome);
+el("brandLab").addEventListener("click", goHome);
+el("brandLab").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); goHome(); } });
+document.addEventListener("click", e => { if (e.target.closest("#brandHome")) window.scrollTo({ top:0, behavior:"smooth" }); });
 
 /* ── BOOT ── */
 buildHome();     // land on the catalog; a lab is built only when picked
 
+
+try { if (!localStorage.getItem("casing.guide.v1")) setTimeout(openGuide, 400); } catch (_){ setTimeout(openGuide, 400); }
 </script>

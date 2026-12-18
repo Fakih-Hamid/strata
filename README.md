@@ -99,7 +99,7 @@ Every lab runs in three steps, shown at the top: **Case it**, **Break in**, **Fi
 
 In **Case it** (or <kbd>M</kbd>), the stack is replaced by the target drawn like a workflow canvas, the way a hunter maps a company: each asset is a square with its icon, its details hang under it as small round nodes, and curved wires join them. You see the company, its domains and subdomains, the IP addresses with their AS and reverse DNS, the open ports with the software behind them, the endpoints with their parameters, and what sits behind them. The public internet and the inside of the company are drawn as two zones with their subnets. Dead ends found during recon stay on the board with a dashed outline, the way they do in real notes. Business-logic notes say which rule of the app the bug breaks. The weak spot carries a **Vulnerable** badge and the data an attacker wants carries a **Target** badge.
 
-The map is live. Type a payload in the bottom bar and every box takes the state of its layer, on each keystroke: orange where your bytes travel, red where they turn into code, and a blue **Stopped here** badge where a Defender patch stops them. When the lab is solved, the target turns to **Breached**. Click a box to jump to its layer in the stack.
+The map is live. Type a payload in the bottom bar and every box takes the state of its layer, on each keystroke: orange where your bytes travel, red where they turn into code, and a blue **Stopped here** badge where a Defender patch stops them. When the lab is solved, the target turns to **Breached**. Click a box for a short explanation, with a button that jumps to its layer in the stack.
 
 <div align="center"><br><img src="docs/img/08-live-map.png" alt="The live map of the SQL injection lab with a UNION payload typed in: the subdomain, address and port glow amber, the hidden API is red and circled as the bug, the database is marked breached, and the status line says the input reached shop.db." width="880"><br><sub>A UNION payload typed into the live map. The bytes cross the shop, the API turns them into SQL, and the database reads breached.</sub><br><br></div>
 
@@ -112,6 +112,16 @@ The **Walkthrough · real case** button opens the same board as a guided lesson:
 Every address on a board is fiction: `.lab` names and the IP ranges reserved for documentation, so nothing points at a real machine.
 
 <div align="center"><br><img src="docs/img/07-recon-map.png" alt="The walkthrough of the SSRF lab: public internet and inside zones with their subnets, icons on every box, the import endpoint circled as the bug, the metadata service and the cloud keys highlighted, a business-logic note, and a side panel showing HackerOne report 341876 from Shopify above the Capital One case." width="880"><br><sub>The SSRF lab's board with Shopify's HackerOne report shown on it: the import endpoint, the metadata service and the keys light up.</sub><br><br></div>
+
+## Rocco, ranks and XP
+
+The first visit opens a short guide with **Rocco**, a raccoon who cases buildings for a living. He walks through the three steps in five cards and comes back whenever you press **Guide**.
+
+Every lab you crack pays XP: 100 for a clean solve, 60 when a hint or preset did the work, 50 more for a working Defender patch. XP climbs a heist ladder, from Lookout to Picklock, Safecracker, Inside man and Mastermind. Your rank sits on the home page and in the lab bar, and cracked labs get a stamp in the catalog. Progress stays in your browser.
+
+<div align="center"><br><img src="docs/img/09-guide.png" alt="The welcome guide: Rocco the raccoon next to a speech bubble explaining step 1, Case it, with Back and Next buttons." width="760"><br><sub>Rocco explains the steps on the first visit.</sub><br><br></div>
+
+The map is a canvas you can work with: drag the background to move, scroll or use the buttons to zoom, drag any box to rearrange the board, and click a box for a short explanation of what it is and why it matters.
 
 ## The seven layers
 
