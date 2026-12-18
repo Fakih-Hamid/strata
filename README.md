@@ -113,6 +113,12 @@ Every address on a board is fiction: `.lab` names and the IP ranges reserved for
 
 <div align="center"><br><img src="docs/img/07-recon-map.png" alt="The walkthrough of the SSRF lab: public internet and inside zones with their subnets, icons on every box, the import endpoint circled as the bug, the metadata service and the cloud keys highlighted, a business-logic note, and a side panel showing HackerOne report 341876 from Shopify above the Capital One case." width="880"><br><sub>The SSRF lab's board with Shopify's HackerOne report shown on it: the import endpoint, the metadata service and the keys light up.</sub><br><br></div>
 
+## Rocco, step by step
+
+Inside every lab Rocco keeps one instruction on screen, at the top of the right panel: where you are, what to do now, and a button that does it or shows you where. Look at the target, find the weak spot (he makes it blink), reach each objective, fix it, then go to the next lab. Each step ticks itself off as you do it. **Need a nudge?** gives the hints one at a time, and the answer only at the end. Back on the home page, **Continue** takes you to the next lab you have not cracked.
+
+<div align="center"><br><img src="docs/img/10-coach.png" alt="A lab on the Case it step: the map with the vulnerable endpoint blinking and its explanation card open, and Rocco's coach card on the right showing step 3 of 6, Break the SQL string literal, with a hint." width="880"><br><sub>Rocco points at the weak spot, explains it, and gives the next step.</sub><br><br></div>
+
 ## Rocco, ranks and XP
 
 The first visit opens a short guide with **Rocco**, a raccoon who cases buildings for a living. He walks through the three steps in five cards and comes back whenever you press **Guide**.
